@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
-import { Clock, Ticket, Check, ChevronRight, Bell, Zap } from "lucide-react";
+import { Bell } from "lucide-react";
 
 const INITIAL_NOTIFICATIONS = [
   {
@@ -17,7 +17,7 @@ const INITIAL_NOTIFICATIONS = [
   {
     id: "n-quest-2",
     type: "reward",
-    title: "Level 4 Regular Unlocked! 🏆",
+    title: "Level 4 Regular Unlocked!",
     timeAgo: "1 hour ago",
     detail: "You reached 600 XP! Free ticket transfers and extended event history are now unlocked.",
     link: "/rewards",
@@ -116,40 +116,6 @@ export function NotificationsPage() {
     );
   };
 
-  const renderIcon = (type) => {
-    switch (type) {
-      case "reward":
-        return (
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-[#FF4E7A]/30 bg-[#FFF0F4] flex items-center justify-center text-[#FF4E7A] flex-shrink-0 shadow-2xs">
-            <Zap className="w-4 h-4 sm:w-5 sm:h-5 fill-[#FF4E7A]" />
-          </div>
-        );
-      case "waitlist":
-        return (
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-neutral-200 bg-white flex items-center justify-center text-neutral-800 flex-shrink-0 shadow-2xs">
-            <Clock className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.8]" />
-          </div>
-        );
-      case "confirmed":
-        return (
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-neutral-200 bg-white flex items-center justify-center text-neutral-800 flex-shrink-0 shadow-2xs">
-            <Ticket className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.8]" />
-          </div>
-        );
-      case "failed":
-        return (
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-neutral-200 bg-white flex items-center justify-center text-red-500 flex-shrink-0 shadow-2xs">
-            <Ticket className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.8]" />
-          </div>
-        );
-      default:
-        return (
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-neutral-200 bg-white flex items-center justify-center text-neutral-800 flex-shrink-0 shadow-2xs">
-            <Bell className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.8]" />
-          </div>
-        );
-    }
-  };
 
   return (
     <div className="min-h-screen bg-[#F5F0EB] text-[#2C2738] overflow-x-hidden">
@@ -204,24 +170,22 @@ export function NotificationsPage() {
               </button>
             </div>
 
-            {/* Mark All As Read (Directly on the same row beside All) */}
+            {/* Mark All As Read */}
             {unreadCount > 0 && (
               <button
                 type="button"
                 onClick={markAllAsRead}
-                className="inline-flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-bold text-[#FF4E7A] hover:text-[#E03A64] transition-colors cursor-pointer select-none whitespace-nowrap active:scale-95 flex-shrink-0"
+                className="text-xs sm:text-sm font-bold text-[#FF4E7A] hover:text-[#E03A64] transition-colors cursor-pointer select-none whitespace-nowrap active:scale-95 flex-shrink-0"
               >
-                <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
-                <span>Mark all as read</span>
+                Mark all as read
               </button>
             )}
           </div>
 
           {/* Notification Items List */}
-          <div className="divide-y divide-black/5">
+          <div className="divide-y divide-[#EDE8E1]/70">
             {displayList.length === 0 ? (
               <div className="p-8 sm:p-10 text-center text-neutral-400">
-                <Bell className="w-9 h-9 sm:w-10 sm:h-10 mx-auto mb-2 text-neutral-300 stroke-[1.5]" />
                 <p className="text-xs sm:text-sm font-bold text-neutral-600">
                   No notifications to show
                 </p>
@@ -237,41 +201,45 @@ export function NotificationsPage() {
                     toggleItemRead(item.id);
                     if (item.link) navigate(item.link);
                   }}
-                  className="p-3.5 sm:p-5 flex items-start sm:items-center justify-between gap-3 hover:bg-neutral-50/70 active:bg-neutral-100/50 transition-colors cursor-pointer group"
+                  className={`p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors cursor-pointer group ${
+                    item.unread
+                      ? "bg-white hover:bg-[#FBF9F6]"
+                      : "bg-[#FAF7F3]/40 hover:bg-[#FBF9F6]"
+                  }`}
                 >
-                  <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                    {renderIcon(item.type)}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-display font-bold text-xs sm:text-sm text-[#1B1B23] group-hover:text-[#FF4E7A] transition-colors leading-snug">
-                          {item.title}
-                        </h4>
-                        {item.badgeReward && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#FF4E7A]/10 text-[#FF4E7A] text-[10px] font-extrabold border border-[#FF4E7A]/20 shadow-2xs">
-                            {item.badgeReward}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[11px] sm:text-xs text-neutral-500 font-medium mt-0.5 leading-relaxed line-clamp-2 sm:line-clamp-none">
-                        <span className="font-semibold text-neutral-700">
-                          {item.timeAgo}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h4
+                        className={`font-display font-bold text-xs sm:text-sm transition-colors leading-snug ${
+                          item.unread
+                            ? "text-[#1B1B23] group-hover:text-[#FF4E7A]"
+                            : "text-[#756C84]"
+                        }`}
+                      >
+                        {item.title}
+                      </h4>
+                      {item.badgeReward && (
+                        <span className="px-2 py-0.5 rounded-full bg-[#FF4E7A]/10 text-[#FF4E7A] text-[10px] font-extrabold border border-[#FF4E7A]/20">
+                          {item.badgeReward}
                         </span>
-                        {" • "}
-                        <span>{item.detail}</span>
-                      </p>
+                      )}
                     </div>
+                    <p className="text-[11px] sm:text-xs text-[#756C84] font-medium mt-1 leading-relaxed">
+                      <span className="font-semibold text-[#2C2738]">
+                        {item.timeAgo}
+                      </span>
+                      {" • "}
+                      <span>{item.detail}</span>
+                    </p>
                   </div>
 
                   {/* Hot Pink Unread Dot */}
-                  <div className="flex items-center gap-2 flex-shrink-0 mt-1 sm:mt-0">
+                  <div className="flex items-center flex-shrink-0 pt-1">
                     {item.unread && (
                       <span
-                        className="w-2.5 h-2.5 rounded-full bg-[#FF4E7A] shadow-xs"
+                        className="w-2 h-2 rounded-full bg-[#FF4E7A]"
                         title="Unread"
                       />
-                    )}
-                    {item.link && (
-                      <ChevronRight className="w-4 h-4 text-neutral-300 group-hover:text-neutral-600 transition-colors hidden sm:block" />
                     )}
                   </div>
                 </div>
@@ -280,8 +248,8 @@ export function NotificationsPage() {
           </div>
 
           {/* Card Footer */}
-          <div className="p-3.5 sm:p-5 border-t border-black/5 flex items-center justify-between text-xs sm:text-sm bg-neutral-50/50">
-            <span className="text-neutral-500 font-medium text-[11px] sm:text-xs">
+          <div className="p-3.5 sm:p-5 border-t border-[#EDE8E1] flex items-center justify-between text-xs sm:text-sm bg-[#FAF7F3]/60">
+            <span className="text-[#8C8599] font-medium text-[11px] sm:text-xs">
               Showing latest ({displayList.length})
             </span>
 
@@ -291,7 +259,7 @@ export function NotificationsPage() {
                 onClick={() => setShowAllRows(!showAllRows)}
                 className="font-bold text-xs sm:text-sm text-[#FF4E7A] hover:text-[#E03A64] transition-colors cursor-pointer inline-flex items-center gap-1"
               >
-                <span>{showAllRows ? "Show Less ↑" : "View More →"}</span>
+                <span>{showAllRows ? "Show Less" : "View More"}</span>
               </button>
             )}
           </div>

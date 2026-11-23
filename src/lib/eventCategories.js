@@ -22,6 +22,8 @@ export function categoryLabel(value) {
 
 export function categoryImage(value) {
   if (value === "OTHER") return null;
-  return `/images/categories/icons/${value.toLowerCase().replace(/_/g, "-")}.webp`;
+  const base = (typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/";
+  const cleanBase = base === "/" ? "" : base.replace(/\/$/, "");
+  return `${cleanBase}/images/categories/icons/${value.toLowerCase().replace(/_/g, "-")}.webp`;
 }
 

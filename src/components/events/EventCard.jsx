@@ -215,19 +215,19 @@ export function EventCard({
             )}
           </div>
 
-          {/* Bottom Bar: Price & Translucent Glass CTA */}
-          <div className="mt-auto pt-2 sm:pt-2.5 flex items-center justify-between gap-1.5 sm:gap-2">
-            <div className="flex flex-col min-w-0 flex-shrink-0">
+          {/* Bottom Bar: Price & Responsive CTA (Hidden on mobile 2-col cards, visible on bigger screens) */}
+          <div className="mt-auto pt-2 sm:pt-2.5 flex items-center justify-between gap-1.5 border-t border-black/[0.04]">
+            <div className="flex flex-col min-w-0">
               <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider text-[#8C8C9E] font-label">
                 {minPrice === 0 ? "Admission" : "From"}
               </span>
-              <span className={`text-sm sm:text-[15px] lg:text-base xl:text-[17px] font-black tracking-tight ${isSoldOut ? "text-gray-400 line-through" : "text-[#1B1B23]"}`}>
+              <span className={`text-[13px] sm:text-[15px] lg:text-base font-black tracking-tight ${isSoldOut ? "text-gray-400 line-through" : "text-[#1B1B23]"}`}>
                 {priceDisplay}
                 {minPrice > 0 && <span className="text-[10px] sm:text-xs font-normal text-gray-500"> onwards</span>}
               </span>
             </div>
 
-            {/* Minimal Translucent Frosted Glass Call to Action */}
+            {/* CTA: Visible only on bigger screens (md: and up), hidden on mobile */}
             {isSoldOut ? (
               <span className="
                 whitespace-nowrap flex-shrink-0
@@ -235,15 +235,16 @@ export function EventCard({
                 bg-black/5 text-[#8C8C9E] px-2 sm:px-2.5 lg:px-3 py-0.5 sm:py-1 rounded-full
                 border border-black/5
               ">
-                {waiting > 0 ? `${waiting} on waitlist` : "Sold Out"}
+                {waiting > 0 ? `${waiting} waiting` : "Sold Out"}
               </span>
             ) : (
               <div className="
+                hidden md:inline-flex
                 whitespace-nowrap flex-shrink-0
-                inline-flex items-center gap-1 sm:gap-1.5
+                items-center gap-1 sm:gap-1.5
                 bg-white/80 hover:bg-white
                 text-[#1B1B23] text-[10px] sm:text-[11px] lg:text-xs font-bold
-                px-2 sm:px-2.5 lg:px-3 py-1 sm:py-1.5 rounded-full
+                px-2.5 lg:px-3 py-1 sm:py-1.5 rounded-full
                 backdrop-blur-md border border-black/10 hover:border-black/20
                 shadow-[0_1px_4px_rgba(0,0,0,0.04)] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]
                 transition-all duration-200

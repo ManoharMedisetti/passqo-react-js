@@ -4,7 +4,7 @@ import path from "path";
 import fs from "fs";
 
 export default defineConfig({
-  base: "/passqo-react-js/",
+  base: process.env.VITE_BASE_PATH || "/",
   plugins: [
     react(),
     {

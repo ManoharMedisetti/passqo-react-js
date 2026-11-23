@@ -36,7 +36,7 @@ export function EventsPage() {
     <div className="min-h-screen bg-[#F5F0EB] flex flex-col pt-16 sm:pt-20 lg:pt-24">
       <Navbar />
 
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-5 sm:px-8 lg:px-10 pt-4 sm:pt-6 pb-12 lg:pb-16">
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-5 sm:px-8 lg:px-10 pt-4 sm:pt-6 pb-32 lg:pb-16">
         {/* Simple & Clean Back to Home */}
         <div className="mb-4 sm:mb-6">
           <Link

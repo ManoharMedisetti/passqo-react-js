@@ -3,12 +3,8 @@ import { useNavigate, Link } from "react-router-dom";
 import {
   Bell,
   Check,
-  Clock,
-  Ticket,
-  Zap,
   X,
   ChevronRight,
-  Sparkles,
 } from "lucide-react";
 
 const INITIAL_NOTIFICATIONS = [
@@ -25,7 +21,7 @@ const INITIAL_NOTIFICATIONS = [
   {
     id: "n-quest-2",
     type: "reward",
-    title: "Level 4 Regular Unlocked! 🏆",
+    title: "Level 4 Regular Unlocked!",
     timeAgo: "1 hour ago",
     detail: "You reached 600 XP! Free ticket transfers and extended event history are now unlocked.",
     link: "/rewards",
@@ -139,40 +135,6 @@ export function NotificationBell({ className = "" }) {
     }
   };
 
-  const renderIcon = (type) => {
-    switch (type) {
-      case "reward":
-        return (
-          <div className="w-8 h-8 rounded-full bg-[#FFF0F4] border border-[#FFD5E0] text-[#FF4E7A] flex items-center justify-center flex-shrink-0">
-            <Zap className="w-3.5 h-3.5 fill-[#FF4E7A]" />
-          </div>
-        );
-      case "confirmed":
-        return (
-          <div className="w-8 h-8 rounded-full bg-[#E6F9F4] border border-[#A7EAD7] text-[#00C896] flex items-center justify-center flex-shrink-0">
-            <Ticket className="w-3.5 h-3.5 stroke-[2]" />
-          </div>
-        );
-      case "waitlist":
-        return (
-          <div className="w-8 h-8 rounded-full bg-[#FFF3E8] border border-[#FFD9B3] text-[#FF8A38] flex items-center justify-center flex-shrink-0">
-            <Clock className="w-3.5 h-3.5 stroke-[2]" />
-          </div>
-        );
-      case "failed":
-        return (
-          <div className="w-8 h-8 rounded-full bg-[#FFEBEF] border border-[#FFCCD5] text-[#E11D48] flex items-center justify-center flex-shrink-0">
-            <Ticket className="w-3.5 h-3.5 stroke-[2]" />
-          </div>
-        );
-      default:
-        return (
-          <div className="w-8 h-8 rounded-full bg-[#F5EFF2] text-[#2C2738] flex items-center justify-center flex-shrink-0">
-            <Bell className="w-3.5 h-3.5 stroke-[2]" />
-          </div>
-        );
-    }
-  };
 
   const handleBellClick = () => {
     if (typeof window !== "undefined" && window.innerWidth < 768) {
@@ -288,10 +250,9 @@ export function NotificationBell({ className = "" }) {
             <Link
               to="/rewards"
               onClick={() => setIsOpen(false)}
-              className="text-[11px] font-bold text-[#FF4E7A] hover:underline flex items-center gap-1"
+              className="text-[11px] font-bold text-[#FF4E7A] hover:underline"
             >
-              <Sparkles className="w-3 h-3 text-[#FF4E7A]" />
-              <span>Quests</span>
+              Quests
             </Link>
           </div>
 
@@ -312,12 +273,10 @@ export function NotificationBell({ className = "" }) {
                 <div
                   key={item.id}
                   onClick={() => handleItemClick(item)}
-                  className={`p-3.5 flex items-start gap-3 transition-colors cursor-pointer group select-none ${
+                  className={`p-3.5 flex items-start justify-between gap-3 transition-colors cursor-pointer group select-none ${
                     item.unread ? "bg-[#FFF5F8] hover:bg-[#FFEBF1]" : "bg-white hover:bg-[#F7F4F0]"
                   }`}
                 >
-                  {renderIcon(item.type)}
-
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1 mb-0.5">
                       <h4

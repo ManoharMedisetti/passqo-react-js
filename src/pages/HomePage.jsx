@@ -183,10 +183,15 @@ export function HomePage() {
         </div>
       )}
 
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 space-y-6 lg:space-y-8 pt-4 lg:pt-6 pb-12 lg:pb-20">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 flex flex-col gap-6 lg:gap-8 pt-4 lg:pt-6 pb-32 lg:pb-20">
 
-        {/* 1. Quick Explore Filter Pills (Immediate intent filter directly beneath Hero) */}
-        <section className="space-y-3">
+        {/* 1. Primary Location Relevance: Happening near you (Above Category on Mobile, Below Category on Desktop) */}
+        <div className="order-1 lg:order-2">
+          <TrendingSection initialTrending={trending} />
+        </div>
+
+        {/* 2. Quick Explore Filter Pills (Below Happening near you on Mobile, Above on Desktop) */}
+        <section className="space-y-3 order-2 lg:order-1">
           <div className="flex items-center justify-between">
             <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#6B6B80] font-label">
               Explore by Category
@@ -220,6 +225,9 @@ export function HomePage() {
                         alt=""
                         aria-hidden="true"
                         className="w-full h-full object-contain"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
                       />
                     </div>
                   </Link>
@@ -252,6 +260,9 @@ export function HomePage() {
                         alt=""
                         aria-hidden="true"
                         className="w-full h-full object-contain"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
                       />
                     </div>
                   </Link>
@@ -292,6 +303,9 @@ export function HomePage() {
                       alt=""
                       aria-hidden="true"
                       className="w-full h-full object-contain transition-transform duration-300 ease-out animate-hover-live"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
                     />
                   </div>
                 </Link>
@@ -300,21 +314,24 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 2. Primary Location Relevance: Happening near you */}
-        <TrendingSection initialTrending={trending} />
-
         {/* 3. Personalised Relevance (if logged in): Recommended For You */}
-        <RecommendedSection />
+        <div className="order-3 empty:hidden">
+          <RecommendedSection />
+        </div>
 
         {/* 4. Social / Community Relevance: Followed Organisers */}
-        <FollowedEventsSection />
+        <div className="order-4 empty:hidden">
+          <FollowedEventsSection />
+        </div>
 
         {/* 5. Comprehensive Discovery: All Events with dynamic toolbar & filters */}
-        <AllEventsSection initialEvents={events} />
+        <div className="order-5">
+          <AllEventsSection initialEvents={events} />
+        </div>
 
         {/* ── Empty state ─────────────────────────────────────── */}
         {!loading && events.length === 0 && (
-          <div className="text-center py-24">
+          <div className="order-6 text-center py-24">
             <img
               src="/images/empty-states/nothing-here-yet.webp"
               alt=""
