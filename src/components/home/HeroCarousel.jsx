@@ -173,29 +173,56 @@ function HeroBg({ event, fading }) {
 }
 
 /* ─────────────────────────────────────────────────────────────────
-   POSTER CARD (right side — ONLY displayed when posterSrc exists)
+   WIDER COVER PHOTO (right side ~70% on tab & desktop)
+   • Ambient blurred glow backdrop
+   • Cinematic 16:9 / 16:10 wide rounded container
+   • Crisp image with smooth zoom transition
 ──────────────────────────────────────────────────────────────────── */
-function PosterCard({ event, fading }) {
+function CoverPhoto({ event, fading }) {
   const src = posterSrc(event);
   if (!src) return null;
 
   return (
     <div
       className={`
-        relative flex-shrink-0
-        w-[130px] xs:w-[150px] sm:w-[190px] md:w-[220px] lg:w-[250px] xl:w-[270px]
-        transition-all duration-300
-        ${fading ? "opacity-0 scale-95 translate-y-2" : "opacity-100 scale-100 translate-y-0"}
+        relative w-full flex-1
+        transition-all duration-350 ease-out group
+        ${fading ? "opacity-0 scale-98 translate-x-2" : "opacity-100 scale-100 translate-x-0"}
       `}
-      style={{ aspectRatio: "2/3" }}
     >
-      <img
-        src={src}
-        alt={`${event.name} poster`}
-        className="absolute inset-0 w-full h-full object-cover rounded-2xl"
-        draggable={false}
+      {/* 1. Atmospheric Ambient Blur Glow behind the cover photo */}
+      <div
+        className="absolute -inset-3 sm:-inset-4 md:-inset-5 rounded-3xl opacity-45 blur-2xl pointer-events-none scale-102 transition-opacity duration-500 hidden sm:block"
+        style={{
+          backgroundImage: `url(${src})`,
+          backgroundPosition: "center",
+          backgroundSize: "cover",
+          filter: "blur(32px) saturate(1.4)",
+        }}
+        aria-hidden="true"
       />
-      <div className="absolute inset-0 rounded-2xl ring-1 ring-black/5 pointer-events-none" />
+
+      {/* 2. Main Wide Cover Photo Container */}
+      <div className="
+        relative w-full overflow-hidden rounded-2xl md:rounded-3xl
+        aspect-[16/10] sm:aspect-[16/10] md:aspect-[16/9] lg:aspect-[16/9]
+        max-h-[340px] md:max-h-[390px] lg:max-h-[430px] xl:max-h-[460px]
+        border border-white/70 shadow-[0_16px_40px_rgba(0,0,0,0.14)]
+        bg-[#121218]
+      ">
+        <img
+          src={src}
+          alt={`${event.name} cover`}
+          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-104 select-none"
+          draggable={false}
+        />
+
+        {/* Soft edge vignette to keep frame clean */}
+        <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-2xl md:rounded-3xl pointer-events-none" />
+
+        {/* Subtle bottom gradient shade */}
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+      </div>
     </div>
   );
 }
@@ -431,59 +458,59 @@ export function HeroCarousel({ events = [] }) {
         onMouseUp={onTouchEnd}
         onMouseLeave={onTouchEnd}
       >
-        <div className="relative w-full overflow-hidden h-[480px] md:h-[530px] lg:h-[570px] bg-transparent flex flex-col justify-center">
+        <div className="relative w-full overflow-hidden min-h-[480px] md:min-h-[530px] lg:min-h-[570px] bg-transparent flex flex-col justify-center">
           {/* Background (image-blur OR soft gradient) */}
           <HeroBg event={event} fading={fading} />
 
           {/* Smooth bottom fade into body bg (#F5F0EB) */}
           <div className="absolute inset-x-0 bottom-0 h-28 lg:h-40 bg-gradient-to-t from-[#F5F0EB] via-[#F5F0EB]/70 to-transparent pointer-events-none z-10" />
 
-          {/* Content */}
+          {/* Content — Left 30% Details & Right 70% Wide Cover Photo */}
           <div
             className={`
               relative z-10 mx-auto w-full max-w-[1280px]
-              px-4 sm:px-10 lg:px-20 xl:px-28
-              pt-28 md:pt-32 lg:pt-36 pb-6 sm:pb-10 lg:pb-12
-              flex items-center justify-between gap-4 sm:gap-8 lg:gap-16
+              px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16
+              pt-24 md:pt-28 lg:pt-32 pb-8 md:pb-10 lg:pb-12
+              flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-6 md:gap-8 lg:gap-10
               transition-opacity duration-250
               ${fading ? "opacity-0" : "opacity-100"}
             `}
           >
-            {/* LEFT: event details */}
-            <div className={`flex flex-col gap-3 lg:gap-4 flex-1 ${hasPoster ? "max-w-xl" : "max-w-3xl"}`}>
-              {/* badges */}
+            {/* LEFT: Event Details (~30% of width on tablet & desktop) */}
+            <div className={`flex flex-col gap-2.5 sm:gap-3 lg:gap-3.5 w-full ${hasPoster ? "sm:w-[34%] md:w-[32%] lg:w-[30%] flex-shrink-0" : "max-w-3xl mx-auto text-center items-center"}`}>
+              {/* Badges */}
               {(event.isBlockchain || event.isSponsored) && (
-                <div className="flex gap-2 flex-wrap">
+                <div className="flex gap-1.5 sm:gap-2 flex-wrap">
                   {event.isBlockchain && (
-                    <span className="bg-[#1B1B23]/85 text-white text-[10px] font-bold px-3 py-1 rounded-full font-label backdrop-blur-sm">
+                    <span className="bg-[#1B1B23]/85 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full font-label backdrop-blur-sm">
                       ⛓ On-Chain
                     </span>
                   )}
                   {event.isSponsored && (
-                    <span className="bg-[#FFB020]/20 text-[#8C6000] text-[10px] font-bold px-3 py-1 rounded-full border border-[#FFB020]/40 font-label">
-                      ✦ Sponsored
+                    <span className="bg-[#FFB020]/20 text-[#8C6000] text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[#FFB020]/40 font-label">
+                      ✦ Featured
                     </span>
                   )}
                 </div>
               )}
 
-              {/* date */}
-              <p className="text-xs sm:text-sm lg:text-[15px] text-[#5A5A72] font-label tracking-wide">
+              {/* Date */}
+              <p className="text-xs sm:text-[13px] lg:text-sm font-bold text-[#FF4E7A] font-label tracking-wide">
                 {heroDate(event.date, event.timezone)}
               </p>
 
-              {/* title */}
-              <h2 className="text-[20px] sm:text-2xl md:text-3xl lg:text-[36px] xl:text-5xl font-display font-bold text-[#1B1B23] leading-[1.1]">
+              {/* Title */}
+              <h2 className="text-xl sm:text-2xl md:text-[28px] lg:text-[34px] xl:text-[38px] font-display font-extrabold text-[#1B1B23] leading-[1.14] line-clamp-3">
                 {event.name}
               </h2>
 
-              {/* venue */}
-              <p className="text-xs sm:text-sm lg:text-[15px] text-[#4B4B5A] font-medium">
+              {/* Venue */}
+              <p className="text-xs sm:text-[13px] lg:text-sm text-[#4B4B5A] font-medium truncate">
                 {eventLocationLine(event)}
               </p>
 
-              {/* price */}
-              <p className="text-xs sm:text-sm lg:text-[15px] text-[#4B4B5A]">
+              {/* Price */}
+              <p className="text-xs sm:text-[13px] lg:text-sm font-bold text-[#1B1B23]">
                 {priceLabel(event)}
               </p>
 
@@ -491,22 +518,22 @@ export function HeroCarousel({ events = [] }) {
               <Link
                 to={`/events/${event.slug || event.id}`}
                 className="
-                  self-start mt-2 inline-flex items-center
-                  bg-[#1B1B23] hover:bg-[#2d2d3a] active:bg-black
-                  text-white font-label font-bold text-sm
-                  px-6 py-3 rounded-full shadow-md
-                  transition-all duration-150 active:scale-95
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B1B23]/50 focus-visible:ring-offset-2
+                  self-start mt-1 sm:mt-1.5 inline-flex items-center
+                  bg-[#FF4E7A] hover:bg-[#e03d67] active:scale-95
+                  text-white font-label font-bold text-xs sm:text-sm
+                  px-6 py-2.5 sm:py-3 rounded-full shadow-[0_4px_16px_rgba(255,78,122,0.35)]
+                  transition-all duration-150
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4E7A]/50 focus-visible:ring-offset-2
                 "
               >
                 {event.minPrice === 0 ? "Register Free" : "Book tickets"}
               </Link>
             </div>
 
-            {/* RIGHT: poster card (hidden if no image) */}
+            {/* RIGHT: Wide Cover Photo (~70% of width on tablet & desktop) */}
             {hasPoster && (
-              <div className="flex-shrink-0">
-                <PosterCard event={event} fading={fading} />
+              <div className="w-full sm:w-[66%] md:w-[68%] lg:w-[70%] flex-1 flex items-center justify-center">
+                <CoverPhoto event={event} fading={fading} />
               </div>
             )}
           </div>
