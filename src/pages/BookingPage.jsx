@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, useSearchParams, Link } from "react-router-dom";
 import { api } from "@/lib/api";
 import { MOCK_EVENTS } from "@/lib/mockData";
@@ -37,6 +37,7 @@ export function BookingPage() {
   const [name, setName] = useState(getUser()?.name || "");
   const [email, setEmail] = useState(getUser()?.email || "");
   const [phone, setPhone] = useState("");
+  const [attendees, setAttendees] = useState([]);
   const [visitorType, setVisitorType] = useState("resident"); // resident | international
   const [paymentMethod, setPaymentMethod] = useState("card"); // card | apple | google | link
   const [cardName, setCardName] = useState(getUser()?.name || "");
@@ -174,6 +175,125 @@ export function BookingPage() {
     });
   };
 
+  const selectedTicketsList = useMemo(() => {
+    if (!event || !event.ticketTiers) return [];
+    const list = [];
+    event.ticketTiers.forEach((tier) => {
+      const qty = selectedTiers[tier.id] ?? 0;
+      for (let i = 0; i < qty; i++) {
+        list.push({
+          tierId: tier.id,
+          tierName: tier.name,
+          tierPrice: tier.price,
+          tierDescription: tier.description,
+          index: list.length,
+        });
+      }
+    });
+    return list;
+  }, [event, selectedTiers]);
+
+  useEffect(() => {
+    if (selectedTicketsList.length === 0) return;
+    setAttendees((prev) => {
+      const user = getUser();
+      const updated = [...prev];
+      for (let i = 0; i < selectedTicketsList.length; i++) {
+        if (!updated[i]) {
+          if (i === 0) {
+            updated[i] = {
+              name: user?.name || name || "",
+              email: user?.email || email || "",
+              phone: user?.phone || phone || "",
+              isMyself: true,
+            };
+          } else {
+            updated[i] = {
+              name: "",
+              email: "",
+              phone: "",
+              isMyself: false,
+            };
+          }
+        }
+      }
+      return updated.slice(0, selectedTicketsList.length);
+    });
+  }, [selectedTicketsList]);
+
+  const handleUpdateAttendee = (idx, field, value) => {
+    setAttendees((prev) => {
+      const next = [...prev];
+      next[idx] = { ...next[idx], [field]: value };
+      if (idx === 0) {
+        if (field === "name") setName(value);
+        if (field === "email") setEmail(value);
+        if (field === "phone") setPhone(value);
+      }
+      return next;
+    });
+  };
+
+  const handleToggleMyself = (idx) => {
+    const user = getUser();
+    const userAccountName = user?.name || "Pass Holder";
+    const userAccountEmail = user?.email || "";
+    const userAccountPhone = user?.phone || "";
+
+    setAttendees((prev) => {
+      const next = [...prev];
+      const current = next[idx] || {};
+      const newIsMyself = !current.isMyself;
+
+      if (newIsMyself) {
+        return next.map((att, i) => {
+          if (i === idx) {
+            return {
+              ...att,
+              isMyself: true,
+              name: userAccountName,
+              email: userAccountEmail,
+              phone: userAccountPhone,
+            };
+          }
+          // When this ticket is marked for myself, empty the fields in other cards that previously
+          // had "isMyself" or had the user's account email so no duplicate emails or inputs exist across cards
+          if (att.isMyself || (userAccountEmail && att.email?.toLowerCase() === userAccountEmail.toLowerCase())) {
+            return {
+              ...att,
+              isMyself: false,
+              name: "",
+              email: "",
+              phone: "",
+            };
+          }
+          return {
+            ...att,
+            isMyself: false,
+          };
+        });
+      } else {
+        // Unchecking "This ticket is for myself" clears this card so user can enter guest details
+        return next.map((att, i) => {
+          if (i === idx) {
+            return {
+              ...att,
+              isMyself: false,
+              name: "",
+              email: "",
+              phone: "",
+            };
+          }
+          return att;
+        });
+      }
+    });
+
+    setName(userAccountName);
+    setEmail(userAccountEmail);
+    setPhone(userAccountPhone);
+  };
+
   const totalTickets = Object.values(selectedTiers).reduce((a, b) => a + b, 0);
   const totalPrice = event
     ? (event.ticketTiers || []).reduce(
@@ -220,6 +340,61 @@ export function BookingPage() {
       setOrderId(generatedId);
       setIsProcessingPayment(false);
       setBookingSuccess(true);
+
+      // Save pass into localStorage so My Passes page displays it
+      try {
+        const dateObj = new Date(event.date);
+        const dateStr = dateObj.toLocaleDateString("en-IE", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+        const timeStr = dateObj.toLocaleTimeString("en-IE", {
+          hour: "numeric",
+          minute: "2-digit",
+        });
+        const primaryHolder = attendees[0]?.name || name || "Pass Holder";
+        const newTicket = {
+          id: `order-${generatedId}`,
+          ticketCode: generatedId,
+          status: "upcoming",
+          tab: "upcoming",
+          isLive: false,
+          ticketsCount: selectedTicketsList.length,
+          meta: `${selectedTicketsList.length} ${selectedTicketsList.length > 1 ? "passes" : "pass"} • ${dateStr}, ${timeStr}`,
+          title: event.name,
+          venue: event.venue || event.city,
+          date: `${dateStr} • ${timeStr}`,
+          tier: selectedTicketsList.map((t) => t.tierName).join(", "),
+          gate: "Gate 1 • Main Entrance",
+          holder: primaryHolder,
+          attendees: attendees.map((a, i) => ({
+            name: a.name || (i === 0 ? primaryHolder : `Guest ${i + 1}`),
+            email: a.email || email,
+            phone: a.phone || phone,
+            tier: selectedTicketsList[i]?.tierName || "General Admission",
+            code: `${generatedId}-${String(i + 1).padStart(2, "0")}`,
+          })),
+          image: event.image || "/images/figma-sample/goa/goa-hero.png",
+          fallbackImage: "/music-entertainment.webp",
+          bottomLeft: {
+            type: "text",
+            text: "Your passes are confirmed • E-Ticket ready",
+            color: "text-neutral-600",
+          },
+          bottomRight: {
+            type: "view",
+            text: "Show pass",
+            color: "text-[#FF4E7A]",
+          },
+        };
+
+        const existing = JSON.parse(localStorage.getItem("passqo_user_tickets") || "[]");
+        localStorage.setItem("passqo_user_tickets", JSON.stringify([newTicket, ...existing]));
+      } catch (err) {
+        console.error("Failed saving ticket to localStorage", err);
+      }
     }, 750);
   };
 
@@ -456,61 +631,120 @@ export function BookingPage() {
       {step === 2 && (
         <main className="max-w-[760px] md:max-w-[1100px] w-full mx-auto px-4 sm:px-6 py-6 animate-in fade-in duration-200">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-7 items-start">
-            {/* Left Column: Buyer Information Form */}
+            {/* Left Column: Buyer & Attendee Information Cards */}
             <div className="md:col-span-7 space-y-5">
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-[#1B1B23] tracking-tight">
-                  Add buyer information
+                  {selectedTicketsList.length > 1 ? "Attendee & Buyer Information" : "Add buyer information"}
                 </h2>
+                <p className="text-xs text-[#8C8C9E] mt-0.5">
+                  {selectedTicketsList.length > 1
+                    ? `Please enter attendee details for each of your ${selectedTicketsList.length} passes.`
+                    : "Enter your contact details to receive your digital pass QR code."}
+                </p>
               </div>
 
-              <div className="bg-white/85 backdrop-blur-2xl backdrop-saturate-180 rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-white/90 shadow-[0_8px_30px_rgba(0,0,0,0.04),inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_-1px_1.5px_rgba(255,255,255,0.4)] space-y-4">
-                {/* Full name input */}
-                <div className="relative">
-                  <label className="text-[11px] font-bold text-[#8C8C9E] uppercase tracking-wider absolute left-4 top-2 pointer-events-none">
-                    Full name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Enter your full name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full pt-6 pb-2.5 px-4 bg-white/70 border border-black/8 rounded-xl text-sm font-semibold text-[#1B1B23] focus:outline-none focus:border-[#FF4E7A] focus:ring-1 focus:ring-[#FF4E7A] transition-all"
-                  />
-                </div>
+              {/* One Information Card per Selected Ticket */}
+              <div className="space-y-4">
+                {(selectedTicketsList.length > 0 ? selectedTicketsList : [{ tierName: "General Admission", index: 0 }]).map((t, idx) => {
+                  const att = attendees[idx] || {
+                    name: idx === 0 ? name : "",
+                    email: idx === 0 ? email : "",
+                    phone: idx === 0 ? phone : "",
+                    isMyself: idx === 0,
+                  };
 
-                {/* Mobile number input */}
-                <div className="relative">
-                  <label className="text-[11px] font-bold text-[#8C8C9E] uppercase tracking-wider absolute left-4 top-2 pointer-events-none">
-                    Mobile number
-                  </label>
-                  <input
-                    type="tel"
-                    placeholder="e.g. +353 87 123 4567"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="w-full pt-6 pb-2.5 px-4 bg-white/70 border border-black/8 rounded-xl text-sm font-semibold text-[#1B1B23] focus:outline-none focus:border-[#FF4E7A] focus:ring-1 focus:ring-[#FF4E7A] transition-all"
-                  />
-                </div>
+                  return (
+                    <div
+                      key={idx}
+                      className="bg-white/85 backdrop-blur-2xl backdrop-saturate-180 rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-white/90 shadow-[0_8px_30px_rgba(0,0,0,0.04),inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_-1px_1.5px_rgba(255,255,255,0.4)] space-y-4"
+                    >
+                      {/* Top of Card: Prominent Ticket Name & "This ticket is for myself" Button */}
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/6">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-6 h-6 rounded-full bg-pink-50 text-[#FF4E7A] text-xs font-bold flex items-center justify-center flex-shrink-0">
+                            {idx + 1}
+                          </span>
+                          <div>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C8C9E] block leading-none">
+                              Ticket {idx + 1} of {selectedTicketsList.length || 1}
+                            </span>
+                            <h3 className="font-extrabold text-sm sm:text-base text-[#1B1B23] tracking-tight mt-0.5">
+                              {t.tierName}
+                            </h3>
+                          </div>
+                        </div>
 
-                {/* Email address input */}
-                <div className="relative">
-                  <label className="text-[11px] font-bold text-[#8C8C9E] uppercase tracking-wider absolute left-4 top-2 pointer-events-none">
-                    Email address (Tickets sent here) *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="your.email@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pt-6 pb-2.5 px-4 bg-white/70 border border-black/8 rounded-xl text-sm font-semibold text-[#1B1B23] focus:outline-none focus:border-[#FF4E7A] focus:ring-1 focus:ring-[#FF4E7A] transition-all"
-                  />
-                </div>
+                        {/* "This ticket is for myself" toggle button like airline tickets */}
+                        <button
+                          type="button"
+                          onClick={() => handleToggleMyself(idx)}
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer select-none active:scale-95 border ${
+                            att.isMyself
+                              ? "bg-[#FF4E7A] text-white border-[#FF4E7A] shadow-xs"
+                              : "bg-white text-neutral-700 border-neutral-200 hover:border-[#FF4E7A] hover:text-[#FF4E7A]"
+                          }`}
+                        >
+                          <UserIcon className="w-3.5 h-3.5" />
+                          <span>{att.isMyself ? "✓ This ticket is for myself" : "This ticket is for myself"}</span>
+                        </button>
+                      </div>
+
+                      {/* Attendee Form Inputs */}
+                      <div className="space-y-3.5">
+                        {/* Full name input */}
+                        <div className="relative">
+                          <label className="text-[11px] font-bold text-[#8C8C9E] uppercase tracking-wider absolute left-4 top-2 pointer-events-none">
+                            Attendee full name *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            placeholder="Enter attendee full name"
+                            value={att.name}
+                            onChange={(e) => handleUpdateAttendee(idx, "name", e.target.value)}
+                            className="w-full pt-6 pb-2.5 px-4 bg-white/70 border border-black/8 rounded-xl text-sm font-semibold text-[#1B1B23] focus:outline-none focus:border-[#FF4E7A] focus:ring-1 focus:ring-[#FF4E7A] transition-all"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                          {/* Email address input */}
+                          <div className="relative">
+                            <label className="text-[11px] font-bold text-[#8C8C9E] uppercase tracking-wider absolute left-4 top-2 pointer-events-none">
+                              Email (Ticket sent here) *
+                            </label>
+                            <input
+                              type="email"
+                              required
+                              placeholder="attendee.email@example.com"
+                              value={att.email}
+                              onChange={(e) => handleUpdateAttendee(idx, "email", e.target.value)}
+                              className="w-full pt-6 pb-2.5 px-4 bg-white/70 border border-black/8 rounded-xl text-sm font-semibold text-[#1B1B23] focus:outline-none focus:border-[#FF4E7A] focus:ring-1 focus:ring-[#FF4E7A] transition-all"
+                            />
+                          </div>
+
+                          {/* Mobile number input */}
+                          <div className="relative">
+                            <label className="text-[11px] font-bold text-[#8C8C9E] uppercase tracking-wider absolute left-4 top-2 pointer-events-none">
+                              Mobile number
+                            </label>
+                            <input
+                              type="tel"
+                              placeholder="+353 87 123 4567"
+                              value={att.phone}
+                              onChange={(e) => handleUpdateAttendee(idx, "phone", e.target.value)}
+                              className="w-full pt-6 pb-2.5 px-4 bg-white/70 border border-black/8 rounded-xl text-sm font-semibold text-[#1B1B23] focus:outline-none focus:border-[#FF4E7A] focus:ring-1 focus:ring-[#FF4E7A] transition-all"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
 
                 {/* Radio selection: Resident vs International visitor */}
-                <div className="flex items-center gap-6 pt-1">
+                <div className="bg-white/85 backdrop-blur-2xl backdrop-saturate-180 rounded-2xl p-4 border border-white/90 shadow-2xs flex items-center gap-6">
+                  <span className="text-xs font-bold text-[#8C8C9E]">Visitor Category:</span>
                   <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#1B1B23]">
                     <input
                       type="radio"
@@ -738,10 +972,12 @@ export function BookingPage() {
               </div>
               <div className="min-w-0">
                 <p className="font-bold text-xs sm:text-sm text-[#1B1B23] truncate">
-                  Buying passes for <span className="font-extrabold">{name}</span>
+                  {selectedTicketsList.length > 1
+                    ? `Buying ${selectedTicketsList.length} passes (Lead: ${attendees[0]?.name || name})`
+                    : `Buying pass for ${attendees[0]?.name || name}`}
                 </p>
                 <p className="text-[11px] text-[#8C8C9E] font-medium truncate mt-0.5">
-                  {phone || "+353 87 123 4567"} · {email}
+                  {(attendees[0]?.phone || phone) || "+353 87 123 4567"} · {(attendees[0]?.email || email)}
                 </p>
               </div>
             </div>

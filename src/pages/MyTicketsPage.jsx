@@ -166,7 +166,15 @@ export function MyTicketsPage() {
   }, []);
 
   const [activeTab, setActiveTab] = useState("all"); // "all" | "upcoming" | "live" | "past" | "waitlist" | "resale"
-  const [tickets, setTickets] = useState(TICKETS_DATA);
+  const [tickets, setTickets] = useState(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem("passqo_user_tickets") || "[]");
+      if (Array.isArray(stored) && stored.length > 0) {
+        return [...stored, ...TICKETS_DATA];
+      }
+    } catch {}
+    return TICKETS_DATA;
+  });
   const [selectedTicket, setSelectedTicket] = useState(null);
 
   const counts = {
@@ -375,8 +383,17 @@ export function MyTicketsPage() {
                       {ticket.title}
                     </h2>
 
-                    <div className="text-xs text-neutral-500 font-medium line-clamp-1 mt-1">
-                      {ticket.venue}
+                    <div className="flex items-center gap-2 mt-1 flex-wrap">
+                      <span className="text-xs text-neutral-500 font-medium line-clamp-1">
+                        {ticket.venue}
+                      </span>
+                      {ticket.ticketsCount > 1 && (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#FF4E7A] bg-[#FFF0F4] border border-[#FFD5E0] px-2 py-0.5 rounded-full shadow-2xs">
+                          <TicketIcon className="w-2.5 h-2.5" />
+                          <span>{ticket.ticketsCount} Passes</span>
+                          <ChevronRight className="w-2.5 h-2.5 stroke-[2.5]" />
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -419,10 +436,11 @@ export function MyTicketsPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedTicket(ticket)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-neutral-700 hover:text-[#FF4E7A] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-800 hover:text-[#FF4E7A] transition-colors cursor-pointer"
                   >
                     <QrCode className="w-3.5 h-3.5 text-[#FF4E7A]" />
-                    <span>Show pass</span>
+                    <span>{ticket.ticketsCount > 1 ? `Show ${ticket.ticketsCount} passes` : "Show pass"}</span>
+                    {ticket.ticketsCount > 1 && <ChevronRight className="w-3.5 h-3.5 stroke-[2.5] text-[#FF4E7A]" />}
                   </button>
 
                   {/* Secondary Rating / Feedback Action if past */}
