@@ -1059,21 +1059,19 @@ function EventDetailPageInner() {
     <div className="min-h-screen bg-[#F8F5F0] pt-0 lg:pt-16">
       {/* ── MOBILE / TABLET FIXED TOP BAR (< lg): Buttons & Event Name Fixed at Top After Scrolling ── */}
       <div
-        className={`lg:hidden fixed top-0 left-0 right-0 z-40 px-3.5 sm:px-5 py-2.5 sm:py-3 transition-all duration-300 flex items-center justify-between gap-2 ${
-          isHeroScrolled
-            ? "bg-white/90 backdrop-blur-2xl backdrop-saturate-180 border-b border-black/8 shadow-[0_4px_20px_rgba(0,0,0,0.06),inset_0_-1px_1px_rgba(255,255,255,0.7)]"
-            : "bg-transparent border-b border-transparent"
-        }`}
+        className={`lg:hidden fixed top-0 left-0 right-0 z-40 px-3.5 sm:px-5 py-2.5 sm:py-3 transition-all duration-300 flex items-center justify-between gap-2 ${isHeroScrolled
+          ? "bg-white/90 backdrop-blur-2xl backdrop-saturate-180 border-b border-black/8 shadow-[0_4px_20px_rgba(0,0,0,0.06),inset_0_-1px_1px_rgba(255,255,255,0.7)]"
+          : "bg-transparent border-b border-transparent"
+          }`}
       >
         {/* Left: Liquid Glass Back Button */}
         <button
           type="button"
           onClick={handleBackToEvents}
-          className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full transition-all flex items-center justify-center cursor-pointer active:scale-90 flex-shrink-0 ${
-            isHeroScrolled
-              ? "bg-white hover:bg-neutral-50 border border-black/10 text-[#1B1B23] shadow-xs"
-              : "bg-white/85 hover:bg-white backdrop-blur-2xl backdrop-saturate-180 border border-white/90 shadow-sm text-[#1B1B23]"
-          }`}
+          className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full transition-all flex items-center justify-center cursor-pointer active:scale-90 flex-shrink-0 ${isHeroScrolled
+            ? "bg-white hover:bg-neutral-50 border border-black/10 text-[#1B1B23] shadow-xs"
+            : "bg-white/85 hover:bg-white backdrop-blur-2xl backdrop-saturate-180 border border-white/90 shadow-sm text-[#1B1B23]"
+            }`}
           aria-label="Go back"
         >
           <ChevronLeft className="w-5 h-5 -translate-x-0.5 text-[#1B1B23]" />
@@ -1082,9 +1080,8 @@ function EventDetailPageInner() {
         {/* Center: Event Name (Fixed at top after scrolling!) */}
         <div className="flex-1 min-w-0 px-2 text-center">
           <h2
-            className={`font-extrabold text-xs sm:text-sm text-[#1B1B23] truncate transition-opacity duration-200 ${
-              isHeroScrolled ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
+            className={`font-extrabold text-xs sm:text-sm text-[#1B1B23] truncate transition-opacity duration-200 ${isHeroScrolled ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
           >
             {event.name}
           </h2>
@@ -1105,8 +1102,8 @@ function EventDetailPageInner() {
               ${interested
                 ? "bg-[#FF4E7A] border-[#FF4E7A] text-white shadow-[#FF4E7A]/30 shadow-md"
                 : isHeroScrolled
-                ? "bg-neutral-100/90 hover:bg-neutral-200/90 border-black/10 text-[#1B1B23]"
-                : "bg-black/45 hover:bg-black/65 border-white/25 text-white"
+                  ? "bg-neutral-100/90 hover:bg-neutral-200/90 border-black/10 text-[#1B1B23]"
+                  : "bg-black/45 hover:bg-black/65 border-white/25 text-white"
               }
             `}
             title="Add to wishlist"
@@ -1118,11 +1115,10 @@ function EventDetailPageInner() {
           <button
             type="button"
             onClick={handleShare}
-            className={`w-9 h-9 sm:w-auto sm:h-auto border text-xs font-semibold sm:py-1.5 sm:px-3 rounded-full transition-all flex items-center justify-center gap-1.5 backdrop-blur-xl shadow-sm cursor-pointer active:scale-90 ${
-              isHeroScrolled
-                ? "bg-neutral-100/90 hover:bg-neutral-200/90 border-black/10 text-[#1B1B23]"
-                : "bg-black/45 hover:bg-black/65 border-white/25 text-white"
-            }`}
+            className={`w-9 h-9 sm:w-auto sm:h-auto border text-xs font-semibold sm:py-1.5 sm:px-3 rounded-full transition-all flex items-center justify-center gap-1.5 backdrop-blur-xl shadow-sm cursor-pointer active:scale-90 ${isHeroScrolled
+              ? "bg-neutral-100/90 hover:bg-neutral-200/90 border-black/10 text-[#1B1B23]"
+              : "bg-black/45 hover:bg-black/65 border-white/25 text-white"
+              }`}
             title="Share event"
           >
             <Share2 className={`w-3.5 h-3.5 ${isHeroScrolled ? "text-[#1B1B23]" : "text-white"}`} />
@@ -1133,11 +1129,10 @@ function EventDetailPageInner() {
             href={calendarUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`w-9 h-9 sm:w-auto sm:h-auto border text-xs font-semibold sm:py-1.5 sm:px-3 rounded-full transition-all flex items-center justify-center gap-1.5 backdrop-blur-xl shadow-sm cursor-pointer active:scale-90 ${
-              isHeroScrolled
-                ? "bg-neutral-100/90 hover:bg-neutral-200/90 border-black/10 text-[#1B1B23]"
-                : "bg-black/45 hover:bg-black/65 border-white/25 text-white"
-            }`}
+            className={`w-9 h-9 sm:w-auto sm:h-auto border text-xs font-semibold sm:py-1.5 sm:px-3 rounded-full transition-all flex items-center justify-center gap-1.5 backdrop-blur-xl shadow-sm cursor-pointer active:scale-90 ${isHeroScrolled
+              ? "bg-neutral-100/90 hover:bg-neutral-200/90 border-black/10 text-[#1B1B23]"
+              : "bg-black/45 hover:bg-black/65 border-white/25 text-white"
+              }`}
             title="Add to calendar"
           >
             <CalendarPlus className={`w-3.5 h-3.5 ${isHeroScrolled ? "text-[#1B1B23]" : "text-white"}`} />
@@ -1306,11 +1301,10 @@ function EventDetailPageInner() {
                               e.stopPropagation();
                               setActiveMobileHeroIndex(idx);
                             }}
-                            className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
-                              idx === (activeMobileHeroIndex % Math.min(5, galleryImages.length))
-                                ? "w-3.5 bg-[#FF4E7A]"
-                                : "w-1.5 bg-white/45 hover:bg-white/70"
-                            }`}
+                            className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${idx === (activeMobileHeroIndex % Math.min(5, galleryImages.length))
+                              ? "w-3.5 bg-[#FF4E7A]"
+                              : "w-1.5 bg-white/45 hover:bg-white/70"
+                              }`}
                             aria-label={`Go to slide ${idx + 1}`}
                           />
                         ))}
@@ -1609,7 +1603,7 @@ function EventDetailPageInner() {
             {/* 2. THINGS TO KNOW & VENUE POLICIES (Placed directly below About) */}
             <ThingsToKnowFeature event={event} details={details} />
 
-            {/* 3. DYNAMIC HORIZONTAL NAVBAR WITH CATEGORY FEATURE TABS */}
+            {/* 3. EVENT FEATURES (Rendered sequentially one after another) */}
             <EventFeatureTabs event={event} details={details} />
 
             {/* 3. ORGANIZED BY SECTION (Clickable Organiser Profile Modal) */}
@@ -1955,11 +1949,10 @@ function EventDetailPageInner() {
                         <button
                           type="button"
                           onClick={handleToggleOrganiserFollow}
-                          className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                            organiserFollowing
-                              ? "bg-neutral-100 text-[#1B1B23] hover:bg-neutral-200"
-                              : "bg-[#1B1B23] text-white hover:bg-[#2D2D3A]"
-                          }`}
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${organiserFollowing
+                            ? "bg-neutral-100 text-[#1B1B23] hover:bg-neutral-200"
+                            : "bg-[#1B1B23] text-white hover:bg-[#2D2D3A]"
+                            }`}
                         >
                           {organiserFollowing ? (
                             <>
@@ -2048,9 +2041,8 @@ function EventDetailPageInner() {
                         {shortDate} - {doorsLabel.includes("at") ? doorsLabel.split("at")[1].trim() : startTime}
                       </span>
                       <ChevronUp
-                        className={`w-4 h-4 text-neutral-400 group-hover:text-[#1B1B23] transition-transform duration-200 ${
-                          isScheduleDayOpen ? "" : "rotate-180"
-                        }`}
+                        className={`w-4 h-4 text-neutral-400 group-hover:text-[#1B1B23] transition-transform duration-200 ${isScheduleDayOpen ? "" : "rotate-180"
+                          }`}
                       />
                     </button>
 
@@ -2089,9 +2081,8 @@ function EventDetailPageInner() {
                             {faq.q}
                           </span>
                           <ChevronDown
-                            className={`w-4 h-4 text-neutral-400 group-hover:text-[#1B1B23] transition-transform duration-200 flex-shrink-0 ${
-                              isOpen ? "rotate-180" : ""
-                            }`}
+                            className={`w-4 h-4 text-neutral-400 group-hover:text-[#1B1B23] transition-transform duration-200 flex-shrink-0 ${isOpen ? "rotate-180" : ""
+                              }`}
                           />
                         </button>
                         {isOpen && (
@@ -2121,9 +2112,8 @@ function EventDetailPageInner() {
                             {term.title}
                           </span>
                           <ChevronDown
-                            className={`w-4 h-4 text-neutral-400 group-hover:text-[#1B1B23] transition-transform duration-200 flex-shrink-0 ${
-                              isOpen ? "rotate-180" : ""
-                            }`}
+                            className={`w-4 h-4 text-neutral-400 group-hover:text-[#1B1B23] transition-transform duration-200 flex-shrink-0 ${isOpen ? "rotate-180" : ""
+                              }`}
                           />
                         </button>
                         {isOpen && (
@@ -2145,11 +2135,10 @@ function EventDetailPageInner() {
                     <button
                       type="button"
                       onClick={() => setLocationModalTab("map")}
-                      className={`flex-1 py-2 px-3 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                        locationModalTab === "map"
-                          ? "bg-white text-[#1B1B23] shadow-xs"
-                          : "text-[#6E6969] hover:text-[#1B1B23]"
-                      }`}
+                      className={`flex-1 py-2 px-3 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${locationModalTab === "map"
+                        ? "bg-white text-[#1B1B23] shadow-xs"
+                        : "text-[#6E6969] hover:text-[#1B1B23]"
+                        }`}
                     >
                       <MapPin className="w-3.5 h-3.5 text-[#FF4E7A]" />
                       <span>Map & Directions</span>
@@ -2157,11 +2146,10 @@ function EventDetailPageInner() {
                     <button
                       type="button"
                       onClick={() => setLocationModalTab("travel")}
-                      className={`flex-1 py-2 px-3 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                        locationModalTab === "travel"
-                          ? "bg-white text-[#1B1B23] shadow-xs"
-                          : "text-[#6E6969] hover:text-[#1B1B23]"
-                      }`}
+                      className={`flex-1 py-2 px-3 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${locationModalTab === "travel"
+                        ? "bg-white text-[#1B1B23] shadow-xs"
+                        : "text-[#6E6969] hover:text-[#1B1B23]"
+                        }`}
                     >
                       <Car className="w-3.5 h-3.5 text-[#FF4E7A]" />
                       <span>Travel & Ride-hailing</span>
@@ -2326,9 +2314,9 @@ function EventDetailPageInner() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setIsGalleryOpen(false);
           }}
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 animate-in fade-in duration-200 select-none"
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-2xl flex flex-col justify-between pt-20 sm:pt-24 lg:pt-24 pb-4 sm:pb-6 px-4 sm:px-6 animate-in fade-in duration-200 select-none"
         >
-          {/* Top Bar: Title, Counter & Close */}
+          {/* Top Bar: Title, Counter & Close (Positioned below the fixed top navbar) */}
           <div className="flex items-center justify-between z-10 max-w-6xl w-full mx-auto">
             <div>
               <h3 className="text-white font-bold text-sm sm:text-base truncate max-w-xs sm:max-w-md">
@@ -2377,12 +2365,12 @@ function EventDetailPageInner() {
             )}
 
             {/* Main Stage Image */}
-            <div className="relative max-h-[62vh] sm:max-h-[68vh] max-w-full flex items-center justify-center pointer-events-none">
+            <div className="relative max-h-[55vh] sm:max-h-[60vh] lg:max-h-[62vh] max-w-full flex items-center justify-center pointer-events-none">
               <img
                 key={activeGalleryIndex}
                 src={galleryImages[activeGalleryIndex % (galleryImages.length || 1)] || galleryImages[0] || primaryImage}
                 alt={`Gallery photo ${(activeGalleryIndex % (galleryImages.length || 1)) + 1}`}
-                className="max-h-[62vh] sm:max-h-[68vh] w-auto max-w-full object-contain rounded-2xl sm:rounded-3xl shadow-2xl animate-in zoom-in-95 duration-150 select-none pointer-events-none"
+                className="max-h-[55vh] sm:max-h-[60vh] lg:max-h-[62vh] w-auto max-w-full object-contain rounded-2xl sm:rounded-3xl shadow-2xl animate-in zoom-in-95 duration-150 select-none pointer-events-none"
                 draggable={false}
               />
             </div>
@@ -2415,11 +2403,10 @@ function EventDetailPageInner() {
                       ref={isActive ? activeThumbnailRef : null}
                       type="button"
                       onClick={() => setActiveGalleryIndex(idx)}
-                      className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden flex-shrink-0 cursor-pointer transition-all duration-200 ${
-                        isActive
-                          ? "ring-2 ring-[#FF4E7A] ring-offset-2 ring-offset-black scale-105 opacity-100"
-                          : "opacity-45 hover:opacity-85 border border-white/10"
-                      }`}
+                      className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden flex-shrink-0 cursor-pointer transition-all duration-200 ${isActive
+                        ? "ring-2 ring-[#FF4E7A] ring-offset-2 ring-offset-black scale-105 opacity-100"
+                        : "opacity-45 hover:opacity-85 border border-white/10"
+                        }`}
                     >
                       <img
                         src={img}
