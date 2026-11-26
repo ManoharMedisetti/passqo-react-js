@@ -190,13 +190,13 @@ export function MyTicketsPage() {
 
   return (
     <div className="min-h-screen bg-[#F5F0EB] text-[#1B1B23]">
-      <SubPageHeader title="My Tickets" />
+      <SubPageHeader title="My Passes" />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24 md:pt-20 pb-16">
         {/* Page Header matching I.html */}
         <div className="mb-6">
           <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-[#1B1B23] tracking-tight">
-            My Tickets
+            My Passes
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 font-medium mt-1">
             All your events, in one place
@@ -415,14 +415,14 @@ export function MyTicketsPage() {
 
                 {/* Right Action Buttons */}
                 <div className="flex items-center gap-3 flex-shrink-0">
-                  {/* Always provide Show ticket action */}
+                  {/* Always provide Show pass action */}
                   <button
                     type="button"
                     onClick={() => setSelectedTicket(ticket)}
                     className="inline-flex items-center gap-1 text-xs font-bold text-neutral-700 hover:text-[#FF4E7A] transition-colors cursor-pointer"
                   >
                     <QrCode className="w-3.5 h-3.5 text-[#FF4E7A]" />
-                    <span>Show ticket</span>
+                    <span>Show pass</span>
                   </button>
 
                   {/* Secondary Rating / Feedback Action if past */}
@@ -472,7 +472,7 @@ export function MyTicketsPage() {
 
             <div>
               <h3 className="font-display font-extrabold text-sm sm:text-base text-[#1B1B23]">
-                Tickets, memories, and new adventures.
+                Passes, memories, and new adventures.
               </h3>
               <p className="text-xs text-neutral-600 font-medium mt-0.5">
                 Your next experience is waiting in Dublin.

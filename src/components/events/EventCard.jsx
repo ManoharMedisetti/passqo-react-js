@@ -134,7 +134,7 @@ export function EventCard({
           {/* Top Badges */}
           <div className="absolute top-2.5 sm:top-3 left-2.5 sm:left-3 flex flex-wrap gap-1 sm:gap-1.5 z-10 pointer-events-none">
             {isSellingFast && !isSoldOut && (
-              <span className="inline-flex items-center gap-1.5 bg-black/45 backdrop-blur-md border border-white/20 text-white text-[9px] sm:text-[10px] font-medium px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full shadow-sm tracking-wide select-none">
+              <span className="inline-flex items-center gap-1 bg-black/25 backdrop-blur-md text-white text-[9px] sm:text-[10px] font-bold px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-white/30 shadow-xs font-label">
                 <Flame className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#FF4E7A] fill-[#FF4E7A] animate-pulse" />
                 <span>Selling Fast</span>
               </span>
@@ -166,11 +166,10 @@ export function EventCard({
             "
           >
             <Heart
-              className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors ${
-                wishlisted
-                  ? "fill-[#FF4E7A] text-[#FF4E7A]"
-                  : "text-white"
-              }`}
+              className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors ${wishlisted
+                ? "fill-[#FF4E7A] text-[#FF4E7A]"
+                : "text-white"
+                }`}
             />
           </button>
 
@@ -202,16 +201,19 @@ export function EventCard({
             {name}
           </h3>
 
-          {/* Location & Attendance */}
-          <div className="flex items-center justify-between text-[10px] sm:text-xs text-[#6B6B80] font-medium gap-1.5 sm:gap-2">
-            <div className="flex items-center gap-1 truncate">
+          {/* Location & Attendance with vertical divider line */}
+          <div className="flex items-center text-[10px] sm:text-xs text-[#6B6B80] font-medium gap-1.5 sm:gap-2 min-w-0">
+            <div className="flex items-center gap-1 truncate min-w-0">
               <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#8C8C9E] flex-shrink-0" />
               <span className="truncate">{eventLocationLine({ venue, city })}</span>
             </div>
             {going > 0 && (
-              <span className="flex-shrink-0 text-[9px] sm:text-[11px] font-semibold text-[#8C8C9E]">
-                {going > 999 ? `${(going / 1000).toFixed(1)}k` : going} going
-              </span>
+              <>
+                <span className="w-px h-2.5 sm:h-3 bg-black/15 flex-shrink-0" aria-hidden="true" />
+                <span className="flex-shrink-0 text-[9px] sm:text-[11px] font-semibold text-[#8C8C9E] whitespace-nowrap">
+                  {going > 999 ? `${(going / 1000).toFixed(1)}k` : going} going
+                </span>
+              </>
             )}
           </div>
 
@@ -249,7 +251,7 @@ export function EventCard({
                 shadow-[0_1px_4px_rgba(0,0,0,0.04)] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]
                 transition-all duration-200
               ">
-                <span>Book Now</span>
+                <span>Book pass</span>
                 <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#1B1B23]/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1B1B23]" />
               </div>
             )}

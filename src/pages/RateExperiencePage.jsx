@@ -77,7 +77,7 @@ export function RateExperiencePage() {
           className="hidden md:inline-flex items-center gap-1.5 text-xs font-bold text-[#FF4E7A] hover:text-[#E03A64] transition-colors mb-3 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to My Tickets</span>
+          <span>Back to My Passes</span>
         </Link>
 
         {/* Page Intro - Compact on mobile */}
@@ -444,7 +444,7 @@ export function RateExperiencePage() {
               onClick={() => navigate("/tickets")}
               className="w-full py-3 rounded-2xl bg-[#1B1B23] hover:bg-black text-white font-bold text-xs sm:text-sm shadow-sm transition-all active:scale-98 cursor-pointer mt-2"
             >
-              Back to My Tickets
+              Back to My Passes
             </button>
           </div>
         </div>

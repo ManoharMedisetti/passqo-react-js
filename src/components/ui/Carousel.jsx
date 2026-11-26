@@ -11,7 +11,7 @@ export const SECTION_TITLE = "font-display font-bold text-xl sm:text-2xl md:text
  */
 export function Carousel({
   title,
-  seeAllHref,
+  seeAllHref = "/events",
   toolbar,
   dots = true,
   children = [],
@@ -60,8 +60,42 @@ export function Carousel({
   return (
     <section className="space-y-5 lg:space-y-8">
       {title && (
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <h2 className={SECTION_TITLE}>{title}</h2>
+
+          <div className="flex items-center gap-2.5 sm:gap-4 flex-shrink-0">
+            {seeAllHref && (
+              <Link
+                to={seeAllHref}
+                className="text-xs sm:text-sm font-bold text-[#FF4E7A] hover:text-[#e03d67] transition-colors whitespace-nowrap focus:outline-none"
+              >
+                See all
+              </Link>
+            )}
+
+            {pages > 1 && (
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollByPage(-1)}
+                  disabled={!canPrev}
+                  aria-label="Previous page"
+                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#1B1B23] border border-black/10 shadow-xs flex items-center justify-center transition-all hover:bg-neutral-50 hover:shadow-sm disabled:opacity-30 disabled:cursor-not-allowed active:scale-95"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2.5} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollByPage(1)}
+                  disabled={!canNext}
+                  aria-label="Next page"
+                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#1B1B23] border border-black/10 shadow-xs flex items-center justify-center transition-all hover:bg-neutral-50 hover:shadow-sm disabled:opacity-30 disabled:cursor-not-allowed active:scale-95"
+                >
+                  <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2.5} />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -78,44 +112,19 @@ export function Carousel({
       </div>
 
       {dots && pages > 1 && (
-        <div className="flex items-center justify-center gap-3 pt-2">
-          {/* Chevron Left Before Dots */}
-          <button
-            type="button"
-            onClick={() => scrollByPage(-1)}
-            disabled={!canPrev}
-            aria-label="Previous page"
-            className="w-8 h-8 rounded-full bg-white text-[#1B1B23] border border-black/10 shadow-xs flex items-center justify-center transition-all hover:bg-neutral-50 hover:shadow-sm disabled:opacity-30 disabled:cursor-not-allowed active:scale-95"
-          >
-            <ChevronLeft className="w-4 h-4" strokeWidth={2.5} />
-          </button>
-
-          {/* Pagination Dots */}
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Carousel pages">
-            {Array.from({ length: pages }, (_, i) => (
-              <button
-                key={i}
-                role="tab"
-                aria-selected={i === page}
-                aria-label={`Page ${i + 1} of ${pages}`}
-                onClick={() => goTo(i)}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === page ? "w-4 bg-[#FF4E7A]" : "w-1.5 bg-[#1B1B23]/25 hover:bg-[#1B1B23]/40"
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Chevron Right After Dots */}
-          <button
-            type="button"
-            onClick={() => scrollByPage(1)}
-            disabled={!canNext}
-            aria-label="Next page"
-            className="w-8 h-8 rounded-full bg-white text-[#1B1B23] border border-black/10 shadow-xs flex items-center justify-center transition-all hover:bg-neutral-50 hover:shadow-sm disabled:opacity-30 disabled:cursor-not-allowed active:scale-95"
-          >
-            <ChevronRight className="w-4 h-4" strokeWidth={2.5} />
-          </button>
+        <div className="flex items-center justify-center gap-1.5 pt-2" role="tablist" aria-label="Carousel pages">
+          {Array.from({ length: pages }, (_, i) => (
+            <button
+              key={i}
+              role="tab"
+              aria-selected={i === page}
+              aria-label={`Page ${i + 1} of ${pages}`}
+              onClick={() => goTo(i)}
+              className={`h-1.5 rounded-full transition-all ${
+                i === page ? "w-4 bg-[#FF4E7A]" : "w-1.5 bg-[#1B1B23]/25 hover:bg-[#1B1B23]/40"
+              }`}
+            />
+          ))}
         </div>
       )}
     </section>

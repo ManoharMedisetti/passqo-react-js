@@ -131,7 +131,7 @@ export function ProfileSidebarMenu({ isOpen, onClose, user }) {
         <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:text-[#2C2738] group-hover:translate-x-0.5 transition-all flex-shrink-0" />
       </button>
 
-      {/* 2. My Tickets */}
+      {/* 2. My Passes */}
       <button
         type="button"
         onClick={() => handleItemClick("/tickets")}
@@ -143,10 +143,10 @@ export function ProfileSidebarMenu({ isOpen, onClose, user }) {
           </div>
           <div className="min-w-0">
             <p className="font-display font-bold text-xs sm:text-sm text-[#1B1B23] truncate group-hover:text-[#FF4E7A] transition-colors">
-              My Tickets
+              My Passes
             </p>
             <p className="text-[11px] text-[#8C8C9E] font-medium truncate mt-0.5">
-              View and manage your tickets
+              View and manage your passes
             </p>
           </div>
         </div>

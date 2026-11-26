@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Search, Calendar, MapPin } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, Calendar, MapPin, Users, Heart } from "lucide-react";
 import { motion } from "framer-motion";
 import { categoryLabel } from "@/lib/eventCategories";
 import { eventLocationLine } from "@/lib/eventLocation";
@@ -74,7 +74,7 @@ function posterSrc(event) {
 /* ─────────────────────────────────────────────────────────────────
    BACKGROUND LAYER
    • Mobile: Full-bleed image + black 50 fade overlay
-   • Desktop: blurred ambient image + white-left fade
+   • Desktop: blurred ambient image extending seamlessly into second section
 ──────────────────────────────────────────────────────────────────── */
 function HeroBg({ event, fading }) {
   const src = posterSrc(event) || event.image;
@@ -82,101 +82,80 @@ function HeroBg({ event, fading }) {
 
   return (
     <>
-      {/* ── MOBILE BACKGROUND: Crisp image with black 50 fade overlay ── */}
-      <div className="sm:hidden absolute inset-0 overflow-hidden">
-        {src ? (
-          <img
-            key={`mobile-bg-${event.id}`}
-            src={src}
-            alt=""
-            aria-hidden="true"
-            className={`
-              absolute inset-0 w-full h-full object-cover object-center
-              transition-opacity duration-300
-              ${fading ? "opacity-0" : "opacity-100"}
-            `}
-          />
-        ) : (
-          <div
-            className="absolute inset-0 transition-opacity duration-300"
-            style={{ background: "linear-gradient(135deg, #1A1A24 0%, #2D1B2D 50%, #15151E 100%)" }}
-          />
-        )}
-        {/* Black 50 fade on top */}
-        <div className="absolute inset-0 bg-black/50" />
-        {/* Soft bottom vignette blending into body background */}
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F5F0EB] via-[#F5F0EB]/60 to-transparent pointer-events-none" />
-      </div>
-
-      {/* ── DESKTOP BACKGROUND (>= sm): Elegant blurred bloom + white fade ── */}
-      <div className="hidden sm:block absolute inset-0 overflow-hidden">
+      {/* ── MOBILE BACKGROUND: Atmospheric blurred image covering navbar & top area, smoothly fading ── */}
+      <div className="sm:hidden absolute inset-x-0 -top-20 h-[480px] xs:h-[520px] overflow-hidden pointer-events-none z-0">
         {src ? (
           <>
             <img
-              key={`desktop-bg-${event.id}`}
+              key={`mobile-ambient-bg-${event.id}`}
               src={src}
               alt=""
               aria-hidden="true"
               className={`
                 absolute inset-0 w-full h-full object-cover object-center
-                scale-[1.12] blur-[72px]
-                transition-opacity duration-500
-                ${fading ? "opacity-0" : "opacity-75"}
+                scale-125 blur-[54px] saturate-[1.3]
+                transition-opacity duration-400
+                ${fading ? "opacity-0" : "opacity-35"}
               `}
-              style={{ filter: "blur(72px) saturate(1.4)" }}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/55 to-white/10" />
-            <div className="absolute inset-0 bg-gradient-to-t from-white/40 via-transparent to-transparent" />
+            {/* Soft gradient fading into page background #F5F0EB */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#F5F0EB]/20 via-[#F5F0EB]/60 to-[#F5F0EB]" />
           </>
         ) : (
-          <>
-            <div
-              className="absolute inset-0 transition-opacity duration-500"
-              style={{ background: preset.bg }}
-            />
-            <div
-              className="absolute rounded-full blur-[100px] pointer-events-none"
-              style={{
-                background: preset.blob1,
-                width: "55%",
-                height: "140%",
-                top: "-30%",
-                left: "-10%",
-              }}
-            />
-            <div
-              className="absolute rounded-full blur-[80px] pointer-events-none"
-              style={{
-                background: preset.blob2,
-                width: "45%",
-                height: "130%",
-                bottom: "-20%",
-                right: "-5%",
-              }}
-            />
-            <div
-              className="absolute rounded-full blur-[60px] pointer-events-none"
-              style={{
-                background: preset.blob3,
-                width: "30%",
-                height: "80%",
-                top: "10%",
-                left: "38%",
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-white/70 via-white/30 to-transparent" />
-          </>
+          <div
+            className="absolute inset-0 transition-opacity duration-300"
+            style={{ background: "linear-gradient(180deg, rgba(255,78,122,0.12) 0%, rgba(245,240,235,0.8) 70%, #F5F0EB 100%)" }}
+          />
         )}
       </div>
+
+      {/* ── DESKTOP & TABLET: Ambient glow with zero straight lines and smooth cubic feathered corners ── */}
+      {src ? (
+        <div className="hidden sm:block absolute inset-0 -bottom-24 pointer-events-none z-0">
+          <div
+            key={`desktop-ambient-bg-${event.id}`}
+            className="absolute pointer-events-none transition-opacity duration-500"
+            style={{
+              top: "-20px",
+              right: "-80px",
+              width: "75%",
+              height: "125%",
+              backgroundImage: `url(${src})`,
+              backgroundPosition: "center",
+              backgroundSize: "cover",
+              filter: "blur(72px) saturate(1.45)",
+              opacity: fading ? 0 : 0.44,
+              WebkitMaskImage:
+                "radial-gradient(ellipse 75% 70% at 65% 52%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.8) 35%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.2) 65%, rgba(0,0,0,0.05) 78%, transparent 88%)",
+              maskImage:
+                "radial-gradient(ellipse 75% 70% at 65% 52%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.8) 35%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.2) 65%, rgba(0,0,0,0.05) 78%, transparent 88%)",
+            }}
+            aria-hidden="true"
+          />
+        </div>
+      ) : (
+        <div className="hidden sm:block absolute inset-0 pointer-events-none transition-opacity duration-500" style={{ background: preset.bg }}>
+          <div
+            className="absolute rounded-full blur-[90px] pointer-events-none"
+            style={{
+              background: preset.blob2,
+              width: "60%",
+              height: "90%",
+              bottom: "-10%",
+              right: "-5%",
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F5F0EB] via-[#F5F0EB]/30 to-transparent" />
+        </div>
+      )}
     </>
   );
 }
 
 /* ─────────────────────────────────────────────────────────────────
    WIDER COVER PHOTO (right side ~70% on tab & desktop)
-   • Ambient blurred glow backdrop
-   • Cinematic 16:9 / 16:10 wide rounded container
-   • Crisp image with smooth zoom transition
+   • Clean borderless cinematic container
+   • Smooth zoom transition
 ──────────────────────────────────────────────────────────────────── */
 function CoverPhoto({ event, fading }) {
   const src = posterSrc(event);
@@ -190,24 +169,11 @@ function CoverPhoto({ event, fading }) {
         ${fading ? "opacity-0 scale-98 translate-x-2" : "opacity-100 scale-100 translate-x-0"}
       `}
     >
-      {/* 1. Atmospheric Ambient Blur Glow behind the cover photo */}
-      <div
-        className="absolute -inset-3 sm:-inset-4 md:-inset-5 rounded-3xl opacity-45 blur-2xl pointer-events-none scale-102 transition-opacity duration-500 hidden sm:block"
-        style={{
-          backgroundImage: `url(${src})`,
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-          filter: "blur(32px) saturate(1.4)",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* 2. Main Wide Cover Photo Container */}
+      {/* Main Wide Cover Photo Container — Clean borderless visual presentation */}
       <div className="
         relative w-full overflow-hidden rounded-2xl md:rounded-3xl
         aspect-[16/10] sm:aspect-[16/10] md:aspect-[16/9] lg:aspect-[16/9]
         max-h-[340px] md:max-h-[390px] lg:max-h-[430px] xl:max-h-[460px]
-        border border-white/70 shadow-[0_16px_40px_rgba(0,0,0,0.14)]
         bg-[#121218]
       ">
         <img
@@ -216,9 +182,6 @@ function CoverPhoto({ event, fading }) {
           className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-104 select-none"
           draggable={false}
         />
-
-        {/* Soft edge vignette to keep frame clean */}
-        <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-2xl md:rounded-3xl pointer-events-none" />
 
         {/* Subtle bottom gradient shade */}
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
@@ -239,15 +202,15 @@ function ArrowBtn({ dir, onClick }) {
       aria-label={dir === "prev" ? "Previous event" : "Next event"}
       className={`
         pointer-events-auto absolute top-1/2 -translate-y-1/2
-        w-10 h-10 rounded-full items-center justify-center flex
-        bg-white/85 hover:bg-white backdrop-blur-md
+        w-11 h-11 rounded-full items-center justify-center flex
+        bg-white hover:bg-neutral-50 active:scale-95
         text-[#1B1B23] shadow-md border border-black/8
-        transition-all duration-150 active:scale-95
+        transition-all duration-150
         focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B1B23]/40
-        ${dir === "prev" ? "-left-2 xl:left-2" : "-right-2 xl:right-2"}
+        ${dir === "prev" ? "-left-3 xl:-left-6" : "-right-3 xl:-right-6"}
       `}
     >
-      <Icon className="w-5 h-5" strokeWidth={2} />
+      <Icon className="w-5 h-5" strokeWidth={2.2} />
     </button>
   );
 }
@@ -262,6 +225,40 @@ export function HeroCarousel({ events = [] }) {
 
   const featured = events.filter((e) => e.isFeatured !== false);
   const list = featured.length > 0 ? featured : events.slice(0, 5);
+
+  const event = list[index] || {};
+  const many = list.length > 1;
+  const hasPoster = Boolean(posterSrc(event));
+
+  const [wishlisted, setWishlisted] = useState(false);
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("passqo_wishlist");
+      const saved = stored ? JSON.parse(stored) : [];
+      setWishlisted(saved.includes(event?.id));
+    } catch {
+      setWishlisted(false);
+    }
+  }, [event?.id]);
+
+  const toggleWishlist = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      const stored = localStorage.getItem("passqo_wishlist");
+      let saved = stored ? JSON.parse(stored) : [];
+      if (wishlisted) {
+        saved = saved.filter((id) => id !== event?.id);
+      } else {
+        saved.push(event?.id);
+      }
+      localStorage.setItem("passqo_wishlist", JSON.stringify(saved));
+      setWishlisted(!wishlisted);
+    } catch {
+      setWishlisted(!wishlisted);
+    }
+  };
 
   const goDir = useCallback(
     (dir) => {
@@ -317,16 +314,12 @@ export function HeroCarousel({ events = [] }) {
 
   if (!list || list.length === 0) return null;
 
-  const event = list[index];
-  const many = list.length > 1;
-  const hasPoster = Boolean(posterSrc(event));
-
   return (
     <>
-      {/* ── MOBILE HERO (< sm) — Full-bleed Gradient Image with Event Details ── */}
+      {/* ── MOBILE HERO (< sm) — Atmospheric Blurred Backdrop + Poster on top + Details below ── */}
       <section
         aria-label="Featured event"
-        className="sm:hidden relative w-full h-[470px] xs:h-[500px] overflow-hidden select-none cursor-grab active:cursor-grabbing touch-pan-y flex flex-col justify-end"
+        className="sm:hidden relative w-full px-4 xs:px-5 pt-20 xs:pt-22 pb-5 select-none cursor-grab active:cursor-grabbing touch-pan-y flex flex-col items-center"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
@@ -335,121 +328,144 @@ export function HeroCarousel({ events = [] }) {
         onMouseUp={onTouchEnd}
         onMouseLeave={onTouchEnd}
       >
-        {/* Full-bleed Gradient Image Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {posterSrc(event) ? (
-            <img
-              key={`mobile-hero-bg-${event.id}`}
-              src={posterSrc(event)}
-              alt=""
-              aria-hidden="true"
-              className={`
-                absolute inset-0 w-full h-full object-cover object-center
-                transition-opacity duration-300
-                ${fading ? "opacity-0" : "opacity-100"}
-              `}
-            />
-          ) : (
-            <div
-              className="absolute inset-0 transition-opacity duration-300"
-              style={{ background: pickNoImagePreset(event.id).bg }}
-            />
-          )}
+        {/* Background Atmospheric Blur behind the poster that covers the bg and navbar area */}
+        <HeroBg event={event} fading={fading} />
 
-          {/* Top Vignette (for contrast under fixed transparent navbar), Center shade, and Bottom Fade */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 to-black/80" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F5F0EB] via-[#F5F0EB]/60 to-transparent" />
-        </div>
+        {/* Content Container: Centered max-width keeping all elements aligned */}
+        <div className="relative z-10 w-full max-w-[440px] flex flex-col">
+          {/* 1. Poster Banner on Top */}
+          <div className="relative w-full aspect-[16/10] xs:aspect-[16/9] rounded-2xl overflow-hidden bg-[#121218] shadow-md border border-white/40">
+            {posterSrc(event) ? (
+              <img
+                key={`mobile-hero-poster-${event.id}`}
+                src={posterSrc(event)}
+                alt={event.name}
+                className={`
+                  w-full h-full object-cover object-center
+                  transition-opacity duration-300
+                  ${fading ? "opacity-0" : "opacity-100"}
+                `}
+              />
+            ) : (
+              <div
+                className="w-full h-full"
+                style={{ background: pickNoImagePreset(event.id).bg }}
+              />
+            )}
 
-        {/* ── EVENT DETAILS ON TOP OF THE GRADIENT IMAGE (Positioned cleanly beneath fixed top navbar) ── */}
-        <div
-          className={`
-            relative z-20 px-5 pb-8 pt-32 xs:pt-36 flex flex-col gap-2
-            transition-opacity duration-250
-            ${fading ? "opacity-0" : "opacity-100"}
-          `}
-        >
-          {/* Badges */}
-          {(event.isBlockchain || event.isSponsored) && (
-            <div className="flex gap-1.5 flex-wrap">
-              {event.isBlockchain && (
-                <span className="bg-black/60 text-white border border-white/25 text-[10px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md">
-                  ⛓ On-Chain
-                </span>
-              )}
-              {event.isSponsored && (
-                <span className="bg-[#FFB020] text-black text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
-                  ✦ Featured
-                </span>
-              )}
+            {/* Badges on top of poster */}
+            {(event.isBlockchain || event.isSponsored) && (
+              <div className="absolute top-2.5 left-2.5 flex gap-1.5 flex-wrap z-10 pointer-events-none">
+                {event.isBlockchain && (
+                  <span className="inline-flex items-center gap-1 bg-[#1B1B23]/90 text-white border border-white/20 text-[10px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md">
+                    <span className="text-[#39E58C] text-[9px]">lıllı</span> On-Chain
+                  </span>
+                )}
+                {event.isSponsored && (
+                  <span className="bg-[#FFB020] text-black text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                    ✦ Featured
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* 2. Event Details BELOW Poster (Zero overlap, beautifully aligned) */}
+          <div
+            className={`
+              flex flex-col gap-2 mt-3.5 w-full
+              transition-opacity duration-250
+              ${fading ? "opacity-0" : "opacity-100"}
+            `}
+          >
+            {/* Date */}
+            <div className="flex items-center gap-1.5 text-xs xs:text-[13px] font-bold text-[#FF4E7A] font-label tracking-wide">
+              <Calendar className="w-3.5 h-3.5" />
+              <span>{heroDate(event.date, event.timezone)}</span>
+            </div>
+
+            {/* Title */}
+            <h2 className="text-xl xs:text-2xl font-display font-extrabold text-[#1B1B23] leading-snug line-clamp-2">
+              {event.name}
+            </h2>
+
+            {/* Venue & Price */}
+            <div className="flex flex-col gap-1 text-xs xs:text-[13px] text-[#4B4B5A] font-medium">
+              <p className="flex items-center gap-1.5 truncate">
+                <MapPin className="w-3.5 h-3.5 text-[#8C8C9E] flex-shrink-0" />
+                <span className="truncate">{eventLocationLine(event)}</span>
+              </p>
+              <p className="flex items-center gap-1.5 font-bold text-[#1B1B23]">
+                <Users className="w-3.5 h-3.5 text-[#8C8C9E] flex-shrink-0" />
+                <span>{priceLabel(event)}</span>
+              </p>
+            </div>
+
+            {/* CTA Row with Big Book passes Button + Heart */}
+            <div className="flex items-center gap-2.5 mt-1.5 w-full">
+              <Link
+                to={`/events/${event.slug || event.id}`}
+                className="
+                  flex-1 inline-flex items-center justify-center gap-2
+                  bg-[#FF4E7A] hover:bg-[#e03d67] active:scale-95
+                  text-white font-label font-bold text-xs xs:text-sm
+                  py-3.5 rounded-full shadow-[0_4px_16px_rgba(255,78,122,0.38)]
+                  transition-all duration-150
+                "
+              >
+                <span>{event.minPrice === 0 ? "Register Free" : "Book passes"}</span>
+                <ChevronRight className="w-4 h-4 stroke-[2.5]" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={toggleWishlist}
+                aria-label="Save pass"
+                className="
+                  w-12 h-12 rounded-full bg-white hover:bg-neutral-50 active:scale-95
+                  border border-black/8 shadow-2xs flex items-center justify-center text-[#1B1B23] hover:text-[#FF4E7A]
+                  transition-all cursor-pointer flex-shrink-0
+                "
+              >
+                <Heart className={`w-4 h-4 ${wishlisted ? "fill-[#FF4E7A] text-[#FF4E7A]" : "stroke-[2]"}`} />
+              </button>
+            </div>
+          </div>
+
+          {/* 3. Carousel Dots */}
+          {many && (
+            <div className="flex items-center justify-center gap-2 mt-4">
+              {list.map((e, i) => (
+                <button
+                  key={e.id}
+                  type="button"
+                  onClick={() => {
+                    if (!fading && i !== index) {
+                      setFading(true);
+                      setTimeout(() => {
+                        setIndex(i);
+                        setFading(false);
+                      }, 250);
+                    }
+                  }}
+                  aria-label={`Slide ${i + 1}`}
+                  aria-current={i === index}
+                  className={`rounded-full transition-all duration-250 ${i === index
+                    ? "w-5 h-[6px] bg-[#1B1B23]"
+                    : "w-[6px] h-[6px] bg-[#1B1B23]/25 hover:opacity-80"
+                    }`}
+                />
+              ))}
             </div>
           )}
-
-          {/* Date */}
-          <p className="text-xs font-bold text-pink-300 font-label tracking-wide">
-            {heroDate(event.date, event.timezone)}
-          </p>
-
-          {/* Title */}
-          <h2 className="text-2xl xs:text-[26px] font-display font-extrabold text-white leading-tight drop-shadow-md line-clamp-2">
-            {event.name}
-          </h2>
-
-          {/* Venue & Price */}
-          <div className="flex flex-col gap-0.5 text-xs text-white/90 font-medium">
-            <p className="truncate">{eventLocationLine(event)}</p>
-            <p className="font-bold text-white text-[13px]">{priceLabel(event)}</p>
-          </div>
-
-          {/* CTA Button */}
-          <Link
-            to={`/events/${event.slug || event.id}`}
-            className="
-              self-start mt-1.5 inline-flex items-center
-              bg-[#FF4E7A] hover:bg-[#e03d67] active:scale-95
-              text-white font-label font-bold text-xs xs:text-sm
-              px-6 py-2.5 rounded-full shadow-[0_4px_16px_rgba(255,78,122,0.4)]
-              transition-all duration-150
-            "
-          >
-            {event.minPrice === 0 ? "Register Free" : "Book tickets"}
-          </Link>
         </div>
-
-        {/* Carousel Dots */}
-        {many && (
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
-            {list.map((e, i) => (
-              <button
-                key={e.id}
-                type="button"
-                onClick={() => {
-                  if (!fading && i !== index) {
-                    setFading(true);
-                    setTimeout(() => {
-                      setIndex(i);
-                      setFading(false);
-                    }, 250);
-                  }
-                }}
-                aria-label={`Slide ${i + 1}`}
-                aria-current={i === index}
-                className={`rounded-full transition-all duration-250 ${
-                  i === index
-                    ? "w-5 h-[6px] bg-white"
-                    : "w-[6px] h-[6px] bg-white/40 hover:opacity-80"
-                }`}
-              />
-            ))}
-          </div>
-        )}
       </section>
 
       {/* ── DESKTOP HERO (>= sm) — Original balanced Figma layout ── */}
       <section
         aria-roledescription="carousel"
         aria-label="Featured events"
-        className="hidden sm:block relative w-full select-none cursor-grab active:cursor-grabbing touch-pan-y"
+        className="hidden sm:block relative w-full select-none cursor-grab active:cursor-grabbing touch-pan-y overflow-x-clip"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
@@ -458,12 +474,9 @@ export function HeroCarousel({ events = [] }) {
         onMouseUp={onTouchEnd}
         onMouseLeave={onTouchEnd}
       >
-        <div className="relative w-full overflow-hidden min-h-[480px] md:min-h-[530px] lg:min-h-[570px] bg-transparent flex flex-col justify-center">
+        <div className="relative w-full min-h-[480px] md:min-h-[530px] lg:min-h-[570px] bg-transparent flex flex-col justify-center">
           {/* Background (image-blur OR soft gradient) */}
           <HeroBg event={event} fading={fading} />
-
-          {/* Smooth bottom fade into body bg (#F5F0EB) */}
-          <div className="absolute inset-x-0 bottom-0 h-28 lg:h-40 bg-gradient-to-t from-[#F5F0EB] via-[#F5F0EB]/70 to-transparent pointer-events-none z-10" />
 
           {/* Content — Left 30% Details & Right 70% Wide Cover Photo */}
           <div
@@ -476,18 +489,18 @@ export function HeroCarousel({ events = [] }) {
               ${fading ? "opacity-0" : "opacity-100"}
             `}
           >
-            {/* LEFT: Event Details (~30% of width on tablet & desktop) */}
-            <div className={`flex flex-col gap-2.5 sm:gap-3 lg:gap-3.5 w-full ${hasPoster ? "sm:w-[34%] md:w-[32%] lg:w-[30%] flex-shrink-0" : "max-w-3xl mx-auto text-center items-center"}`}>
+            {/* LEFT: Event Details (Balanced 44% on tablet, 34% on large desktop) */}
+            <div className={`flex flex-col gap-3 sm:gap-3.5 lg:gap-4 w-full ${hasPoster ? "sm:w-[46%] md:w-[42%] lg:w-[35%] xl:w-[32%] flex-shrink-0" : "max-w-3xl mx-auto text-center items-center"}`}>
               {/* Badges */}
               {(event.isBlockchain || event.isSponsored) && (
-                <div className="flex gap-1.5 sm:gap-2 flex-wrap">
+                <div className="flex gap-2 flex-wrap">
                   {event.isBlockchain && (
-                    <span className="bg-[#1B1B23]/85 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full font-label backdrop-blur-sm">
-                      ⛓ On-Chain
+                    <span className="inline-flex items-center gap-1.5 bg-[#1B1B23] text-white border border-white/20 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs font-label">
+                      <span className="text-[#39E58C] text-[10px] tracking-tight">lıllı</span> On-Chain
                     </span>
                   )}
                   {event.isSponsored && (
-                    <span className="bg-[#FFB020]/20 text-[#8C6000] text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[#FFB020]/40 font-label">
+                    <span className="bg-[#FFB020]/20 text-[#8C6000] text-[11px] font-bold px-3 py-1 rounded-full border border-[#FFB020]/40 font-label">
                       ✦ Featured
                     </span>
                   )}
@@ -495,44 +508,65 @@ export function HeroCarousel({ events = [] }) {
               )}
 
               {/* Date */}
-              <p className="text-xs sm:text-[13px] lg:text-sm font-bold text-[#FF4E7A] font-label tracking-wide">
-                {heroDate(event.date, event.timezone)}
-              </p>
+              <div className="flex items-center gap-2 text-xs sm:text-[13px] lg:text-sm font-bold text-[#FF4E7A] font-label tracking-wide">
+                <Calendar className="w-4 h-4 stroke-[2.2]" />
+                <span>{heroDate(event.date, event.timezone)}</span>
+              </div>
 
-              {/* Title */}
-              <h2 className="text-xl sm:text-2xl md:text-[28px] lg:text-[34px] xl:text-[38px] font-display font-extrabold text-[#1B1B23] leading-[1.14] line-clamp-3">
+              {/* Title — Balanced scaling across tablet and desktop */}
+              <h2 className="text-2xl sm:text-[26px] md:text-3xl lg:text-[38px] xl:text-[44px] font-display font-extrabold text-[#1B1B23] leading-[1.14] line-clamp-3 tracking-tight">
                 {event.name}
               </h2>
 
               {/* Venue */}
-              <p className="text-xs sm:text-[13px] lg:text-sm text-[#4B4B5A] font-medium truncate">
-                {eventLocationLine(event)}
-              </p>
+              <div className="flex items-center gap-2 text-xs sm:text-[13px] lg:text-sm text-[#4B4B5A] font-medium truncate">
+                <MapPin className="w-4 h-4 text-[#8C8C9E] flex-shrink-0" />
+                <span className="truncate">{eventLocationLine(event)}</span>
+              </div>
 
               {/* Price */}
-              <p className="text-xs sm:text-[13px] lg:text-sm font-bold text-[#1B1B23]">
-                {priceLabel(event)}
-              </p>
+              <div className="flex items-center gap-2 text-xs sm:text-[13px] lg:text-sm font-bold text-[#1B1B23]">
+                <Users className="w-4 h-4 text-[#8C8C9E] flex-shrink-0" />
+                <span>{priceLabel(event)}</span>
+              </div>
 
-              {/* CTA */}
-              <Link
-                to={`/events/${event.slug || event.id}`}
-                className="
-                  self-start mt-1 sm:mt-1.5 inline-flex items-center
-                  bg-[#FF4E7A] hover:bg-[#e03d67] active:scale-95
-                  text-white font-label font-bold text-xs sm:text-sm
-                  px-6 py-2.5 sm:py-3 rounded-full shadow-[0_4px_16px_rgba(255,78,122,0.35)]
-                  transition-all duration-150
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4E7A]/50 focus-visible:ring-offset-2
-                "
-              >
-                {event.minPrice === 0 ? "Register Free" : "Book tickets"}
-              </Link>
+              {/* CTA Row: Big Book passes Button + Heart Bookmark */}
+              <div className="flex items-center gap-2.5 sm:gap-3 mt-1 sm:mt-2">
+                <Link
+                  to={`/events/${event.slug || event.id}`}
+                  className="
+                    inline-flex items-center gap-2
+                    bg-[#FF4E7A] hover:bg-[#e03d67] active:scale-95
+                    text-white font-label font-bold text-xs sm:text-sm md:text-base
+                    px-6 sm:px-7 md:px-8 py-3 sm:py-3.5 md:py-4 rounded-full shadow-[0_6px_22px_rgba(255,78,122,0.38)]
+                    transition-all duration-150
+                    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4E7A]/50 focus-visible:ring-offset-2
+                  "
+                >
+                  <span>{event.minPrice === 0 ? "Register Free" : "Book passes"}</span>
+                  <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={toggleWishlist}
+                  aria-label="Save pass"
+                  className="
+                    w-11 h-11 sm:w-12 sm:h-12 md:w-13 md:h-13 rounded-full
+                    bg-white hover:bg-neutral-50 active:scale-95
+                    border border-black/8 shadow-2xs
+                    flex items-center justify-center text-[#1B1B23] hover:text-[#FF4E7A]
+                    transition-all cursor-pointer flex-shrink-0
+                  "
+                >
+                  <Heart className={`w-5 h-5 ${wishlisted ? "fill-[#FF4E7A] text-[#FF4E7A]" : "stroke-[2]"}`} />
+                </button>
+              </div>
             </div>
 
-            {/* RIGHT: Wide Cover Photo (~70% of width on tablet & desktop) */}
+            {/* RIGHT: Wide Cover Photo */}
             {hasPoster && (
-              <div className="w-full sm:w-[66%] md:w-[68%] lg:w-[70%] flex-1 flex items-center justify-center">
+              <div className="w-full sm:w-[54%] md:w-[58%] lg:w-[65%] xl:w-[68%] flex-1 flex items-center justify-center">
                 <CoverPhoto event={event} fading={fading} />
               </div>
             )}
@@ -556,11 +590,10 @@ export function HeroCarousel({ events = [] }) {
                   }}
                   aria-label={`Slide ${i + 1}`}
                   aria-current={i === index}
-                  className={`rounded-full transition-all duration-250 ${
-                    i === index
-                      ? "w-5 h-[7px] bg-[#1B1B23]"
-                      : "w-[7px] h-[7px] bg-[#1B1B23]/25 hover:opacity-80"
-                  }`}
+                  className={`rounded-full transition-all duration-250 ${i === index
+                    ? "w-5 h-[7px] bg-[#1B1B23]"
+                    : "w-[7px] h-[7px] bg-[#1B1B23]/25 hover:opacity-80"
+                    }`}
                 />
               ))}
             </div>

@@ -1747,7 +1747,7 @@ function EventDetailPageInner() {
                     onClick={() => navigate(`/events/${event.id}/book`)}
                     className="bg-[#FF4E7A] hover:bg-[#E03A64] text-white font-extrabold text-sm sm:text-base px-7 sm:px-8 py-3.5 h-12 rounded-2xl transition-all shadow-md shadow-[#FF4E7A]/25 active:scale-95 cursor-pointer flex items-center justify-center gap-2 select-none"
                   >
-                    <span>Book tickets</span>
+                    <span>Book passes</span>
                     <span>→</span>
                   </button>
                 )}
@@ -1886,7 +1886,7 @@ function EventDetailPageInner() {
               onClick={() => navigate(`/events/${event.id}/book`)}
               className="bg-[#FF4E7A] hover:bg-[#E03A64] text-white font-extrabold text-sm sm:text-base px-8 sm:px-10 py-3.5 sm:py-4 h-12 sm:h-13 min-w-[170px] sm:min-w-[200px] rounded-2xl transition-all shadow-lg shadow-[#FF4E7A]/25 active:scale-95 cursor-pointer flex items-center justify-center gap-2 select-none"
             >
-              <span>Book tickets</span>
+              <span>Book passes</span>
               <span>→</span>
             </button>
           )}

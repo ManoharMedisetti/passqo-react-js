@@ -51,10 +51,9 @@ export function BottomNav() {
           to="/"
           className={`
             relative h-full flex-1 flex flex-col items-center justify-center gap-0.5 rounded-full transition-all duration-200 active:scale-95
-            ${
-              isHomeActive
-                ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white font-bold shadow-[0_2px_10px_rgba(225,29,72,0.3)]"
-                : "text-[#4A4A58] hover:text-[#1B1B23] font-medium hover:bg-black/[0.03]"
+            ${isHomeActive
+              ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white font-bold shadow-[0_2px_10px_rgba(225,29,72,0.3)]"
+              : "text-[#4A4A58] hover:text-[#1B1B23] font-medium hover:bg-black/[0.03]"
             }
           `}
         >
@@ -68,10 +67,9 @@ export function BottomNav() {
           onClick={() => openSearch()}
           className={`
             relative h-full flex-1 flex flex-col items-center justify-center gap-0.5 rounded-full transition-all duration-200 active:scale-95 focus:outline-none
-            ${
-              isSearchActive
-                ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white font-bold shadow-[0_2px_10px_rgba(225,29,72,0.3)]"
-                : "text-[#4A4A58] hover:text-[#1B1B23] font-medium hover:bg-black/[0.03]"
+            ${isSearchActive
+              ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white font-bold shadow-[0_2px_10px_rgba(225,29,72,0.3)]"
+              : "text-[#4A4A58] hover:text-[#1B1B23] font-medium hover:bg-black/[0.03]"
             }
           `}
         >
@@ -79,20 +77,19 @@ export function BottomNav() {
           <span className="text-[9.5px] sm:text-[10.5px] font-semibold leading-none tracking-tight">Search</span>
         </button>
 
-        {/* My Tickets */}
+        {/* My Passes */}
         <Link
           to="/tickets"
           className={`
             relative h-full flex-1 flex flex-col items-center justify-center gap-0.5 rounded-full transition-all duration-200 active:scale-95
-            ${
-              isTicketsActive
-                ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white font-bold shadow-[0_2px_10px_rgba(225,29,72,0.3)]"
-                : "text-[#4A4A58] hover:text-[#1B1B23] font-medium hover:bg-black/[0.03]"
+            ${isTicketsActive
+              ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white font-bold shadow-[0_2px_10px_rgba(225,29,72,0.3)]"
+              : "text-[#4A4A58] hover:text-[#1B1B23] font-medium hover:bg-black/[0.03]"
             }
           `}
         >
           <Ticket className="w-4 h-4 sm:w-[18px] sm:h-[18px] flex-shrink-0" fill={isTicketsActive ? "currentColor" : "none"} />
-          <span className="text-[9.5px] sm:text-[10.5px] font-semibold leading-none tracking-tight whitespace-nowrap">Tickets</span>
+          <span className="text-[9.5px] sm:text-[10.5px] font-semibold leading-none tracking-tight whitespace-nowrap">Passes</span>
         </Link>
       </nav>
 

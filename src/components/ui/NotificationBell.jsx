@@ -330,7 +330,7 @@ export function NotificationBell({ className = "" }) {
               onClick={() => setIsOpen(false)}
               className="text-[11px] font-bold text-[#FF4E7A] hover:text-[#E03A64] hover:underline transition-colors"
             >
-              My Tickets →
+              My Passes →
             </Link>
           </div>
         </div>

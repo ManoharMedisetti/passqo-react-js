@@ -124,7 +124,7 @@ export function Navbar({ wide = false, compact = false, miniSearch = false }) {
       id="main-navbar"
       className={`fixed top-0 left-0 right-0 z-[100] px-3.5 sm:px-4 lg:px-8 transition-all duration-300 scrollbar-hide ${
         isHeroTransparent
-          ? "bg-transparent md:bg-white/75 md:backdrop-blur-2xl md:backdrop-saturate-180 border-b border-transparent md:border-white/60 md:shadow-[0_4px_20px_rgba(0,0,0,0.04)] py-2.5 sm:py-3 lg:py-3.5"
+          ? "bg-transparent border-b border-transparent shadow-none py-2.5 sm:py-3 lg:py-3.5"
           : compact
           ? "bg-white/80 backdrop-blur-2xl backdrop-saturate-180 border-b border-white/60 shadow-[0_4px_20px_rgba(0,0,0,0.04),inset_0_-1px_1px_rgba(255,255,255,0.6)] py-1.5 lg:py-2"
           : "bg-white/65 backdrop-blur-xl backdrop-saturate-180 border-b border-white/60 shadow-[0_4px_20px_rgba(0,0,0,0.04)] md:bg-white/80 md:backdrop-blur-2xl md:border-white/60 md:shadow-[0_4px_24px_rgba(0,0,0,0.06),inset_0_-1px_1px_rgba(255,255,255,0.6)] py-1.5 sm:py-2 lg:py-2"
@@ -216,21 +216,19 @@ export function Navbar({ wide = false, compact = false, miniSearch = false }) {
           <img
             src="/images/Logos/navbar%20logo.png"
             alt="Passqo"
-            className={`h-6 sm:h-7 w-auto max-h-7 max-w-[80px] sm:max-w-[95px] object-contain transition-all duration-300 ${
-              isHeroTransparent ? "brightness-0 invert drop-shadow-sm" : ""
-            }`}
+            className="h-6 sm:h-7 w-auto max-h-7 max-w-[80px] sm:max-w-[95px] object-contain transition-all duration-300"
             style={{ maxHeight: "26px", maxWidth: "85px", width: "auto" }}
           />
         </Link>
 
         {/* Location (Left-aligned on <= 320px, centered when logo appears on > 320px) */}
         <div className="flex-shrink-0 min-[321px]:flex-1 min-[321px]:flex min-[321px]:justify-center min-w-0">
-          <LocationPill glass={isHeroTransparent} compact={true} />
+          <LocationPill glass={false} compact={true} />
         </div>
 
         {/* User / Sign In (Right) */}
         <div className="flex-shrink-0 relative z-20">
-          <NavUser compact glass={isHeroTransparent} scrolled={scrolled} />
+          <NavUser compact glass={false} scrolled={scrolled} />
         </div>
       </div>
     </div>

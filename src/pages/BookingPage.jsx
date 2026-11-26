@@ -657,7 +657,7 @@ export function BookingPage() {
             {/* M-Ticket Entry Notice */}
             <div className="flex items-center gap-2 pt-2 border-t border-black/6 text-xs text-[#8C8C9E] font-medium">
               <QrCode className="w-4 h-4 text-[#FF4E7A] flex-shrink-0" />
-              <span>M-Ticket: Direct QR entry delivered to email</span>
+              <span>Digital Pass: Direct QR entry delivered to email</span>
             </div>
           </div>
         );
@@ -738,7 +738,7 @@ export function BookingPage() {
               </div>
               <div className="min-w-0">
                 <p className="font-bold text-xs sm:text-sm text-[#1B1B23] truncate">
-                  Buying tickets for <span className="font-extrabold">{name}</span>
+                  Buying passes for <span className="font-extrabold">{name}</span>
                 </p>
                 <p className="text-[11px] text-[#8C8C9E] font-medium truncate mt-0.5">
                   {phone || "+353 87 123 4567"} · {email}
@@ -1056,7 +1056,7 @@ export function BookingPage() {
               </span>
             </div>
             <p className="text-xs font-semibold text-[#8C8C9E] mt-0.5">
-              {step === 1 && (totalTickets > 0 ? `${totalTickets} Ticket${totalTickets > 1 ? "s" : ""} selected` : "Select tickets")}
+              {step === 1 && (totalTickets > 0 ? `${totalTickets} Pass${totalTickets > 1 ? "es" : ""} selected` : "Select passes")}
               {step === 2 && "Step 2 of 3 · Buyer details"}
               {step === 3 && (appliedDiscount > 0 ? `€${appliedDiscount.toFixed(2)} promo applied` : "Step 3 of 3 · Final payment")}
             </p>
@@ -1251,7 +1251,7 @@ export function BookingPage() {
                 className="w-full py-3.5 sm:py-4 rounded-2xl bg-[#FF4E7A] hover:bg-[#E03A64] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-[#FF4E7A]/25 transition-all active:scale-98 flex items-center justify-center gap-2 cursor-pointer select-none"
               >
                 <Ticket className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                <span>View My Tickets</span>
+                <span>View My Passes</span>
                 <span>→</span>
               </button>
 

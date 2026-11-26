@@ -178,12 +178,12 @@ export function HomePage() {
 
       {/* ── Hero carousel — sits seamlessly beneath fixed navbar ── */}
       {hero.length > 0 && (
-        <div className="w-full">
+        <div className="w-full relative z-0">
           <HeroCarousel events={hero} />
         </div>
       )}
 
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 flex flex-col gap-6 lg:gap-8 pt-4 lg:pt-6 pb-32 lg:pb-20">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 flex flex-col gap-6 lg:gap-8 pt-4 lg:pt-6 pb-32 lg:pb-20">
 
         {/* 1. Primary Location Relevance: Happening near you (Above Category on Mobile, Below Category on Desktop) */}
         <div className="order-1 lg:order-2">
