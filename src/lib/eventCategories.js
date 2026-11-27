@@ -24,6 +24,9 @@ export function categoryImage(value) {
   if (value === "OTHER") return null;
   const base = (typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/";
   const cleanBase = base === "/" ? "" : base.replace(/\/$/, "");
+  if (value === "HEALTH_WELLNESS") {
+    return `${cleanBase}/images/categories/icons/health and wellness.png`;
+  }
   return `${cleanBase}/images/categories/icons/${value.toLowerCase().replace(/_/g, "-")}.webp`;
 }
 

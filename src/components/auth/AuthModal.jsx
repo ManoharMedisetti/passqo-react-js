@@ -99,14 +99,22 @@ export function AuthModal() {
           };
         }
 
+        const isOrganizerUser =
+          isOrganizer ||
+          authData?.user?.role === "ORGANIZER" ||
+          authData?.user?.role === "ORGANISER" ||
+          authData?.user?.isOrganizer === true ||
+          (redirectUrl && redirectUrl.includes("organizer"));
+
         if (authData?.token) setAccessToken(authData.token);
         const finalUser = authData?.user
           ? {
               ...authData.user,
-              role: isOrganizer ? "ORGANIZER" : authData.user.role || "CUSTOMER",
+              role: isOrganizerUser ? "ORGANIZER" : authData.user.role || "CUSTOMER",
+              isOrganizer: isOrganizerUser,
             }
           : null;
-        if (isOrganizer) {
+        if (isOrganizerUser) {
           localStorage.setItem("passqo_is_organizer", "true");
         } else {
           localStorage.removeItem("passqo_is_organizer");

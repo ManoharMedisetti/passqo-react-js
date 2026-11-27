@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Heart, MapPin, Calendar, Flame, ShieldCheck, Sparkles, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
 import { FEATURES } from "@/lib/features";
 import { eventLocationLine } from "@/lib/eventLocation";
 
@@ -152,8 +153,11 @@ export function EventCard({
           </div>
 
           {/* Top Right Wishlist Heart Button */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.15 }}
+            whileTap={{ scale: 0.8 }}
+            transition={{ type: "spring", stiffness: 450, damping: 20 }}
             onClick={handleWishlistClick}
             aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
             className="
@@ -162,7 +166,7 @@ export function EventCard({
               bg-black/25 hover:bg-black/50 backdrop-blur-md
               flex items-center justify-center
               border border-white/30 hover:border-white/60
-              transition-all duration-200 active:scale-90
+              transition-colors duration-200 cursor-pointer
             "
           >
             <Heart
@@ -171,7 +175,7 @@ export function EventCard({
                 : "text-white"
                 }`}
             />
-          </button>
+          </motion.button>
 
           {/* Sold out badge overlay */}
           {isSoldOut && (

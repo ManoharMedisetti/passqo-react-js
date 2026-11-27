@@ -11,6 +11,7 @@ import { RateExperiencePage } from "@/pages/RateExperiencePage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { RewardsPage } from "@/pages/RewardsPage";
 import { ReferEarnPage } from "@/pages/ReferEarnPage";
+import { DesignSystemPage } from "@/pages/DesignSystemPage";
 import { OrganizerDashboardPage } from "@/organizer/pages/OrganizerDashboardPage";
 import { OrganizerOverviewPage } from "@/organizer/pages/OrganizerOverviewPage";
 import { OrganizerEventsPage } from "@/organizer/pages/OrganizerEventsPage";
@@ -50,6 +51,7 @@ export function App() {
           <Route path="/rewards" element={<RewardsPage />} />
           <Route path="/referrals" element={<ReferEarnPage />} />
           <Route path="/refer-and-earn" element={<ReferEarnPage />} />
+          <Route path="/design-system" element={<DesignSystemPage />} />
           <Route path="/organizer" element={<OrganizerDashboardPage />} />
           <Route path="/organizer/dashboard" element={<OrganizerDashboardPage />} />
           <Route path="/organizer/overview" element={<OrganizerOverviewPage />} />

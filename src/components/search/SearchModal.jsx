@@ -859,7 +859,7 @@ export function SearchModal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-0 bg-black/60 backdrop-blur-md cursor-pointer hidden lg:block"
             onClick={handleCloseModal}
             aria-hidden="true"
@@ -870,8 +870,8 @@ export function SearchModal() {
             ref={modalRef}
             initial={{
               opacity: 0,
-              scale: 0.96,
-              y: -16,
+              scale: 0.95,
+              y: 20,
             }}
             animate={{
               opacity: 1,
@@ -880,14 +880,14 @@ export function SearchModal() {
               transition: {
                 type: "spring",
                 stiffness: 420,
-                damping: 30,
+                damping: 32,
                 mass: 0.7,
               },
             }}
             exit={{
               opacity: 0,
               scale: 0.96,
-              y: -16,
+              y: 16,
               transition: {
                 duration: 0.18,
                 ease: [0.16, 1, 0.3, 1],
@@ -915,8 +915,11 @@ export function SearchModal() {
               {/* UNIFIED ROW 1: SAME ACROSS BOTH SEARCH AND LOCATION MODES */}
               <div className="flex items-center gap-2 sm:gap-2.5 w-full">
                 {/* Location Selector Pill */}
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 450, damping: 25 }}
                   onClick={() => {
                     if (viewMode === "location") {
                       setViewMode("search");
@@ -931,15 +934,15 @@ export function SearchModal() {
                   title={viewMode === "location" ? "Close location view" : "Select location"}
                   className={`
                     group h-10 sm:h-11 rounded-full px-3 sm:px-3.5
-                    flex items-center gap-1.5 sm:gap-2 border transition-all duration-200 cursor-pointer flex-shrink-0
-                    active:scale-95 select-none bg-white border-black/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.03)]
+                    flex items-center gap-1.5 sm:gap-2 border transition-colors duration-200 cursor-pointer flex-shrink-0
+                    select-none bg-white border-black/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.03)]
                     ${viewMode === "location" ? "border-[#FF4E7A]/60 ring-2 ring-[#FF4E7A]/20 bg-[#FFF5F7]" : "hover:border-black/20 hover:bg-neutral-50/80"}
                   `}
                 >
                   <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF4E7A] flex-shrink-0 transition-transform duration-200 group-hover:scale-110" />
                   <span className="text-xs sm:text-sm font-bold text-[#1B1B23] truncate max-w-[70px] sm:max-w-[105px]">{city}</span>
                   <ChevronDown className={`w-3.5 h-3.5 text-neutral-400 transition-transform duration-200 group-hover:text-neutral-700 ${viewMode === "location" ? "rotate-180 text-[#FF4E7A]" : ""}`} />
-                </button>
+                </motion.button>
 
                 {/* Event Search Input Bar (Row 1 Center) */}
                 <div
@@ -1048,18 +1051,21 @@ export function SearchModal() {
                 </div>
 
                 {/* Close Modal Button */}
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.08, rotate: 90 }}
+                  whileTap={{ scale: 0.90 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 22 }}
                   onClick={handleCloseModal}
                   className="
                     w-10 h-10 sm:h-11 sm:w-11 rounded-full bg-white border border-black/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.03)]
                     flex items-center justify-center text-[#6B6B80] hover:text-[#1B1B23] hover:bg-neutral-50
-                    active:scale-95 transition-all flex-shrink-0 cursor-pointer
+                    transition-colors flex-shrink-0 cursor-pointer
                   "
                   aria-label="Close modal"
                 >
-                  <X className="w-4 h-4 transition-transform duration-200 group-hover:rotate-90" />
-                </button>
+                  <X className="w-4 h-4" />
+                </motion.button>
               </div>
 
               {/* LOCATION MODE ROWS: Row 2 (Search city) & Row 3 (Use Current Location) */}
@@ -1373,12 +1379,15 @@ export function SearchModal() {
               className="relative flex items-center gap-1.5 sm:gap-2 pb-0.5 flex-wrap z-30 overflow-visible"
             >
               {/* Today Chip */}
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: "spring", stiffness: 450, damping: 25 }}
                 onClick={() => setDateFilter(dateFilter === "today" ? null : "today")}
                 className={`
                   px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold
-                  transition-all duration-200 active:scale-95 flex-shrink-0
+                  transition-colors duration-200 flex-shrink-0 cursor-pointer
                   ${
                     dateFilter === "today"
                       ? "bg-[#FF4E7A] text-white shadow-[0_4px_14px_rgba(255,78,122,0.3)]"
@@ -1387,15 +1396,18 @@ export function SearchModal() {
                 `}
               >
                 Today
-              </button>
+              </motion.button>
 
               {/* Tomorrow Chip */}
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: "spring", stiffness: 450, damping: 25 }}
                 onClick={() => setDateFilter(dateFilter === "tomorrow" ? null : "tomorrow")}
                 className={`
                   px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold
-                  transition-all duration-200 active:scale-95 flex-shrink-0
+                  transition-colors duration-200 flex-shrink-0 cursor-pointer
                   ${
                     dateFilter === "tomorrow"
                       ? "bg-[#FF4E7A] text-white shadow-[0_4px_14px_rgba(255,78,122,0.3)]"
@@ -1404,15 +1416,18 @@ export function SearchModal() {
                 `}
               >
                 Tomorrow
-              </button>
+              </motion.button>
 
               {/* Under 10 Km */}
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: "spring", stiffness: 450, damping: 25 }}
                 onClick={() => setUnder10Km((prev) => !prev)}
                 className={`
                   px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold
-                  transition-all duration-200 active:scale-95 flex-shrink-0
+                  transition-colors duration-200 flex-shrink-0 cursor-pointer
                   ${
                     under10Km
                       ? "bg-[#FF4E7A] text-white shadow-[0_4px_14px_rgba(255,78,122,0.3)]"
@@ -1421,13 +1436,16 @@ export function SearchModal() {
                 `}
               >
                 Under 10 Km
-              </button>
+              </motion.button>
 
               {/* Mobile & Tablet More Filters Button (< lg) */}
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: "spring", stiffness: 450, damping: 25 }}
                 onClick={() => setIsMoreFiltersOpen(true)}
-                className={`lg:hidden px-3.5 py-1.5 rounded-full text-xs font-semibold flex-shrink-0 flex items-center gap-1.5 transition-all active:scale-95 ${
+                className={`lg:hidden px-3.5 py-1.5 rounded-full text-xs font-semibold flex-shrink-0 flex items-center gap-1.5 transition-colors cursor-pointer ${
                   totalSearchFiltersCount > 0
                     ? "bg-[#1B1B23] text-white shadow-xs"
                     : "bg-white hover:bg-neutral-50 text-[#1B1B23] border border-black/5 shadow-xs hover:border-[#FF4E7A]/30"
@@ -1440,14 +1458,17 @@ export function SearchModal() {
                     {totalSearchFiltersCount}
                   </span>
                 )}
-              </button>
+              </motion.button>
 
               {/* Desktop Filter Dropdowns (>= lg) */}
               <div className="hidden lg:flex items-center gap-1.5 sm:gap-2">
                 {/* 1. Offline / Format Dropdown */}
                 <div className="relative flex-shrink-0" data-dropdown="format">
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.94 }}
+                    transition={{ type: "spring", stiffness: 450, damping: 25 }}
                     onClick={(e) => {
                       e.stopPropagation();
                       setIsMoreFiltersOpen(false);
@@ -1455,7 +1476,7 @@ export function SearchModal() {
                     }}
                     className={`
                       inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold
-                      transition-all duration-200 active:scale-95
+                      transition-colors duration-200 cursor-pointer
                       ${
                         formatFilter !== "all"
                           ? "bg-[#FF4E7A] text-white shadow-[0_4px_14px_rgba(255,78,122,0.28)]"
@@ -1465,7 +1486,7 @@ export function SearchModal() {
                   >
                     <span>{formatFilterLabel}</span>
                     <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${activeDropdown === "format" ? "rotate-180" : ""}`} />
-                  </button>
+                  </motion.button>
 
                   {activeDropdown === "format" && (
                     <div
@@ -1505,8 +1526,11 @@ export function SearchModal() {
 
                 {/* 2. Paid / Price Dropdown */}
                 <div className="relative flex-shrink-0" data-dropdown="price">
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.94 }}
+                    transition={{ type: "spring", stiffness: 450, damping: 25 }}
                     onClick={(e) => {
                       e.stopPropagation();
                       setIsMoreFiltersOpen(false);
@@ -1514,7 +1538,7 @@ export function SearchModal() {
                     }}
                     className={`
                       inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold
-                      transition-all duration-200 active:scale-95
+                      transition-colors duration-200 cursor-pointer
                       ${
                         priceFilter !== "all"
                           ? "bg-[#FF4E7A] text-white shadow-[0_4px_14px_rgba(255,78,122,0.28)]"
@@ -1524,7 +1548,7 @@ export function SearchModal() {
                   >
                     <span>{priceFilterLabel}</span>
                     <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${activeDropdown === "price" ? "rotate-180" : ""}`} />
-                  </button>
+                  </motion.button>
 
                   {activeDropdown === "price" && (
                     <div
@@ -1563,8 +1587,11 @@ export function SearchModal() {
 
                 {/* 3. More Filters Trigger & Popover (Desktop) */}
                 <div className="relative flex-shrink-0" data-dropdown="more">
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.94 }}
+                    transition={{ type: "spring", stiffness: 450, damping: 25 }}
                     onClick={(e) => {
                       e.stopPropagation();
                       setActiveDropdown(null);
@@ -1572,7 +1599,7 @@ export function SearchModal() {
                     }}
                     className={`
                       inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold
-                      transition-all duration-200 active:scale-95 flex-shrink-0
+                      transition-colors duration-200 cursor-pointer flex-shrink-0
                       ${
                         advancedFilterCount > 0
                           ? "bg-[#1B1B23] text-white shadow-xs"
@@ -1588,7 +1615,7 @@ export function SearchModal() {
                       </span>
                     )}
                     <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${isMoreFiltersOpen ? "rotate-180" : ""}`} />
-                  </button>
+                  </motion.button>
 
                   {isMoreFiltersOpen && (
                     <div
@@ -1845,14 +1872,17 @@ export function SearchModal() {
                 {/* Mobile View More Button: Below Cards, Above Map (Mobile Only) */}
                 {filteredEvents.length > 0 && (
                   <div className="lg:hidden w-full pt-1 pb-1">
-                    <button
+                    <motion.button
                       type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.95 }}
+                      transition={{ type: "spring", stiffness: 450, damping: 25 }}
                       onClick={handleViewMore}
-                      className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#FF4E7A] hover:bg-[#e03d67] shadow-sm active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#FF4E7A] hover:bg-[#e03d67] shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <span>View More Events ({filteredEvents.length})</span>
                       <span className="text-sm">→</span>
-                    </button>
+                    </motion.button>
                   </div>
                 )}
 
@@ -2015,14 +2045,17 @@ export function SearchModal() {
 
               {filteredEvents.length > 0 && (
                 <div className="hidden lg:flex pt-2.5 sm:pt-3 pb-0.5 items-center justify-between">
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.03, x: 2 }}
+                    whileTap={{ scale: 0.96 }}
+                    transition={{ type: "spring", stiffness: 450, damping: 25 }}
                     onClick={handleViewMore}
                     className="text-[#FF4E7A] text-xs sm:text-sm font-bold hover:underline inline-flex items-center gap-1.5 transition-colors group cursor-pointer"
                   >
                     <span>View More Events ({filteredEvents.length})</span>
                     <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
-                  </button>
+                  </motion.button>
                 </div>
               )}
             </motion.div>

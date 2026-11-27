@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Search, Calendar, MapPin, Users, Heart } from "lucide-react";
 import { motion } from "framer-motion";
 import { categoryLabel } from "@/lib/eventCategories";
@@ -219,6 +219,7 @@ function ArrowBtn({ dir, onClick }) {
    MAIN HERO CAROUSEL
 ──────────────────────────────────────────────────────────────────── */
 export function HeroCarousel({ events = [] }) {
+  const navigate = useNavigate();
   const [index, setIndex] = useState(0);
   const [fading, setFading] = useState(false);
   const { openSearch } = useSearchModal();
@@ -276,11 +277,13 @@ export function HeroCarousel({ events = [] }) {
   const touchStartX = useRef(null);
   const touchEndX = useRef(null);
   const isDragging = useRef(false);
+  const wasDragging = useRef(false);
 
   const onTouchStart = (e) => {
     touchStartX.current = e.touches ? e.touches[0].clientX : e.clientX;
     touchEndX.current = touchStartX.current;
     isDragging.current = true;
+    wasDragging.current = false;
   };
 
   const onTouchMove = (e) => {
@@ -297,12 +300,30 @@ export function HeroCarousel({ events = [] }) {
     const minSwipeDistance = 45;
 
     if (Math.abs(diffX) > minSwipeDistance) {
+      wasDragging.current = true;
       if (diffX > 0) goDir(1);
       else goDir(-1);
+    } else {
+      wasDragging.current = false;
     }
     touchStartX.current = null;
     touchEndX.current = null;
     isDragging.current = false;
+  };
+
+  const handleHeroClick = (e) => {
+    // If user clicked inside an interactive button or link, let it handle its own event
+    if (e.target.closest("button, a, input, [role='button']")) {
+      return;
+    }
+    // If the user performed a drag gesture, ignore the click
+    if (wasDragging.current) {
+      wasDragging.current = false;
+      return;
+    }
+    if (event?.slug || event?.id) {
+      navigate(`/events/${event.slug || event.id}`);
+    }
   };
 
   /* auto-advance every 6 s */
@@ -332,7 +353,7 @@ export function HeroCarousel({ events = [] }) {
         <HeroBg event={event} fading={fading} />
 
         {/* Content Container: Centered max-width keeping all elements aligned */}
-        <div className="relative z-10 w-full max-w-[440px] flex flex-col">
+        <div onClick={handleHeroClick} className="relative z-10 w-full max-w-[440px] flex flex-col cursor-pointer">
           {/* 1. Poster Banner on Top */}
           <div className="relative w-full aspect-[16/10] xs:aspect-[16/9] rounded-2xl overflow-hidden bg-[#121218] shadow-md border border-white/40">
             {posterSrc(event) ? (
@@ -480,12 +501,13 @@ export function HeroCarousel({ events = [] }) {
 
           {/* Content — Left 30% Details & Right 70% Wide Cover Photo */}
           <div
+            onClick={handleHeroClick}
             className={`
               relative z-10 mx-auto w-full max-w-[1280px]
               px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16
               pt-24 md:pt-28 lg:pt-32 pb-8 md:pb-10 lg:pb-12
               flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-6 md:gap-8 lg:gap-10
-              transition-opacity duration-250
+              transition-opacity duration-250 cursor-pointer
               ${fading ? "opacity-0" : "opacity-100"}
             `}
           >

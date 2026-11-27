@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { Home, Search, Ticket, Plus } from "lucide-react";
 import { motion } from "framer-motion";
@@ -17,12 +18,38 @@ export function BottomNav() {
   const isHomeActive = pathname === "/" && !isOpen;
   const isSearchActive = isOpen;
   const isTicketsActive = pathname === "/tickets";
+  const [currentUser, setCurrentUser] = useState(() => getUser());
+
+  useEffect(() => {
+    const handleAuthChange = () => {
+      setCurrentUser(getUser());
+    };
+    window.addEventListener("passqo-auth-changed", handleAuthChange);
+    window.addEventListener("storage", handleAuthChange);
+    return () => {
+      window.removeEventListener("passqo-auth-changed", handleAuthChange);
+      window.removeEventListener("storage", handleAuthChange);
+    };
+  }, []);
+
+  const isOrganizer = Boolean(
+    currentUser && (
+      currentUser.role === "ORGANIZER" ||
+      currentUser.role === "ORGANISER" ||
+      currentUser.isOrganizer === true ||
+      (typeof window !== "undefined" && (
+        localStorage.getItem("passqo_is_organizer") === "true" ||
+        localStorage.getItem("passqo_is_organiser") === "true" ||
+        localStorage.getItem("isOrganizer") === "true"
+      ))
+    )
+  );
 
   const handleCreateEventClick = (e) => {
     const user = getUser();
     if (!user) {
       e.preventDefault();
-      openAuth("signin");
+      openAuth("signin", { isOrganizer: true, redirectUrl: "/organizer" });
     }
   };
 
@@ -32,14 +59,14 @@ export function BottomNav() {
       initial={{ y: 70, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: "spring", stiffness: 320, damping: 26 }}
-      className="fixed bottom-4 sm:bottom-6 inset-x-0 z-[90] flex items-center justify-center gap-2 sm:gap-2.5 px-2.5 sm:px-4 pointer-events-none lg:hidden select-none pb-[env(safe-area-inset-bottom)]"
+      className="fixed bottom-4 sm:bottom-6 inset-x-0 z-[90] flex items-center justify-center gap-2.5 sm:gap-3.5 px-3 sm:px-4 pointer-events-none lg:hidden select-none pb-[env(safe-area-inset-bottom)]"
     >
-      {/* ── PILL 1: Navigation Glass Capsule (Compact, sleek width on narrow screens) ── */}
+      {/* ── PILL 1: Navigation Glass Capsule (Comfortable wide width) ── */}
       <nav
         aria-label="Bottom Navigation"
         className="
           pointer-events-auto flex items-center justify-between
-          h-[50px] sm:h-[56px] w-full max-w-[215px] xs:max-w-[235px] sm:max-w-[275px] p-1 sm:p-1.5
+          h-[52px] sm:h-[56px] w-full max-w-[250px] xs:max-w-[270px] sm:max-w-[310px] p-1.5
           bg-white/90 hover:bg-white/95
           backdrop-blur-2xl backdrop-saturate-180
           border border-white/80 rounded-full
@@ -62,11 +89,14 @@ export function BottomNav() {
         </Link>
 
         {/* Search */}
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.90 }}
+          whileHover={{ scale: 1.05 }}
+          transition={{ type: "spring", stiffness: 450, damping: 25 }}
           onClick={() => openSearch()}
           className={`
-            relative h-full flex-1 flex flex-col items-center justify-center gap-0.5 rounded-full transition-all duration-200 active:scale-95 focus:outline-none
+            relative h-full flex-1 flex flex-col items-center justify-center gap-0.5 rounded-full transition-colors duration-200 focus:outline-none cursor-pointer
             ${isSearchActive
               ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white font-bold shadow-[0_2px_10px_rgba(225,29,72,0.3)]"
               : "text-[#4A4A58] hover:text-[#1B1B23] font-medium hover:bg-black/[0.03]"
@@ -75,7 +105,7 @@ export function BottomNav() {
         >
           <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px] flex-shrink-0 stroke-[2.2]" />
           <span className="text-[9.5px] sm:text-[10.5px] font-semibold leading-none tracking-tight">Search</span>
-        </button>
+        </motion.button>
 
         {/* My Passes */}
         <Link
@@ -93,17 +123,17 @@ export function BottomNav() {
         </Link>
       </nav>
 
-      {/* ── PILL 2: Action Button (Compact & proportional width) ── */}
+      {/* ── PILL 2: Action Button (Hidden on screens < 370px, keeping only first pill) ── */}
       <motion.div
         whileTap={{ scale: 0.94 }}
         whileHover={{ scale: 1.02 }}
-        className="pointer-events-auto flex-shrink-0"
+        className="pointer-events-auto flex-shrink-0 hidden min-[370px]:block"
       >
         <Link
-          to="/auth/register?as=organizer"
+          to={isOrganizer ? "/organizer/events/new" : "/organizer"}
           onClick={handleCreateEventClick}
           className="
-            h-[50px] sm:h-[56px] px-3.5 sm:px-4.5 flex items-center justify-center gap-1.5
+            h-[52px] sm:h-[56px] px-3.5 sm:px-4.5 flex items-center justify-center gap-1.5
             bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] hover:brightness-105 active:scale-95
             text-white font-label font-bold text-[11.5px] sm:text-xs tracking-tight
             rounded-full shadow-[0_6px_20px_rgba(255,78,122,0.35),inset_0_1px_2px_rgba(255,255,255,0.4)]
@@ -112,7 +142,7 @@ export function BottomNav() {
           "
         >
           <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.8]" />
-          <span>Create<span className="hidden sm:inline"> Event</span></span>
+          <span>{isOrganizer ? "Create Event" : "Become an organizer"}</span>
         </Link>
       </motion.div>
     </motion.div>

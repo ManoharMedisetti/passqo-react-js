@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ChevronDown, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
 import { detectLocation, getCachedLocation } from "@/lib/location";
 import { useSearchModal } from "@/context/SearchContext";
 
@@ -28,13 +29,16 @@ export function LocationPill({ glass = false, compact = false }) {
 
   return (
     <div className="relative">
-      <button
+      <motion.button
         type="button"
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.95 }}
+        transition={{ type: "spring", stiffness: 450, damping: 25 }}
         onClick={() => openSearch("", "location")}
         aria-haspopup="dialog"
         aria-label="Select location in search popup"
         className={`
-          flex items-center rounded-full transition-all duration-300 group active:scale-95 select-none focus:outline-none
+          flex items-center rounded-full transition-all duration-300 group select-none focus:outline-none cursor-pointer
           ${
             compact
               ? "h-7.5 sm:h-8 md:h-9 lg:h-9.5 px-2.5 sm:px-3 lg:px-3.5 gap-1 sm:gap-1.5"
@@ -71,7 +75,7 @@ export function LocationPill({ glass = false, compact = false }) {
             ${glass ? "text-white/80" : "text-neutral-500"}
           `}
         />
-      </button>
+      </motion.button>
     </div>
   );
 }

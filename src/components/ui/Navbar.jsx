@@ -49,14 +49,44 @@ export function Navbar({ wide = false, compact = false, miniSearch = false }) {
   const navigate = useNavigate();
   const isHome = location.pathname === "/";
   const [scrolled, setScrolled] = useState(false);
+  const [currentUser, setCurrentUser] = useState(() => getUser());
   const { openSearch } = useSearchModal();
   const { openAuth } = useAuthModal();
+
+  useEffect(() => {
+    const handleAuthChange = () => {
+      setCurrentUser(getUser());
+    };
+    window.addEventListener("passqo-auth-changed", handleAuthChange);
+    window.addEventListener("storage", handleAuthChange);
+    return () => {
+      window.removeEventListener("passqo-auth-changed", handleAuthChange);
+      window.removeEventListener("storage", handleAuthChange);
+    };
+  }, []);
+
+  const isOrganizer = Boolean(
+    currentUser && (
+      currentUser.role === "ORGANIZER" ||
+      currentUser.role === "ORGANISER" ||
+      currentUser.isOrganizer === true ||
+      (typeof window !== "undefined" && (
+        localStorage.getItem("passqo_is_organizer") === "true" ||
+        localStorage.getItem("passqo_is_organiser") === "true" ||
+        localStorage.getItem("isOrganizer") === "true"
+      ))
+    )
+  );
 
   const handleCreateEventClick = (e) => {
     e.preventDefault();
     const user = getUser();
     if (user) {
-      navigate("/organizer");
+      if (isOrganizer) {
+        navigate("/organizer/events/new");
+      } else {
+        navigate("/organizer");
+      }
     } else {
       openAuth("signin", { isOrganizer: true, redirectUrl: "/organizer" });
     }
@@ -193,13 +223,13 @@ export function Navbar({ wide = false, compact = false, miniSearch = false }) {
 
         {/* Right side: Create Event + NavUser (Notification + Profile/Sign In) */}
         <div className="flex items-center gap-3 lg:gap-4 flex-shrink-0 relative z-20">
-          {/* Create Event Button (Laptops and bigger screens — normal button like Help, not CTA) */}
+          {/* Create Event / Become an organizer Button */}
           <button
             type="button"
             onClick={handleCreateEventClick}
             className="hidden md:inline-flex items-center text-sm font-bold text-[#2C2738] hover:text-[#FF4E7A] transition-colors whitespace-nowrap cursor-pointer px-1 py-1 focus:outline-none"
           >
-            Create Event
+            {isOrganizer ? "Create Event" : "Become an organizer"}
           </button>
 
           <NavUser scrolled={scrolled || compact} compact={compact} />

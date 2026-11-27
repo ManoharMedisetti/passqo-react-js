@@ -277,11 +277,15 @@ export function ProfileSidebarMenu({ isOpen, onClose, user }) {
   return (
     <>
       {createPortal(
-        <>
+        <AnimatePresence>
           {isOpen && (
             <div className="fixed inset-0 z-[99999] pointer-events-auto flex justify-end">
               {/* Backdrop Overlay (Desktop/Tablet only: dims the background on the left) */}
-              <div
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
                 onClick={onClose}
                 onWheel={(e) => {
                   if (scrollContainerRef.current) {
@@ -294,29 +298,29 @@ export function ProfileSidebarMenu({ isOpen, onClose, user }) {
               />
 
               {/* Sidebar: 100% FULLSCREEN on mobile (no black gap/strip on the side), right-docked drawer on sm and up */}
-              <aside
+              <motion.aside
                 ref={scrollContainerRef}
-                className="fixed inset-0 sm:left-auto sm:right-0 sm:top-0 sm:bottom-0 w-full sm:w-auto sm:max-w-[420px] h-full min-h-screen z-[99999] bg-[#F5F0EB] shadow-none sm:shadow-[-8px_0_40px_rgba(0,0,0,0.25)] flex flex-col justify-start overflow-y-auto p-4 sm:p-5 space-y-4"
+                initial={{ x: "100%", opacity: 0.6 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: "100%", opacity: 0.6 }}
+                transition={{
+                  type: "spring",
+                  damping: 32,
+                  stiffness: 350,
+                  mass: 0.8,
+                }}
+                className="fixed inset-0 sm:left-auto sm:right-0 sm:top-0 sm:bottom-0 w-full sm:w-auto sm:max-w-[420px] h-full min-h-screen z-[99999] bg-[#F5F0EB] shadow-none sm:shadow-[-8px_0_40px_rgba(0,0,0,0.25)] flex flex-col justify-start overflow-y-auto p-4 sm:p-5 space-y-4 will-change-transform"
                 aria-label="User Account Sidebar"
               >
-                {/* Top Bar: Left Back Button and Right Close Button */}
-                <div className="flex items-center justify-between pt-1 pb-1 w-full flex-shrink-0">
+                {/* Top Bar: Right Close Button */}
+                <div className="flex items-center justify-end pt-1 pb-1 w-full flex-shrink-0">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FF4E7A] hover:text-[#E03A64] transition-colors cursor-pointer select-none py-1"
-                  >
-                    <span className="text-sm font-black">←</span>
-                    <span>Back</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-[#1B1B23] hover:bg-black/5 transition-colors cursor-pointer select-none"
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-500 hover:text-[#1B1B23] hover:bg-black/5 transition-colors cursor-pointer select-none"
                     aria-label="Close"
                   >
-                    <X className="w-4 h-4" />
+                    <X className="w-5 h-5" />
                   </button>
                 </div>
 
@@ -326,10 +330,10 @@ export function ProfileSidebarMenu({ isOpen, onClose, user }) {
                   {mainActionsCard}
                   {supportCard}
                 </div>
-              </aside>
+              </motion.aside>
             </div>
           )}
-        </>,
+        </AnimatePresence>,
         document.body
       )}
 

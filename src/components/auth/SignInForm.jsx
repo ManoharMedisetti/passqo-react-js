@@ -96,7 +96,7 @@ export function SignInForm({
       </form>
 
       {/* Footer Switch */}
-      <div className="pt-2 text-center">
+      <div className="pt-2 text-center space-y-2">
         <p className="text-xs sm:text-sm text-[#756C84]">
           {isOrganizer ? (
             <>
@@ -120,6 +120,27 @@ export function SignInForm({
                 Create one free
               </button>
             </>
+          )}
+        </p>
+
+        {/* Role toggle between attendee and organiser */}
+        <p className="text-xs text-[#756C84]">
+          {isOrganizer ? (
+            <button
+              type="button"
+              onClick={onSwitchToAttendee}
+              className="text-[#756C84] hover:text-[#1B1B23] underline cursor-pointer"
+            >
+              ← Sign in as attendee instead
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onBecomeOrganizer}
+              className="text-[#0284C7] font-semibold hover:underline cursor-pointer"
+            >
+              Sign in as an organiser →
+            </button>
           )}
         </p>
       </div>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { Navbar } from "@/components/ui/Navbar";
 import { BottomNav } from "@/components/ui/BottomNav";
 import { Footer } from "@/components/ui/Footer";
@@ -277,38 +278,44 @@ export function HomePage() {
               const styles = CATEGORY_STYLES[cat.value] || DEFAULT_CATEGORY_STYLE;
 
               return (
-                <Link
+                <motion.div
                   key={cat.value}
-                  to={`/events?category=${cat.value}`}
-                  className={`
-                    group h-[42px] sm:h-[48px] lg:h-[52px]
-                    w-auto inline-flex items-center gap-1.5 sm:gap-2
-                    bg-white rounded-xl sm:rounded-2xl
-                    pl-3 sm:pl-3.5 pr-1.5 sm:pr-2 py-1
-                    overflow-hidden
-                    border border-black/8 shadow-xs
-                    transition-all duration-300 ease-out
-                    hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97]
-                    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4E7A]/40
-                    ${styles.hoverBg} ${styles.glow}
-                  `}
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 450, damping: 25 }}
                 >
-                  <span className={`text-[11px] sm:text-[12px] lg:text-[13px] font-bold text-[#1B1B23] transition-all duration-200 group-hover:translate-x-0.5 whitespace-nowrap ${styles.textColor}`}>
-                    {cat.label}
-                  </span>
+                  <Link
+                    to={`/events?category=${cat.value}`}
+                    className={`
+                      group h-[42px] sm:h-[48px] lg:h-[52px]
+                      w-auto inline-flex items-center gap-1.5 sm:gap-2
+                      bg-white rounded-xl sm:rounded-2xl
+                      pl-3 sm:pl-3.5 pr-1.5 sm:pr-2 py-1
+                      overflow-hidden
+                      border border-black/8 shadow-xs
+                      transition-colors duration-200 ease-out
+                      hover:shadow-md
+                      focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4E7A]/40
+                      ${styles.hoverBg} ${styles.glow}
+                    `}
+                  >
+                    <span className={`text-[11px] sm:text-[12px] lg:text-[13px] font-bold text-[#1B1B23] transition-all duration-200 group-hover:translate-x-0.5 whitespace-nowrap ${styles.textColor}`}>
+                      {cat.label}
+                    </span>
 
-                  <div className="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 flex-shrink-0 pointer-events-none flex items-center justify-center">
-                    <img
-                      src={categoryImage(cat.value)}
-                      alt=""
-                      aria-hidden="true"
-                      className="w-full h-full object-contain transition-transform duration-300 ease-out animate-hover-live"
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
-                    />
-                  </div>
-                </Link>
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 flex-shrink-0 pointer-events-none flex items-center justify-center">
+                      <img
+                        src={categoryImage(cat.value)}
+                        alt=""
+                        aria-hidden="true"
+                        className="w-full h-full object-contain transition-transform duration-300 ease-out animate-hover-live"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
+                    </div>
+                  </Link>
+                </motion.div>
               );
             })}
           </div>

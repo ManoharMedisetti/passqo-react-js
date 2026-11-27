@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { getUser } from "@/lib/auth/storage";
 import { OrganizerSidebar } from "../components/OrganizerSidebar";
@@ -19,6 +19,17 @@ export function OrganizerDashboardPage() {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem("passqo_is_organizer", "true");
+    const u = getUser();
+    if (u && u.role !== "ORGANIZER") {
+      u.role = "ORGANIZER";
+      u.isOrganizer = true;
+      localStorage.setItem("user", JSON.stringify(u));
+    }
+    window.dispatchEvent(new CustomEvent("passqo-auth-changed", { detail: { user: u } }));
+  }, []);
 
   const handleEventCreated = (newEvent) => {
     // Navigate or notify
