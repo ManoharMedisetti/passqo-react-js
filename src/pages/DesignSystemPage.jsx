@@ -781,15 +781,15 @@ export function DesignSystemPage() {
               <span>
                 {isOrganizerSim ? (
                   <>
-                    <strong className="text-[#0284C7]">Organiser Mode:</strong> Pill 2 automatically transforms into <code className="bg-black/5 px-1 rounded font-bold">Create Event</code>.
+                    <strong className="text-[#0284C7]">Organiser Mode:</strong> Pill 2 automatically transforms into <code className="bg-black/5 px-1 rounded font-bold">Create Event</code> (&lt; 370px cutoff).
                   </>
                 ) : (
                   <>
-                    <strong>Attendee Mode:</strong> Pill 2 displays <code className="bg-black/5 px-1 rounded font-bold">Become an organizer</code>.
+                    <strong>Attendee Mode:</strong> Pill 2 displays <code className="bg-black/5 px-1 rounded font-bold">Become an organizer</code> (&lt; 400px cutoff).
                   </>
                 )}
               </span>
-              <span className="text-[11px] font-mono text-[#756C84]">Rule: &lt; 370px hides Pill 2</span>
+              <span className="text-[11px] font-mono text-[#756C84]">Rule: &lt; 400px hides Pill 2 (Attendee) · &lt; 370px (Organiser)</span>
             </div>
 
             {/* Viewport Frame (Exact App Navigation Mirror) */}
@@ -800,7 +800,7 @@ export function DesignSystemPage() {
               >
                 {/* Mobile Screen Header Status */}
                 <div className="flex items-center justify-between text-[10px] text-[#756C84] font-mono border-b border-black/5 pb-2 z-10">
-                  <span>Width: {simWidth}px ({simWidth < 370 ? "< 370px: Only Pill 1 Visible" : "≥ 370px: Both Pills Visible"})</span>
+                  <span>Width: {simWidth}px ({simWidth < (isOrganizerSim ? 370 : 400) ? `< ${isOrganizerSim ? 370 : 400}px: Only Pill 1 Visible` : `≥ ${isOrganizerSim ? 370 : 400}px: Both Pills Visible`})</span>
                   <span className={`px-2 py-0.5 rounded-full font-bold ${isOrganizerSim ? "bg-[#FF4E7A]/15 text-[#FF4E7A]" : "bg-black/5 text-[#1B1B23]"}`}>
                     {isOrganizerSim ? "Organiser" : "Attendee"}
                   </span>
@@ -835,11 +835,10 @@ export function DesignSystemPage() {
                     {/* Home Tab */}
                     <div
                       onClick={() => setSimTab("home")}
-                      className={`h-full px-4 sm:px-4.5 rounded-full flex flex-col items-center justify-center gap-0.5 cursor-pointer select-none transition-all ${
-                        simTab === "home"
-                          ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white shadow-[0_2px_10px_rgba(225,29,72,0.35)]"
-                          : "flex-1 text-[#4A4A58] hover:text-[#1B1B23]"
-                      }`}
+                      className={`h-full px-4 sm:px-4.5 rounded-full flex flex-col items-center justify-center gap-0.5 cursor-pointer select-none transition-all ${simTab === "home"
+                        ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white shadow-[0_2px_10px_rgba(225,29,72,0.35)]"
+                        : "flex-1 text-[#4A4A58] hover:text-[#1B1B23]"
+                        }`}
                     >
                       <Home className="w-4 h-4 flex-shrink-0" fill={simTab === "home" ? "currentColor" : "none"} />
                       <span className="text-[9.5px] sm:text-[10px] font-bold leading-none tracking-tight">Home</span>
@@ -848,11 +847,10 @@ export function DesignSystemPage() {
                     {/* Search Tab */}
                     <div
                       onClick={() => setSimTab("search")}
-                      className={`h-full px-4 sm:px-4.5 rounded-full flex flex-col items-center justify-center gap-0.5 cursor-pointer select-none transition-all ${
-                        simTab === "search"
-                          ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white shadow-[0_2px_10px_rgba(225,29,72,0.35)]"
-                          : "flex-1 text-[#4A4A58] hover:text-[#1B1B23]"
-                      }`}
+                      className={`h-full px-4 sm:px-4.5 rounded-full flex flex-col items-center justify-center gap-0.5 cursor-pointer select-none transition-all ${simTab === "search"
+                        ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white shadow-[0_2px_10px_rgba(225,29,72,0.35)]"
+                        : "flex-1 text-[#4A4A58] hover:text-[#1B1B23]"
+                        }`}
                     >
                       <Search className="w-4 h-4 flex-shrink-0 stroke-[2.2]" />
                       <span className="text-[9.5px] sm:text-[10px] font-semibold leading-none tracking-tight">Search</span>
@@ -861,19 +859,18 @@ export function DesignSystemPage() {
                     {/* Passes Tab */}
                     <div
                       onClick={() => setSimTab("passes")}
-                      className={`h-full px-4 sm:px-4.5 rounded-full flex flex-col items-center justify-center gap-0.5 cursor-pointer select-none transition-all ${
-                        simTab === "passes"
-                          ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white shadow-[0_2px_10px_rgba(225,29,72,0.35)]"
-                          : "flex-1 text-[#4A4A58] hover:text-[#1B1B23]"
-                      }`}
+                      className={`h-full px-4 sm:px-4.5 rounded-full flex flex-col items-center justify-center gap-0.5 cursor-pointer select-none transition-all ${simTab === "passes"
+                        ? "bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white shadow-[0_2px_10px_rgba(225,29,72,0.35)]"
+                        : "flex-1 text-[#4A4A58] hover:text-[#1B1B23]"
+                        }`}
                     >
                       <Ticket className="w-4 h-4 flex-shrink-0" fill={simTab === "passes" ? "currentColor" : "none"} />
                       <span className="text-[9.5px] sm:text-[10px] font-semibold leading-none tracking-tight">Passes</span>
                     </div>
                   </nav>
 
-                  {/* Pill 2: Action Button Capsule (Exact Electric Pink Capsule) */}
-                  {simWidth >= 370 && (
+                  {/* Pill 2: Action Button Capsule (Exact Electric Pink Capsule - < 400px hides Attendee, < 370px hides Organiser) */}
+                  {simWidth >= (isOrganizerSim ? 370 : 400) && (
                     <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1 }} className="flex-shrink-0">
                       <button className="h-[52px] sm:h-[54px] px-3.5 sm:px-4.5 rounded-full bg-gradient-to-r from-[#FF4E7A] to-[#E11D48] text-white font-bold text-[11.5px] sm:text-xs tracking-tight flex items-center justify-center gap-1.5 shadow-[0_6px_20px_rgba(255,78,122,0.35),inset_0_1px_2px_rgba(255,255,255,0.4)] border border-white/25 whitespace-nowrap active:scale-95 transition-all cursor-pointer select-none">
                         <Plus className="w-3.5 h-3.5 stroke-[2.8]" />

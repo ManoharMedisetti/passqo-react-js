@@ -1147,7 +1147,7 @@
           <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#FF4E7A]">05 / Layout Simulator</span>
           <h2 class="font-display font-black text-2xl sm:text-3xl text-[#1B1B23]">Bottom Navigation Responsive Simulator</h2>
         </div>
-        <span class="text-xs font-mono text-[#756C84]">Interactive Device Viewport & &lt; 370px Cutoff Rule</span>
+        <span class="text-xs font-mono text-[#756C84]">Interactive Device Viewport & Responsive Breakpoint Adaptation</span>
       </div>
 
       <div class="clean-card p-6 sm:p-8 space-y-6">
@@ -1162,7 +1162,7 @@
             <input type="range" id="widthSlider" min="320" max="440" value="390" class="w-full accent-[#FF4E7A] cursor-pointer" oninput="updateSimulator(this.value)">
             <div class="flex justify-between text-[10px] font-mono text-[#756C84]">
               <span>320px (Compact)</span>
-              <span class="text-[#FF4E7A] font-bold">370px Cutoff</span>
+              <span class="text-[#FF4E7A] font-bold">370px (Org) / 400px (Att)</span>
               <span>440px (Pro Max)</span>
             </div>
           </div>
@@ -1252,7 +1252,7 @@
 
         <!-- Simulator Spec Callout -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#756C84] border-t border-black/5 pt-4 font-mono">
-          <div><strong class="text-[#1B1B23]">Breakpoint Cutoff (&lt; 370px):</strong> On compact mobile screens below 370px (e.g., iPhone SE, narrow viewports), Pill 2 automatically hides via <code class="bg-black/5 px-1 rounded text-[#FF4E7A]">hidden min-[370px]:block</code>, preserving a clean 3-tab Pill 1 without horizontal scrollbars.</div>
+          <div><strong class="text-[#1B1B23]">Breakpoint Cutoff:</strong> On screens below <strong>400px</strong> for Attendee mode (<code class="bg-black/5 px-1 rounded text-[#FF4E7A]">hidden min-[400px]:block</code> for "Become an organizer") or below <strong>370px</strong> for Organiser mode (<code class="bg-black/5 px-1 rounded text-[#FF4E7A]">hidden min-[370px]:block</code> for "Create Event"), Pill 2 automatically hides, preserving a clean 3-tab Pill 1 without horizontal crowding.</div>
           <div><strong class="text-[#1B1B23]">Role Adaptation:</strong> When authenticated user role is Organiser (<code class="bg-black/5 px-1 rounded">currentUser.role === 'ORGANIZER'</code>), Pill 2 button automatically transforms from "+ Become an organizer" into "+ Create Event".</div>
         </div>
       </div>
@@ -1445,16 +1445,17 @@
       const widthVal = document.getElementById('widthValue');
       const pill2 = document.getElementById('simPill2');
       const statusText = document.getElementById('simStatusText');
+      const cutoff = (currentRole === 'attendee') ? 400 : 370;
 
       widthVal.innerText = width + 'px';
       viewport.style.width = width + 'px';
 
-      if (parseInt(width) < 370) {
+      if (parseInt(width) < cutoff) {
         pill2.style.display = 'none';
-        statusText.innerText = 'Width: ' + width + 'px (< 370px: Only Pill 1 Visible)';
+        statusText.innerText = 'Width: ' + width + 'px (< ' + cutoff + 'px: Only Pill 1 Visible)';
       } else {
         pill2.style.display = 'block';
-        statusText.innerText = 'Width: ' + width + 'px (≥ 370px: Both Pills Visible)';
+        statusText.innerText = 'Width: ' + width + 'px (≥ ' + cutoff + 'px: Both Pills Visible)';
       }
     }
 
@@ -1464,6 +1465,7 @@
       const roleTag = document.getElementById('simRoleTag');
       const btnAttendee = document.getElementById('roleAttendee');
       const btnOrganiser = document.getElementById('roleOrganiser');
+      const slider = document.getElementById('widthSlider');
 
       if (role === 'attendee') {
         btnLabel.innerText = 'Become an organizer';
@@ -1475,6 +1477,10 @@
         roleTag.innerText = 'Organiser';
         btnOrganiser.className = 'px-4 py-1.5 rounded-full text-xs font-bold bg-white text-[#1B1B23] shadow-xs transition-all';
         btnAttendee.className = 'px-4 py-1.5 rounded-full text-xs font-bold text-[#756C84] hover:text-[#1B1B23] transition-all';
+      }
+
+      if (slider) {
+        updateSimulator(slider.value);
       }
     }
 

@@ -123,11 +123,13 @@ export function BottomNav() {
         </Link>
       </nav>
 
-      {/* ── PILL 2: Action Button (Hidden on screens < 370px, keeping only first pill) ── */}
+      {/* ── PILL 2: Action Button (Hidden on screens < 400px for Attendee 'Become an organizer', < 370px for Organiser 'Create Event') ── */}
       <motion.div
         whileTap={{ scale: 0.94 }}
         whileHover={{ scale: 1.02 }}
-        className="pointer-events-auto flex-shrink-0 hidden min-[370px]:block"
+        className={`pointer-events-auto flex-shrink-0 ${
+          isOrganizer ? "hidden min-[370px]:block" : "hidden min-[400px]:block"
+        }`}
       >
         <Link
           to={isOrganizer ? "/organizer/events/new" : "/organizer"}
