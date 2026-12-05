@@ -25,6 +25,17 @@ import { OrganizerCouponsPage } from "@/organizer/pages/OrganizerCouponsPage";
 import { OrganizerScannerPage } from "@/organizer/pages/OrganizerScannerPage";
 import { OrganizerProfilePage } from "@/organizer/pages/OrganizerProfilePage";
 import { OrganizerSettingsPage } from "@/organizer/pages/OrganizerSettingsPage";
+import {
+  AdminOverviewPage,
+  AdminVerificationsPage,
+  AdminEventsPage,
+  AdminOrganisersPage,
+  AdminUsersPage,
+  AdminTransactionsPage,
+  AdminDisputesPage,
+  AdminAuditLogsPage,
+  AdminSettingsPage,
+} from "@/admin";
 import { SearchProvider } from "@/context/SearchContext";
 import { SearchModal } from "@/components/search/SearchModal";
 import { AuthProvider } from "@/context/AuthContext";
@@ -66,6 +77,16 @@ export function App() {
           <Route path="/organizer/scanner" element={<OrganizerScannerPage />} />
           <Route path="/organizer/profile" element={<OrganizerProfilePage />} />
           <Route path="/organizer/settings" element={<OrganizerSettingsPage />} />
+          <Route path="/admin" element={<AdminOverviewPage />} />
+          <Route path="/admin/dashboard" element={<AdminOverviewPage />} />
+          <Route path="/admin/verifications" element={<AdminVerificationsPage />} />
+          <Route path="/admin/events" element={<AdminEventsPage />} />
+          <Route path="/admin/organisers" element={<AdminOrganisersPage />} />
+          <Route path="/admin/users" element={<AdminUsersPage />} />
+          <Route path="/admin/transactions" element={<AdminTransactionsPage />} />
+          <Route path="/admin/disputes" element={<AdminDisputesPage />} />
+          <Route path="/admin/audit-logs" element={<AdminAuditLogsPage />} />
+          <Route path="/admin/settings" element={<AdminSettingsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/settings/:section" element={<SettingsPage />} />
           {/* Fallback route */}
