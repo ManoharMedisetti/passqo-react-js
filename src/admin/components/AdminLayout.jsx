@@ -15,7 +15,7 @@ export function AdminLayout({
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] antialiased selection:bg-[#00C896]/20 selection:text-[#008A52]">
+    <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] antialiased selection:bg-[#FF4E7A]/15 selection:text-[#E11D48]">
       <AdminSidebar
         activeId={activeId}
         isMobileOpen={isMobileSidebarOpen}

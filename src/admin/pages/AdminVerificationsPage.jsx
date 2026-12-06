@@ -258,7 +258,7 @@ export function AdminVerificationsPage() {
                 value={reviewNote}
                 onChange={(e) => setReviewNote(e.target.value)}
                 placeholder="Add compliance note or rejection reason..."
-                className="w-full rounded-xl border border-[#e2e8f0] p-3 text-xs text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#00C896]/25 focus:border-[#00C896]"
+                className="w-full rounded-xl border border-[#e2e8f0] p-3 text-xs text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#FF4E7A]/20 focus:border-[#FF4E7A]"
               />
             </div>
           </>

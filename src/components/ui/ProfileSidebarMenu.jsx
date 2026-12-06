@@ -131,28 +131,6 @@ export function ProfileSidebarMenu({ isOpen, onClose, user }) {
         <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:text-[#2C2738] group-hover:translate-x-0.5 transition-all flex-shrink-0" />
       </button>
 
-      {/* 1b. Admin Dashboard (Electric Teal Verified) */}
-      <button
-        type="button"
-        onClick={() => handleItemClick("/admin")}
-        className="w-full p-3.5 sm:p-4 flex items-center justify-between text-left hover:bg-[#F0FDF9]/70 transition-colors group cursor-pointer"
-      >
-        <div className="flex items-center gap-3.5 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-[#F0FDF9] border border-[#00C896]/25 flex items-center justify-center flex-shrink-0">
-            <ShieldCheck className="w-5 h-5 text-[#00C896] stroke-[2.2]" />
-          </div>
-          <div className="min-w-0">
-            <p className="font-display font-bold text-xs sm:text-sm text-[#2C2738] truncate group-hover:text-[#008A52] transition-colors">
-              Admin Dashboard
-            </p>
-            <p className="text-[11px] text-[#756C84] font-medium truncate mt-0.5">
-              Platform KYC, events & governance
-            </p>
-          </div>
-        </div>
-        <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:text-[#008A52] group-hover:translate-x-0.5 transition-all flex-shrink-0" />
-      </button>
-
       {/* 2. My Passes */}
       <button
         type="button"

@@ -40,7 +40,7 @@ export function AdminHeader({
             alt="Passqo"
             className="h-6 w-auto object-contain"
           />
-          <span className="px-1.5 py-0.5 rounded bg-[#00C896] text-white text-[9px] font-bold uppercase">
+          <span className="px-1.5 py-0.5 rounded bg-[#0f172a] text-white text-[9px] font-bold uppercase">
             Admin
           </span>
         </Link>
@@ -66,7 +66,7 @@ export function AdminHeader({
               value={searchQuery || ""}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full h-9 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] text-xs sm:text-sm text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:ring-2 focus:ring-[#00C896]/25 focus:border-[#00C896] transition-all"
+              className="w-full h-9 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] text-xs sm:text-sm text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:ring-2 focus:ring-[#FF4E7A]/20 focus:border-[#FF4E7A] transition-all"
             />
           </div>
         )}
@@ -83,7 +83,7 @@ export function AdminHeader({
             title="Admin Alerts"
           >
             <Bell className="w-5 h-5" />
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#00C896] ring-2 ring-white" />
+            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#FF4E7A] ring-2 ring-white" />
           </button>
 
           {isNotifOpen && (
@@ -93,7 +93,7 @@ export function AdminHeader({
                 <Link
                   to="/admin/disputes"
                   onClick={() => setIsNotifOpen(false)}
-                  className="text-[11px] font-semibold text-[#008A52] hover:underline"
+                  className="text-[11px] font-semibold text-[#FF4E7A] hover:underline"
                 >
                   View Queue
                 </Link>
@@ -130,7 +130,7 @@ export function AdminHeader({
             }}
             className="flex items-center gap-2 p-1 pr-2 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
           >
-            <div className="w-8 h-8 rounded-full bg-[#00C896] text-white flex items-center justify-center text-xs font-bold shadow-2xs">
+            <div className="w-8 h-8 rounded-full bg-[#0f172a] text-white flex items-center justify-center text-xs font-bold">
               MP
             </div>
             <div className="hidden sm:block text-left leading-tight">

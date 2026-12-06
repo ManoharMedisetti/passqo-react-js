@@ -231,13 +231,13 @@ export function AdminEventsPage() {
 
             <div className="space-y-2.5 p-4 rounded-xl border border-[#e2e8f0]">
               <div className="flex items-center gap-2 text-[#475569]">
-                <MapPin className="w-4 h-4 text-[#00C896]" />
+                <MapPin className="w-4 h-4 text-[#FF4E7A]" />
                 <span>
                   {selectedEvent.venue}, {selectedEvent.city}
                 </span>
               </div>
               <div className="flex items-center gap-2 text-[#475569]">
-                <Calendar className="w-4 h-4 text-[#00C896]" />
+                <Calendar className="w-4 h-4 text-[#FF4E7A]" />
                 <span>{selectedEvent.date}</span>
               </div>
             </div>
@@ -251,7 +251,7 @@ export function AdminEventsPage() {
               </div>
               <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                 <div
-                  className="h-full bg-[#00C896] rounded-full"
+                  className="h-full bg-[#FF4E7A] rounded-full"
                   style={{
                     width: `${Math.min(
                       100,
