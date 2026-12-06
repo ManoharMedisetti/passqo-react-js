@@ -30,7 +30,7 @@ export function AdminStatCard({
     <div
       onClick={onClick}
       className={`bg-white rounded-2xl border border-[#e2e8f0] p-5 shadow-xs flex flex-col justify-between transition-all ${
-        onClick ? "cursor-pointer hover:border-[#FF4E7A]/40 hover:shadow-md" : ""
+        onClick ? "cursor-pointer hover:border-[#00C896]/60 hover:shadow-md" : ""
       }`}
     >
       <div className="flex items-start justify-between gap-3">
@@ -128,7 +128,7 @@ export function AdminFilterTabs({ tabs, activeId, onChange }) {
             {typeof tab.count === "number" && (
               <span
                 className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
-                  isActive ? "bg-[#FF4E7A]/10 text-[#FF4E7A]" : "bg-black/5 text-[#64748b]"
+                  isActive ? "bg-[#00C896]/15 text-[#008A52]" : "bg-black/5 text-[#64748b]"
                 }`}
               >
                 {tab.count}

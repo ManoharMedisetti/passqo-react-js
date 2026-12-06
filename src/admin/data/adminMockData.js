@@ -8,7 +8,7 @@ export const ADMIN_PLATFORM_METRICS = [
     change: "+18.4%",
     trend: "up",
     subtext: "vs ₹41,32,100 last 30d",
-    accent: "pink",
+    accent: "emerald",
   },
   {
     id: "revenue",
@@ -17,7 +17,7 @@ export const ADMIN_PLATFORM_METRICS = [
     change: "+14.2%",
     trend: "up",
     subtext: "10.0% avg take rate",
-    accent: "emerald",
+    accent: "slate",
   },
   {
     id: "events",
@@ -26,7 +26,7 @@ export const ADMIN_PLATFORM_METRICS = [
     change: "12 pending review",
     trend: "neutral",
     subtext: "Across 14 cities",
-    accent: "blue",
+    accent: "emerald",
   },
   {
     id: "kyc",
@@ -67,10 +67,10 @@ export const PLATFORM_REVENUE_SERIES = {
 };
 
 export const CATEGORY_SHARE_DATA = [
-  { name: "Music & Concerts", share: 42, events: 68, color: "#FF4E7A" },
+  { name: "Music & Concerts", share: 42, events: 68, color: "#00C896" },
   { name: "Nightlife & DJ", share: 24, events: 44, color: "#0F172A" },
-  { name: "Comedy & Theatre", share: 16, events: 31, color: "#00C896" },
-  { name: "Tech & Workshops", share: 11, events: 25, color: "#3B82F6" },
+  { name: "Comedy & Theatre", share: 16, events: 31, color: "#008A52" },
+  { name: "Tech & Workshops", share: 11, events: 25, color: "#33D3AB" },
   { name: "Sports & Fitness", share: 7, events: 16, color: "#FFB020" },
 ];
 

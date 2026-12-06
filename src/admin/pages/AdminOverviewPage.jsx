@@ -45,11 +45,11 @@ function RevenueTooltip({ active, payload, label }) {
       <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{label}</p>
       <div className="flex items-center justify-between gap-4">
         <span className="text-slate-300">GMV:</span>
-        <span className="font-bold text-[#FF4E7A]">₹{gmv.toLocaleString("en-IN")}</span>
+        <span className="font-bold text-[#00C896]">₹{gmv.toLocaleString("en-IN")}</span>
       </div>
       <div className="flex items-center justify-between gap-4">
         <span className="text-slate-300">Platform Fee:</span>
-        <span className="font-bold text-[#00C896]">₹{fee.toLocaleString("en-IN")}</span>
+        <span className="font-bold text-[#33D3AB]">₹{fee.toLocaleString("en-IN")}</span>
       </div>
     </div>
   );
@@ -87,7 +87,7 @@ export function AdminOverviewPage() {
       {/* Top Hero Strip */}
       <section className="bg-white rounded-2xl border border-[#e2e8f0] p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#FFF0F4] text-[#E11D48] text-[11px] font-bold mb-2">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#F0FDF9] border border-[#00C896]/25 text-[#008A52] text-[11px] font-bold mb-2">
             PassQo Control Plane
           </div>
           <h1 className="font-display font-extrabold text-xl sm:text-2xl text-[#0f172a] tracking-tight">
@@ -109,7 +109,7 @@ export function AdminOverviewPage() {
           <button
             type="button"
             onClick={() => navigate("/admin/events")}
-            className="px-4 py-2 rounded-xl bg-[#FF4E7A] hover:bg-[#E11D48] text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#00C896] hover:bg-[#00A87E] text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             Moderate Events
           </button>
@@ -174,12 +174,12 @@ export function AdminOverviewPage() {
               <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -10, bottom: 0 }}>
                 <defs>
                   <linearGradient id="gmvGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#FF4E7A" stopOpacity={0.22} />
-                    <stop offset="95%" stopColor="#FF4E7A" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="feeGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#00C896" stopOpacity={0.25} />
                     <stop offset="95%" stopColor="#00C896" stopOpacity={0} />
+                  </linearGradient>
+                  <linearGradient id="feeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#0F172A" stopOpacity={0.18} />
+                    <stop offset="95%" stopColor="#0F172A" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
@@ -199,14 +199,14 @@ export function AdminOverviewPage() {
                 <Area
                   type="monotone"
                   dataKey="gmv"
-                  stroke="#FF4E7A"
+                  stroke="#00C896"
                   strokeWidth={2.5}
                   fill="url(#gmvGrad)"
                 />
                 <Area
                   type="monotone"
                   dataKey="fee"
-                  stroke="#00C896"
+                  stroke="#0F172A"
                   strokeWidth={2}
                   fill="url(#feeGrad)"
                 />
@@ -270,7 +270,7 @@ export function AdminOverviewPage() {
             <button
               type="button"
               onClick={() => navigate("/admin/verifications")}
-              className="text-xs font-semibold text-[#FF4E7A] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#008A52] hover:underline cursor-pointer"
             >
               View all
             </button>
@@ -316,7 +316,7 @@ export function AdminOverviewPage() {
             <button
               type="button"
               onClick={() => navigate("/admin/disputes")}
-              className="text-xs font-semibold text-[#FF4E7A] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#008A52] hover:underline cursor-pointer"
             >
               Manage
             </button>
@@ -327,7 +327,7 @@ export function AdminOverviewPage() {
               <div
                 key={d.id}
                 onClick={() => navigate("/admin/disputes")}
-                className="p-3.5 rounded-xl border border-[#e2e8f0] hover:border-[#FF4E7A]/40 transition-colors cursor-pointer flex items-start justify-between gap-3"
+                className="p-3.5 rounded-xl border border-[#e2e8f0] hover:border-[#00C896]/50 transition-colors cursor-pointer flex items-start justify-between gap-3"
               >
                 <div className="flex items-start gap-3 min-w-0">
                   <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -361,7 +361,7 @@ export function AdminOverviewPage() {
           <button
             type="button"
             onClick={() => navigate("/admin/transactions")}
-            className="text-xs font-semibold text-[#FF4E7A] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#008A52] hover:underline cursor-pointer"
           >
             Full Ledger →
           </button>

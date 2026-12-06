@@ -45,7 +45,7 @@ export function AdminSettingsPage() {
                 step="0.1"
                 value={platformFee}
                 onChange={(e) => setPlatformFee(e.target.value)}
-                className="w-full h-10 px-3.5 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] text-sm font-semibold text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#FF4E7A]/20 focus:border-[#FF4E7A]"
+                className="w-full h-10 px-3.5 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] text-sm font-semibold text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#00C896]/25 focus:border-[#00C896]"
               />
             </div>
 
@@ -56,7 +56,7 @@ export function AdminSettingsPage() {
                 step="0.1"
                 value={gstRate}
                 onChange={(e) => setGstRate(e.target.value)}
-                className="w-full h-10 px-3.5 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] text-sm font-semibold text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#FF4E7A]/20 focus:border-[#FF4E7A]"
+                className="w-full h-10 px-3.5 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] text-sm font-semibold text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#00C896]/25 focus:border-[#00C896]"
               />
             </div>
 
@@ -66,7 +66,7 @@ export function AdminSettingsPage() {
                 type="number"
                 value={minPayout}
                 onChange={(e) => setMinPayout(e.target.value)}
-                className="w-full h-10 px-3.5 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] text-sm font-semibold text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#FF4E7A]/20 focus:border-[#FF4E7A]"
+                className="w-full h-10 px-3.5 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] text-sm font-semibold text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#00C896]/25 focus:border-[#00C896]"
               />
             </div>
           </div>
@@ -91,7 +91,7 @@ export function AdminSettingsPage() {
                 type="checkbox"
                 checked={autoApproveVerified}
                 onChange={(e) => setAutoApproveVerified(e.target.checked)}
-                className="mt-1 accent-[#FF4E7A] w-4 h-4 cursor-pointer"
+                className="mt-1 accent-[#00C896] w-4 h-4 cursor-pointer"
               />
             </label>
 
@@ -106,7 +106,7 @@ export function AdminSettingsPage() {
                 type="checkbox"
                 checked={requireKycForPayout}
                 onChange={(e) => setRequireKycForPayout(e.target.checked)}
-                className="mt-1 accent-[#FF4E7A] w-4 h-4 cursor-pointer"
+                className="mt-1 accent-[#00C896] w-4 h-4 cursor-pointer"
               />
             </label>
 
@@ -129,7 +129,7 @@ export function AdminSettingsPage() {
           <div className="pt-2 flex justify-end">
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#FF4E7A] hover:bg-[#E11D48] text-white text-xs font-bold inline-flex items-center gap-2 shadow-sm cursor-pointer transition-colors"
+              className="px-5 py-2.5 rounded-xl bg-[#00C896] hover:bg-[#00A87E] text-white text-xs font-bold inline-flex items-center gap-2 shadow-sm cursor-pointer transition-colors"
             >
               <Save className="w-4 h-4" />
               <span>Save Platform Settings</span>

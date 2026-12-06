@@ -64,7 +64,7 @@ export function AdminSidebar({
               alt="Passqo"
               className="h-7 w-auto object-contain transition-transform group-hover:scale-105"
             />
-            <span className="px-2 py-0.5 rounded-md bg-[#0f172a] text-white text-[10px] font-bold tracking-wider uppercase">
+            <span className="px-2 py-0.5 rounded-md bg-[#00C896] text-white text-[10px] font-bold tracking-wider uppercase shadow-2xs">
               Admin
             </span>
           </Link>
@@ -100,7 +100,7 @@ export function AdminSidebar({
                         onClick={() => handleNavClick(item.path)}
                         className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-150 cursor-pointer text-left ${
                           isActive
-                            ? "bg-[#FFF0F4] text-[#E11D48] font-semibold"
+                            ? "bg-[#F0FDF9] text-[#008A52] font-semibold border border-[#00C896]/25"
                             : "text-[#475569] hover:bg-slate-50 hover:text-[#0f172a]"
                         }`}
                       >
@@ -108,7 +108,7 @@ export function AdminSidebar({
                           <Icon
                             className={`w-4 h-4 flex-shrink-0 ${
                               isActive
-                                ? "text-[#FF4E7A] stroke-[2.2]"
+                                ? "text-[#00C896] stroke-[2.2]"
                                 : "text-[#64748b] stroke-[1.8]"
                             }`}
                           />
@@ -119,7 +119,7 @@ export function AdminSidebar({
                           <span
                             className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none ${
                               isActive
-                                ? "bg-[#FF4E7A] text-white"
+                                ? "bg-[#00C896] text-white"
                                 : "bg-slate-100 text-[#475569]"
                             }`}
                           >

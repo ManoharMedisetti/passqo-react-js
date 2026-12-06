@@ -16,6 +16,7 @@ import {
   Settings,
   ArrowLeft,
   X,
+  ShieldCheck,
 } from "lucide-react";
 
 export const ORGANIZER_NAV_ITEMS = [
@@ -120,7 +121,17 @@ export function OrganizerSidebar({
       </div>
 
       {/* 3. Bottom Exit Link */}
-      <div className="p-3 border-t border-[#e2e8f0] bg-white">
+      <div className="p-3 border-t border-[#e2e8f0] bg-white space-y-1">
+        <Link
+          to="/admin"
+          className="flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-semibold text-[#008A52] bg-[#F0FDF9] hover:bg-[#CCF5EB]/60 border border-[#00C896]/25 transition-colors"
+        >
+          <span className="flex items-center gap-2.5">
+            <ShieldCheck className="w-4 h-4 text-[#00C896]" />
+            <span>Admin Console</span>
+          </span>
+          <span className="text-[10px] font-mono text-[#008A52]">↗</span>
+        </Link>
         <Link
           to="/"
           className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium text-[#64748b] hover:text-[#0f172a] hover:bg-slate-50 transition-colors"

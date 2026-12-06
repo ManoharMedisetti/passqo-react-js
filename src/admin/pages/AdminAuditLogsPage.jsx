@@ -55,8 +55,8 @@ export function AdminAuditLogsPage() {
                     <p className="text-[10px] text-[#64748b]">{log.role}</p>
                   </td>
                   <td className="py-4 px-5">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-slate-100 text-[#0f172a] font-mono text-[11px] font-semibold">
-                      <ScrollText className="w-3 h-3 text-[#FF4E7A]" />
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F0FDF9] border border-[#00C896]/20 text-[#0f172a] font-mono text-[11px] font-semibold">
+                      <ScrollText className="w-3 h-3 text-[#00C896]" />
                       {log.action}
                     </span>
                   </td>
