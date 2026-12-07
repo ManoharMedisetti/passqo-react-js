@@ -104,7 +104,7 @@ export function RecentOrdersCard({ orders: propOrders, onViewAll, maxItems = nul
         <button
           type="button"
           onClick={handleViewAllClick}
-          className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 cursor-pointer px-2.5 py-1.5 rounded-lg hover:bg-blue-50 transition-colors"
+          className="text-xs font-semibold text-[#00A87D] hover:text-[#008A66] inline-flex items-center gap-1 cursor-pointer px-2.5 py-1.5 rounded-lg hover:bg-[#00C896]/10 transition-colors"
         >
           <span>View All</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -114,7 +114,7 @@ export function RecentOrdersCard({ orders: propOrders, onViewAll, maxItems = nul
       {/* Orders List or Graceful Empty State if no data available */}
       {orders.length === 0 ? (
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center my-auto">
-          <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 mb-3 shadow-2xs">
+          <div className="w-12 h-12 rounded-2xl bg-[#00C896]/10 border border-[#00C896]/20 flex items-center justify-center text-[#00A87D] mb-3 shadow-2xs">
             <ShoppingBag className="w-6 h-6 stroke-[1.8]" />
           </div>
           <h4 className="text-sm font-bold text-[#0f172a]">
@@ -163,7 +163,7 @@ export function RecentOrdersCard({ orders: propOrders, onViewAll, maxItems = nul
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] font-semibold text-blue-600 truncate mt-0.5">
+                  <p className="text-[11px] font-semibold text-[#00A87D] truncate mt-0.5">
                     {ord.eventName || "Event"}
                   </p>
                   <p className="text-[10px] text-[#64748b] font-medium truncate mt-0.5">

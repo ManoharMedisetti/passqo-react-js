@@ -139,8 +139,8 @@ function SalesTooltip({ active, payload, label }) {
         </p>
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-4">
-            <span className="flex items-center gap-1.5 text-blue-400">
-              <span className="w-2 h-2 rounded-full bg-blue-500" /> Revenue
+            <span className="flex items-center gap-1.5 text-[#00C896]">
+              <span className="w-2 h-2 rounded-full bg-[#00C896]" /> Revenue
             </span>
             <span className="font-bold text-white">${rev.toLocaleString()}</span>
           </div>
@@ -165,7 +165,7 @@ function SalesTooltip({ active, payload, label }) {
 
 // ── Traffic Sources Pie Data ──
 const TRAFFIC_DATA = [
-  { name: "Direct", value: 42.5, visits: "10,441 visits", color: "#2563eb" },
+  { name: "Direct", value: 42.5, visits: "10,441 visits", color: "#00C896" },
   { name: "Social Media", value: 28.7, visits: "7,051 visits", color: "#10b981" },
   { name: "Search Engines", value: 18.3, visits: "4,496 visits", color: "#8b5cf6" },
   { name: "Referral", value: 10.5, visits: "2,579 visits", color: "#f97316" },
@@ -204,14 +204,14 @@ export function OrganizerAnalyticsPage() {
       id: "conversion",
       title: "Conversion Rate",
       icon: Target,
-      iconColor: "text-blue-500",
+      iconColor: "text-[#00C896]",
       value: "3.2%",
       trend: "+0.8%",
       trendType: "up",
-      trendColor: "text-blue-600",
+      trendColor: "text-[#00A87D]",
       percent: 32,
-      ringColor: "#2563eb",
-      textColor: "#2563eb",
+      ringColor: "#00C896",
+      textColor: "#00C896",
     },
     {
       id: "aov",
@@ -249,7 +249,7 @@ export function OrganizerAnalyticsPage() {
       subtitle: "Users who viewed event pages",
       count: "24,567",
       percentage: "100%",
-      bgClass: "bg-[#2563eb]",
+      bgClass: "bg-[#00C896]",
     },
     {
       id: "cart",
@@ -294,8 +294,8 @@ export function OrganizerAnalyticsPage() {
       tickets: "1,234",
       percent: 92,
       icon: Music,
-      iconBg: "bg-blue-600 text-white",
-      barColor: "bg-blue-600",
+      iconBg: "bg-[#00C896] text-white",
+      barColor: "bg-[#00C896]",
     },
     {
       id: "te-2",
@@ -304,8 +304,8 @@ export function OrganizerAnalyticsPage() {
       tickets: "1,120",
       percent: 85,
       icon: Music,
-      iconBg: "bg-blue-600 text-white",
-      barColor: "bg-blue-600",
+      iconBg: "bg-[#00C896] text-white",
+      barColor: "bg-[#00C896]",
     },
     {
       id: "te-3",
@@ -344,8 +344,8 @@ export function OrganizerAnalyticsPage() {
       tickets: "1,050",
       percent: 79,
       icon: Radio,
-      iconBg: "bg-blue-600 text-white",
-      barColor: "bg-blue-600",
+      iconBg: "bg-[#00C896] text-white",
+      barColor: "bg-[#00C896]",
     },
     {
       id: "te-7",
@@ -396,9 +396,9 @@ export function OrganizerAnalyticsPage() {
       title: "Customer Report",
       subtitle: "Audience insights",
       icon: Users,
-      iconColor: "text-blue-600 bg-blue-50 border-blue-100",
+      iconColor: "text-[#00A87D] bg-[#00C896]/10 border-[#00C896]/20",
       btnClass:
-        "border-blue-200 text-blue-700 bg-blue-50/50 hover:bg-blue-100",
+        "border-[#00C896]/30 text-[#008A66] bg-[#00C896]/10 hover:bg-[#00C896]/15",
       stats: [
         { label: "Total Customers", value: "8,234" },
         { label: "New Customers", value: "1,456" },
@@ -466,7 +466,7 @@ export function OrganizerAnalyticsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-blue-600/10 selection:text-blue-600">
+    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-[#00C896]/15 selection:text-[#008A66]">
       <OrganizerSidebar
         activeId="analytics"
         isMobileOpen={isMobileSidebarOpen}
@@ -536,7 +536,7 @@ export function OrganizerAnalyticsPage() {
                         }}
                         className={`w-full text-left px-3.5 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
                           selectedRange === range
-                            ? "bg-blue-50 text-blue-600 font-semibold"
+                            ? "bg-[#00C896]/10 text-[#00A87D] font-semibold"
                             : "text-[#0f172a] hover:bg-slate-50"
                         }`}
                       >
@@ -618,7 +618,7 @@ export function OrganizerAnalyticsPage() {
             {/* Legend Pills matching exact reference image */}
             <div className="flex items-center gap-4 text-xs font-medium">
               <span className="inline-flex items-center gap-1.5 text-[#0f172a]">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#2563eb]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#00C896]" />
                 Revenue
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#0f172a]">
@@ -640,8 +640,8 @@ export function OrganizerAnalyticsPage() {
               >
                 <defs>
                   <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.12} />
-                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#00C896" stopOpacity={0.12} />
+                    <stop offset="95%" stopColor="#00C896" stopOpacity={0.0} />
                   </linearGradient>
                   <linearGradient id="ticketsGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#10b981" stopOpacity={0.2} />
@@ -672,11 +672,11 @@ export function OrganizerAnalyticsPage() {
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#2563eb"
+                  stroke="#00C896"
                   strokeWidth={2.4}
                   fill="url(#revenueGradient)"
-                  dot={{ r: 2.5, fill: "#2563eb", strokeWidth: 1.5, stroke: "#fff" }}
-                  activeDot={{ r: 5, fill: "#2563eb", strokeWidth: 2, stroke: "#fff" }}
+                  dot={{ r: 2.5, fill: "#00C896", strokeWidth: 1.5, stroke: "#fff" }}
+                  activeDot={{ r: 5, fill: "#00C896", strokeWidth: 2, stroke: "#fff" }}
                 />
                 <Area
                   type="monotone"
@@ -730,7 +730,7 @@ export function OrganizerAnalyticsPage() {
                             }}
                             className={`w-full text-left px-3 py-1.5 text-xs font-medium cursor-pointer ${
                               funnelRange === item
-                                ? "bg-blue-50 text-blue-600 font-semibold"
+                                ? "bg-[#00C896]/10 text-[#00A87D] font-semibold"
                                 : "text-[#0f172a] hover:bg-slate-50"
                             }`}
                           >
@@ -778,7 +778,7 @@ export function OrganizerAnalyticsPage() {
               </h4>
               <ul className="space-y-2 text-xs text-[#64748b]">
                 <li className="flex items-start gap-2">
-                  <span className="text-blue-600 font-bold mt-0.5">•</span>
+                  <span className="text-[#00A87D] font-bold mt-0.5">•</span>
                   <span>
                     Highest drop-off between{" "}
                     <strong className="text-[#0f172a]">Add to Cart</strong> and{" "}
@@ -832,7 +832,7 @@ export function OrganizerAnalyticsPage() {
                           <Icon className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-[#0f172a] truncate group-hover:text-blue-600 transition-colors">
+                          <p className="text-xs font-bold text-[#0f172a] truncate group-hover:text-[#00A87D] transition-colors">
                             {evt.title}
                           </p>
                           <p className="text-[11px] text-[#64748b] mt-0.5 truncate">
@@ -982,7 +982,7 @@ export function OrganizerAnalyticsPage() {
                           }}
                           className={`w-full text-left px-3 py-1.5 text-xs font-medium cursor-pointer ${
                             selectedHeatmapDay === day
-                              ? "bg-blue-50 text-blue-600 font-semibold"
+                              ? "bg-[#00C896]/10 text-[#00A87D] font-semibold"
                               : "text-[#0f172a] hover:bg-slate-50"
                           }`}
                         >
@@ -1174,11 +1174,11 @@ export function OrganizerAnalyticsPage() {
                 </div>
 
                 {/* Insight 2: New Customer Acquisition */}
-                <div className="border-l-4 border-l-blue-500 bg-blue-50/40 rounded-r-xl p-3.5 border border-y-[#e2e8f0]/60 border-r-[#e2e8f0]/60">
-                  <h3 className="text-xs font-bold text-blue-950">
+                <div className="border-l-4 border-l-[#00C896] bg-[#00C896]/10 rounded-r-xl p-3.5 border border-y-[#e2e8f0]/60 border-r-[#e2e8f0]/60">
+                  <h3 className="text-xs font-bold text-[#005C44]">
                     New Customers Acquisition
                   </h3>
-                  <p className="text-xs text-blue-900/80 mt-1 leading-relaxed">
+                  <p className="text-xs text-[#007054] mt-1 leading-relaxed">
                     <strong>1,456 new customers</strong> joined this month, with
                     45% coming from social media campaigns.
                   </p>
@@ -1250,12 +1250,12 @@ export function OrganizerAnalyticsPage() {
                 <div className="rounded-xl border border-[#e2e8f0] p-3.5 bg-[#fbfcfd] hover:bg-slate-50 transition-colors">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <CalendarIcon className="w-4 h-4 text-blue-600" />
+                      <CalendarIcon className="w-4 h-4 text-[#00A87D]" />
                       <h3 className="text-xs font-bold text-[#0f172a]">
                         Schedule Events Better
                       </h3>
                     </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#00C896]/15 text-[#008A66]">
                       Medium
                     </span>
                   </div>
@@ -1263,7 +1263,7 @@ export function OrganizerAnalyticsPage() {
                     Schedule your next event announcements on Wednesday
                     mornings at 10 AM for optimal engagement.
                   </p>
-                  <p className="text-[11px] font-semibold text-blue-600 mt-2">
+                  <p className="text-[11px] font-semibold text-[#00A87D] mt-2">
                     Est. ticket sales: +18% ticket sales
                   </p>
                 </div>

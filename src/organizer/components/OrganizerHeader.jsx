@@ -59,7 +59,7 @@ export function OrganizerHeader({
             value={searchQuery || ""}
             onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
             placeholder="Search..."
-            className="w-full h-9 pl-9 pr-3.5 rounded-md border border-[#e2e8f0] bg-[#f8fafc] text-xs sm:text-sm text-[#0f172a] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+            className="w-full h-9 pl-9 pr-3.5 rounded-md border border-[#e2e8f0] bg-[#f8fafc] text-xs sm:text-sm text-[#0f172a] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#00C896]/20 focus:border-[#00C896] transition-all"
           />
         </div>
 
@@ -79,7 +79,7 @@ export function OrganizerHeader({
             <div className="absolute right-0 top-12 w-72 bg-white rounded-xl border border-[#e2e8f0] shadow-xl p-3 z-50 space-y-2 animate-in fade-in zoom-in-95">
               <div className="flex items-center justify-between pb-2 border-b border-[#e2e8f0]">
                 <span className="font-bold text-xs text-[#0f172a]">Notifications</span>
-                <span className="text-[11px] font-semibold text-blue-600 cursor-pointer">Mark read</span>
+                <span className="text-[11px] font-semibold text-[#00A87D] cursor-pointer">Mark read</span>
               </div>
               <div className="space-y-2 max-h-60 overflow-y-auto text-xs">
                 <div className="p-2 rounded-lg bg-gray-50 border border-gray-100">
@@ -112,7 +112,7 @@ export function OrganizerHeader({
             onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
             className="flex items-center gap-2 p-1 sm:px-2 sm:py-1 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer"
           >
-            <div className="w-8 h-8 rounded-full overflow-hidden bg-blue-100 border border-blue-200 flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 rounded-full overflow-hidden bg-[#00C896]/15 border border-[#00C896]/30 flex items-center justify-center flex-shrink-0">
               <img
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80"
                 alt="Emma"

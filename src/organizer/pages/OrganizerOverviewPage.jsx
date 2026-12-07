@@ -115,7 +115,7 @@ export function OrganizerOverviewPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-blue-600/10 selection:text-blue-600">
+    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-[#00C896]/15 selection:text-[#008A66]">
       <OrganizerSidebar
         activeId="dashboard"
         isMobileOpen={isMobileSidebarOpen}
@@ -264,7 +264,7 @@ export function OrganizerOverviewPage() {
               return (
                 <article
                   key={evt.id}
-                  className="rounded-2xl border border-[#EDE8E1] overflow-hidden bg-white shadow-2xs flex flex-col justify-between hover:border-[#0284C7]/40 transition-all"
+                  className="rounded-2xl border border-[#EDE8E1] overflow-hidden bg-white shadow-2xs flex flex-col justify-between hover:border-[#00C896]/40 transition-all"
                 >
                   <div className={`h-28 w-full bg-gradient-to-r ${evt.gradient} p-3 flex items-start justify-end`}>
                     <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${evt.badgeColor}`}>

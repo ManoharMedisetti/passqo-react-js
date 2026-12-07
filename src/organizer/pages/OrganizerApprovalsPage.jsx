@@ -19,7 +19,7 @@ export function OrganizerApprovalsPage() {
       event: "Suncoast Electronic Beat 2026",
       note: "Covering upcoming electronic producers on India's coastal scene for PitchBook Music Weekly.",
       status: "pending",
-      avatarColor: "bg-[#2563EB]",
+      avatarColor: "bg-[#00C896]",
     },
     {
       id: "req-2",
@@ -54,7 +54,7 @@ export function OrganizerApprovalsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-blue-600/10 selection:text-blue-600">
+    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-[#00C896]/15 selection:text-[#008A66]">
       <OrganizerSidebar
         activeId="approvals"
         isMobileOpen={isMobileSidebarOpen}

@@ -14,7 +14,7 @@ export function KeyMetricsGrid({
     {
       id: "revenue",
       icon: DollarSign,
-      iconBg: "bg-blue-500",
+      iconBg: "bg-[#00C896]",
       value: revenue || "$0.00",
       growth: revenueGrowth || "+0.0%",
       growthType: "positive",
@@ -60,7 +60,7 @@ export function KeyMetricsGrid({
         return (
           <div
             key={m.id}
-            className="bg-white rounded-xl border border-[#e2e8f0] p-6 shadow-xs flex flex-col justify-between hover:border-blue-300 transition-all"
+            className="bg-white rounded-xl border border-[#e2e8f0] p-6 shadow-xs flex flex-col justify-between hover:border-[#00C896]/50 transition-all"
           >
             {/* Top row: Icon + Value & Growth */}
             <div className="flex items-start justify-between gap-3">
@@ -75,7 +75,7 @@ export function KeyMetricsGrid({
                   {m.value}
                 </span>
                 {m.growthType === "badge" ? (
-                  <span className="text-xs font-semibold text-blue-600 inline-block mt-0.5">
+                  <span className="text-xs font-semibold text-[#00A87D] inline-block mt-0.5">
                     {m.growth}
                   </span>
                 ) : (

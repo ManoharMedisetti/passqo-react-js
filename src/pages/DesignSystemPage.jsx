@@ -769,7 +769,7 @@ export function DesignSystemPage() {
               <button
                 onClick={() => setIsOrganizerSim(!isOrganizerSim)}
                 className={`px-4 py-2 rounded-full text-xs font-label font-bold transition-all shadow-xs ${isOrganizerSim
-                  ? "bg-[#0284C7] text-white shadow-sm ring-2 ring-[#0284C7]/50"
+                  ? "bg-[#00C896] text-white shadow-sm ring-2 ring-[#00C896]/50"
                   : "bg-white text-[#4B4B5A] hover:bg-black/5"
                   }`}
               >
@@ -781,7 +781,7 @@ export function DesignSystemPage() {
               <span>
                 {isOrganizerSim ? (
                   <>
-                    <strong className="text-[#0284C7]">Organiser Mode:</strong> Pill 2 automatically transforms into <code className="bg-black/5 px-1 rounded font-bold">Create Event</code> (&lt; 370px cutoff).
+                    <strong className="text-[#009972]">Organiser Mode:</strong> Pill 2 automatically transforms into <code className="bg-black/5 px-1 rounded font-bold">Create Event</code> (&lt; 370px cutoff).
                   </>
                 ) : (
                   <>

@@ -19,10 +19,10 @@ export function GreetingBanner({
   const ticketsGrowthDisplay = ticketsGrowth || "+0%";
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-r from-white via-[#F0F8FE] to-[#DDF1FD] rounded-2xl sm:rounded-3xl border border-[#E2E8F0] p-6 sm:p-7 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6 h-full">
+    <div className="relative overflow-hidden bg-gradient-to-r from-white via-[#ECFDF8] to-[#CCF5EB] rounded-2xl sm:rounded-3xl border border-[#E2E8F0] p-6 sm:p-7 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6 h-full">
       {/* Decorative soft sky-blue ambient glow on the right behind flamingo */}
-      <div className="absolute right-0 bottom-0 top-0 w-[55%] bg-gradient-to-l from-[#CDE8FC]/80 via-[#E1F3FE]/40 to-transparent pointer-events-none" />
-      <div className="absolute -right-10 -bottom-16 w-80 h-80 rounded-full bg-[#BCE0FB]/40 blur-2xl pointer-events-none" />
+      <div className="absolute right-0 bottom-0 top-0 w-[55%] bg-gradient-to-l from-[#99EBD5]/80 via-[#E6FAF5]/40 to-transparent pointer-events-none" />
+      <div className="absolute -right-10 -bottom-16 w-80 h-80 rounded-full bg-[#80E5CC]/40 blur-2xl pointer-events-none" />
 
       {/* ── LEFT SECTION: User Info + 2 Horizontal Stat Cards Side-by-Side ── */}
       <div className="space-y-5 sm:space-y-6 relative z-10 max-w-xl">

@@ -69,7 +69,7 @@ export function ProfileSidebarMenu({ isOpen, onClose, user }) {
 
   if (!mounted) return null;
 
-  {/* Card 1: User Profile Header Card */}
+  {/* Card 1: User Profile Header Card */ }
   const userCard = (
     <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-4.5 border border-black/6 shadow-2xs flex items-center justify-between gap-3">
       <div className="flex items-center gap-3 min-w-0">
@@ -102,7 +102,7 @@ export function ProfileSidebarMenu({ isOpen, onClose, user }) {
 
   const isOrganizerUser = user?.role === "ORGANIZER" || localStorage.getItem("passqo_is_organizer") === "true";
 
-  {/* Card 2: Main Navigation Actions Card (Matching Reference Frame 118) */}
+  {/* Card 2: Main Navigation Actions Card (Matching Reference Frame 118) */ }
   const mainActionsCard = (
     <div className="bg-white rounded-2xl sm:rounded-3xl border border-black/6 shadow-2xs divide-y divide-black/5 overflow-hidden">
       {/* 1. Become an organizer / Organiser Dashboard */}
@@ -114,7 +114,7 @@ export function ProfileSidebarMenu({ isOpen, onClose, user }) {
         <div className="flex items-center gap-3.5 min-w-0">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0">
             <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
-              <rect x="7" y="4" width="10" height="7" rx="2" fill={isOrganizerUser ? "#0284C7" : "#FF4E7A"} />
+              <rect x="7" y="4" width="10" height="7" rx="2" fill={isOrganizerUser ? "#00C896" : "#FF4E7A"} />
               <path d="M4 11h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z" stroke="#2C2738" strokeWidth="1.8" />
               <path d="M6 17v4M18 17v4" stroke="#2C2738" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
@@ -221,7 +221,7 @@ export function ProfileSidebarMenu({ isOpen, onClose, user }) {
     </div>
   );
 
-  {/* Card 3: Secondary Support & Legal Card */}
+  {/* Card 3: Secondary Support & Legal Card */ }
   const supportCard = (
     <div className="bg-white rounded-2xl sm:rounded-3xl border border-black/6 shadow-2xs divide-y divide-black/5 overflow-hidden">
       {/* Help */}

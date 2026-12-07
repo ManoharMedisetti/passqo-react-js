@@ -19,7 +19,7 @@ export function OrganizerSettingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-blue-600/10 selection:text-blue-600">
+    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-[#00C896]/15 selection:text-[#008A66]">
       <OrganizerSidebar
         activeId="settings"
         isMobileOpen={isMobileSidebarOpen}
@@ -139,7 +139,7 @@ export function OrganizerSettingsPage() {
             <button
               type="button"
               onClick={handleSave}
-              className="h-10 px-6 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition-all cursor-pointer"
+              className="h-10 px-6 rounded-lg bg-[#00C896] hover:bg-[#00B083] text-white font-semibold text-xs shadow-xs transition-all cursor-pointer"
             >
               Save Defaults
             </button>

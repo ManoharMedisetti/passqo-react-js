@@ -26,11 +26,11 @@ export function RecentActivityCard({ onViewAll }) {
     {
       id: "act-2",
       icon: Calendar,
-      iconBg: "bg-blue-50 text-blue-600 border border-blue-100",
+      iconBg: "bg-[#00C896]/10 text-[#00A87D] border border-[#00C896]/20",
       title: "Event published",
       description: "Food Carnival 2025 went live",
       badge: "Live",
-      badgeClass: "bg-blue-50 text-blue-700 border border-blue-200",
+      badgeClass: "bg-[#00C896]/10 text-[#008A66] border border-[#00C896]/30",
       time: "15m ago",
     },
     {
@@ -98,7 +98,7 @@ export function RecentActivityCard({ onViewAll }) {
         <button
           type="button"
           onClick={handleViewAllClick}
-          className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 cursor-pointer px-2.5 py-1.5 rounded-lg hover:bg-blue-50 transition-colors"
+          className="text-xs font-semibold text-[#00A87D] hover:text-[#008A66] inline-flex items-center gap-1 cursor-pointer px-2.5 py-1.5 rounded-lg hover:bg-[#00C896]/10 transition-colors"
         >
           <span>View All</span>
           <ArrowRight className="w-3.5 h-3.5" />

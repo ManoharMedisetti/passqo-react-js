@@ -78,7 +78,7 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
               value={eventName}
               onChange={(e) => setEventName(e.target.value)}
               placeholder="e.g. Dublin Summer Music Festival 2026"
-              className="w-full h-10 px-3.5 rounded-lg border border-[#e2e8f0] text-xs sm:text-sm text-[#0f172a] focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/15 transition-all"
+              className="w-full h-10 px-3.5 rounded-lg border border-[#e2e8f0] text-xs sm:text-sm text-[#0f172a] focus:outline-none focus:border-[#00C896] focus:ring-2 focus:ring-[#00C896]/20 transition-all"
             />
           </div>
 
@@ -92,7 +92,7 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                 <select
                   value={eventCategory}
                   onChange={(e) => setEventCategory(e.target.value)}
-                  className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] text-xs text-[#0f172a] focus:outline-none focus:border-blue-600 bg-white transition-all cursor-pointer"
+                  className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] text-xs text-[#0f172a] focus:outline-none focus:border-[#00C896] bg-white transition-all cursor-pointer"
                 >
                   <option value="Music and Entertainment">Music & Entertainment</option>
                   <option value="Education">Education & Masterclass</option>
@@ -114,7 +114,7 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                   type="date"
                   value={eventDate}
                   onChange={(e) => setEventDate(e.target.value)}
-                  className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] text-xs text-[#0f172a] focus:outline-none focus:border-blue-600 transition-all"
+                  className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] text-xs text-[#0f172a] focus:outline-none focus:border-[#00C896] transition-all"
                 />
               </div>
             </div>
@@ -131,7 +131,7 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                 value={eventVenue}
                 onChange={(e) => setEventVenue(e.target.value)}
                 placeholder="e.g. 3Arena & Docklands, Dublin"
-                className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] text-xs sm:text-sm text-[#0f172a] focus:outline-none focus:border-blue-600 transition-all"
+                className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] text-xs sm:text-sm text-[#0f172a] focus:outline-none focus:border-[#00C896] transition-all"
               />
             </div>
           </div>
@@ -149,7 +149,7 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                   step="1"
                   value={eventPrice}
                   onChange={(e) => setEventPrice(e.target.value)}
-                  className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] text-xs text-[#0f172a] focus:outline-none focus:border-blue-600 transition-all"
+                  className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] text-xs text-[#0f172a] focus:outline-none focus:border-[#00C896] transition-all"
                 />
               </div>
             </div>
@@ -166,7 +166,7 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                   step="10"
                   value={eventCapacity}
                   onChange={(e) => setEventCapacity(e.target.value)}
-                  className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] text-xs text-[#0f172a] focus:outline-none focus:border-blue-600 transition-all"
+                  className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-[#e2e8f0] text-xs text-[#0f172a] focus:outline-none focus:border-[#00C896] transition-all"
                 />
               </div>
             </div>
@@ -183,7 +183,7 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center gap-2 shadow-xs transition-all disabled:opacity-60 cursor-pointer"
+              className="px-5 py-2 rounded-lg bg-[#00C896] hover:bg-[#00B083] text-white font-semibold text-xs flex items-center gap-2 shadow-xs transition-all disabled:opacity-60 cursor-pointer"
             >
               {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>Publish Event</span>

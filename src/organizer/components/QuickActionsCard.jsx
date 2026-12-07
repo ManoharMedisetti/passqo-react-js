@@ -11,7 +11,7 @@ export function QuickActionsCard({
       id: "create-event",
       label: "Create Event",
       icon: CalendarPlus,
-      iconBg: "bg-[#2563EB]",
+      iconBg: "bg-[#00C896]",
       onClick: onCreateEvent,
     },
     {
@@ -53,14 +53,14 @@ export function QuickActionsCard({
               key={act.id}
               type="button"
               onClick={act.onClick}
-              className="p-4 rounded-lg bg-[#fbfcfd] border border-[#e2e8f0] hover:border-blue-300 hover:bg-white hover:shadow-xs transition-all flex flex-col items-center justify-center text-center gap-2.5 group cursor-pointer"
+              className="p-4 rounded-lg bg-[#fbfcfd] border border-[#e2e8f0] hover:border-[#00C896]/50 hover:bg-white hover:shadow-xs transition-all flex flex-col items-center justify-center text-center gap-2.5 group cursor-pointer"
             >
               <div
                 className={`w-10 h-10 rounded-lg ${act.iconBg} text-white flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform`}
               >
                 <Icon className="w-5 h-5 stroke-[2]" />
               </div>
-              <span className="text-xs font-semibold text-[#0f172a] group-hover:text-blue-600 transition-colors">
+              <span className="text-xs font-semibold text-[#0f172a] group-hover:text-[#00A87D] transition-colors">
                 {act.label}
               </span>
             </button>

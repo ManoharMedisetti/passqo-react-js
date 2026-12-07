@@ -4,7 +4,7 @@ import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 const DEFAULT_TOP_EVENTS = [
   {
     rank: 1,
-    badgeColor: "bg-[#2563EB]",
+    badgeColor: "bg-[#00C896]",
     name: "Cultural Fusion Fest 2025",
     sold: "789 / 1200 sold",
     revenue: "$35K",
@@ -41,7 +41,7 @@ export function ConversionAndTopEvents({
         ]
       : [{ name: "Remaining", value: 100 }];
 
-  const PIE_COLORS = numericRate > 0 ? ["#3B82F6", "#E2E8F0"] : ["#E2E8F0"];
+  const PIE_COLORS = numericRate > 0 ? ["#00C896", "#E2E8F0"] : ["#E2E8F0"];
 
   return (
     <div className="bg-white rounded-xl border border-[#e2e8f0] p-6 shadow-xs flex flex-col justify-between h-full space-y-6">
@@ -117,7 +117,7 @@ export function ConversionAndTopEvents({
                 <div className="flex items-center gap-3 min-w-0">
                   <div
                     className={`w-6 h-6 rounded-md ${
-                      evt.badgeColor || "bg-blue-600"
+                      evt.badgeColor || "bg-[#00C896]"
                     } text-white font-bold text-xs flex items-center justify-center flex-shrink-0 shadow-2xs`}
                   >
                     {evt.rank}

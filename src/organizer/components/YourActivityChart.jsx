@@ -32,7 +32,7 @@ function CustomTooltip({ active, payload, label }) {
     return (
       <div className="bg-[#0f172a] text-white px-2.5 py-1 rounded-lg text-xs font-semibold shadow-md">
         <span>{label}: </span>
-        <span className="text-blue-400 font-bold">{payload[0].value} tickets</span>
+        <span className="text-[#00C896] font-bold">{payload[0].value} tickets</span>
       </div>
     );
   }
@@ -60,7 +60,7 @@ export function YourActivityChart({ data: propData }) {
           </h3>
           <p className="text-xs text-[#64748b]">This week</p>
         </div>
-        <span className="text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-lg">
+        <span className="text-xs font-semibold text-[#00A87D] bg-[#00C896]/10 border border-[#00C896]/20 px-2.5 py-1 rounded-lg">
           {totalThisWeek} total
         </span>
       </div>
@@ -71,8 +71,8 @@ export function YourActivityChart({ data: propData }) {
           <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
             <defs>
               <linearGradient id="venueActivityGlow" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.25} />
-                <stop offset="100%" stopColor="#3b82f6" stopOpacity={0.0} />
+                <stop offset="0%" stopColor="#00C896" stopOpacity={0.25} />
+                <stop offset="100%" stopColor="#00C896" stopOpacity={0.0} />
               </linearGradient>
             </defs>
             <XAxis
@@ -93,11 +93,11 @@ export function YourActivityChart({ data: propData }) {
             <Area
               type="monotone"
               dataKey="value"
-              stroke="#3b82f6"
+              stroke="#00C896"
               strokeWidth={2.5}
               fill="url(#venueActivityGlow)"
-              dot={{ r: 3.5, fill: "#2563eb", stroke: "#FFFFFF", strokeWidth: 1.5 }}
-              activeDot={{ r: 5, fill: "#2563eb", stroke: "#FFFFFF", strokeWidth: 2 }}
+              dot={{ r: 3.5, fill: "#00C896", stroke: "#FFFFFF", strokeWidth: 1.5 }}
+              activeDot={{ r: 5, fill: "#00C896", stroke: "#FFFFFF", strokeWidth: 2 }}
             />
           </AreaChart>
         </ResponsiveContainer>

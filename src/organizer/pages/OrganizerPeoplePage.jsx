@@ -21,7 +21,7 @@ export function OrganizerPeoplePage() {
       tier: "VIP Access",
       passId: "#PQ-88941",
       checkedIn: true,
-      avatarColor: "bg-gradient-to-tr from-[#3B82F6] to-[#60A5FA]",
+      avatarColor: "bg-gradient-to-tr from-[#00C896] to-[#33D3AB]",
     },
     {
       id: "att-2",
@@ -77,7 +77,7 @@ export function OrganizerPeoplePage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-blue-600/10 selection:text-blue-600">
+    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-[#00C896]/15 selection:text-[#008A66]">
       <OrganizerSidebar
         activeId="people"
         isMobileOpen={isMobileSidebarOpen}

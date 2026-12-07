@@ -12,7 +12,7 @@ export function PerformanceInsightsCard({
     {
       id: "aov",
       icon: DollarSign,
-      iconBg: "bg-[#2563EB]",
+      iconBg: "bg-[#00C896]",
       value: avgOrderValue,
       label: "Average Order Value",
       growth: avgOrderGrowth,
@@ -52,7 +52,7 @@ export function PerformanceInsightsCard({
           return (
             <div
               key={ins.id}
-              className="flex flex-col items-center text-center p-5 rounded-lg bg-[#fbfcfd] border border-[#e2e8f0] hover:border-blue-300 transition-all space-y-2.5"
+              className="flex flex-col items-center text-center p-5 rounded-lg bg-[#fbfcfd] border border-[#e2e8f0] hover:border-[#00C896]/50 transition-all space-y-2.5"
             >
               <div
                 className={`w-12 h-12 rounded-full ${ins.iconBg} text-white flex items-center justify-center shadow-2xs`}

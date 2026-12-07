@@ -32,7 +32,7 @@ const DEFAULT_RECENT_EVENTS = [
     total: 1200,
     status: "active",
     statusLabel: "Selling Fast",
-    badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+    badgeColor: "bg-[#00C896]/10 text-[#008A66] border-[#00C896]/30",
   },
   {
     id: "evt-f9-karting",
@@ -84,7 +84,7 @@ const DEFAULT_RECENT_EVENTS = [
     total: 150,
     status: "active",
     statusLabel: "Selling Fast",
-    badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+    badgeColor: "bg-[#00C896]/10 text-[#008A66] border-[#00C896]/30",
   },
   {
     id: "evt-film-festival",
@@ -121,7 +121,7 @@ const DEFAULT_UPCOMING_EVENTS = [
     title: "Visionary Vibes 2025",
     image: "/images/figma-sample/goa/performance.png",
     badge: "Selling Fast",
-    badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+    badgeColor: "bg-[#00C896]/10 text-[#008A66] border-[#00C896]/30",
     date: "Dec 30, 2024 • 7:30 PM",
     venue: "3Arena, Dublin",
     price: "€45.00",
@@ -198,7 +198,7 @@ export function EventsCombinedCard({
               onClick={() => setActiveTab("recent")}
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                 activeTab === "recent"
-                  ? "bg-white text-blue-600 shadow-xs"
+                  ? "bg-white text-[#00A87D] shadow-xs"
                   : "text-[#64748b] hover:text-[#0f172a]"
               }`}
             >
@@ -206,7 +206,7 @@ export function EventsCombinedCard({
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-full ${
                   activeTab === "recent"
-                    ? "bg-blue-50 text-blue-700 font-bold"
+                    ? "bg-[#00C896]/10 text-[#008A66] font-bold"
                     : "bg-slate-200/80 text-[#64748b]"
                 }`}
               >
@@ -219,7 +219,7 @@ export function EventsCombinedCard({
               onClick={() => setActiveTab("upcoming")}
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                 activeTab === "upcoming"
-                  ? "bg-white text-blue-600 shadow-xs"
+                  ? "bg-white text-[#00A87D] shadow-xs"
                   : "text-[#64748b] hover:text-[#0f172a]"
               }`}
             >
@@ -227,7 +227,7 @@ export function EventsCombinedCard({
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-full ${
                   activeTab === "upcoming"
-                    ? "bg-blue-50 text-blue-700 font-bold"
+                    ? "bg-[#00C896]/10 text-[#008A66] font-bold"
                     : "bg-slate-200/80 text-[#64748b]"
                 }`}
               >
@@ -239,7 +239,7 @@ export function EventsCombinedCard({
           <button
             type="button"
             onClick={handleActionClick}
-            className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 cursor-pointer px-2 py-1 rounded-lg hover:bg-blue-50 transition-colors flex-shrink-0"
+            className="text-xs font-semibold text-[#00A87D] hover:text-[#008A66] inline-flex items-center gap-1 cursor-pointer px-2 py-1 rounded-lg hover:bg-[#00C896]/10 transition-colors flex-shrink-0"
           >
             <span>View All</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -252,7 +252,7 @@ export function EventsCombinedCard({
         <div className="pt-2 space-y-1.5 flex-1 overflow-y-auto scrollbar-minimal pr-1">
           {recentEvents.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center p-6 text-center my-auto">
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 mb-3 shadow-2xs">
+              <div className="w-12 h-12 rounded-2xl bg-[#00C896]/10 border border-[#00C896]/20 flex items-center justify-center text-[#00A87D] mb-3 shadow-2xs">
                 <CalendarIcon className="w-6 h-6 stroke-[1.8]" />
               </div>
               <h4 className="text-sm font-bold text-[#0f172a]">
@@ -284,7 +284,7 @@ export function EventsCombinedCard({
 
                   {/* Title & Date / Venue */}
                   <div className="min-w-0">
-                    <h4 className="text-xs sm:text-sm font-bold text-[#0f172a] group-hover:text-blue-600 transition-colors truncate">
+                    <h4 className="text-xs sm:text-sm font-bold text-[#0f172a] group-hover:text-[#00A87D] transition-colors truncate">
                       {evt.title || "Untitled Event"}
                     </h4>
                     <p className="text-[11px] text-[#64748b] font-medium truncate mt-0.5">
@@ -307,7 +307,7 @@ export function EventsCombinedCard({
                     {evt.statusLabel || "Active"}
                   </span>
 
-                  <ChevronRight className="w-4 h-4 text-[#94a3b8] group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
+                  <ChevronRight className="w-4 h-4 text-[#94a3b8] group-hover:text-[#00A87D] group-hover:translate-x-0.5 transition-all" />
                 </div>
               </div>
             ))
@@ -320,7 +320,7 @@ export function EventsCombinedCard({
         <div className="pt-2 space-y-1.5 flex-1 overflow-y-auto scrollbar-minimal pr-1">
           {upcomingEvents.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center p-6 text-center my-auto">
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 mb-3 shadow-2xs">
+              <div className="w-12 h-12 rounded-2xl bg-[#00C896]/10 border border-[#00C896]/20 flex items-center justify-center text-[#00A87D] mb-3 shadow-2xs">
                 <CalendarIcon className="w-6 h-6 stroke-[1.8]" />
               </div>
               <h4 className="text-sm font-bold text-[#0f172a]">
@@ -355,7 +355,7 @@ export function EventsCombinedCard({
 
                     {/* Title & Date / Venue / Price */}
                     <div className="min-w-0">
-                      <h4 className="text-xs sm:text-sm font-bold text-[#0f172a] group-hover:text-blue-600 transition-colors truncate">
+                      <h4 className="text-xs sm:text-sm font-bold text-[#0f172a] group-hover:text-[#00A87D] transition-colors truncate">
                         {evt.title || "Untitled Event"}
                       </h4>
                       <p className="text-[11px] text-[#64748b] font-medium truncate mt-0.5">
@@ -378,7 +378,7 @@ export function EventsCombinedCard({
                       {evt.badge || "Live"}
                     </span>
 
-                    <ChevronRight className="w-4 h-4 text-[#94a3b8] group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
+                    <ChevronRight className="w-4 h-4 text-[#94a3b8] group-hover:text-[#00A87D] group-hover:translate-x-0.5 transition-all" />
                   </div>
                 </div>
               );

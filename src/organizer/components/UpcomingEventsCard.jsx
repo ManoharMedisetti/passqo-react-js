@@ -20,13 +20,13 @@ const DEFAULT_EVENTS = [
     title: "Visionary Vibes 2025",
     image: "/images/figma-sample/goa/performance.png",
     badge: "Selling Fast",
-    badgeClass: "bg-[#0284C7]/90 text-white backdrop-blur-md",
+    badgeClass: "bg-[#00C896]/90 text-white backdrop-blur-md",
     date: "Dec 30, 2024 • 7:30 PM",
     venue: "3Arena, Dublin",
     price: "€45.00",
     sold: 456,
     total: 800,
-    progressColor: "bg-[#0284C7]",
+    progressColor: "bg-[#00C896]",
   },
   {
     id: "evt-creative-convergence",
@@ -84,7 +84,7 @@ export function UpcomingEventsCard({ events: propEvents, onViewCalendar, maxItem
         <button
           type="button"
           onClick={handleCalendarClick}
-          className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1.5 cursor-pointer px-2.5 py-1.5 rounded-lg hover:bg-blue-50 transition-colors"
+          className="text-xs font-semibold text-[#00A87D] hover:text-[#008A66] inline-flex items-center gap-1.5 cursor-pointer px-2.5 py-1.5 rounded-lg hover:bg-[#00C896]/10 transition-colors"
         >
           <span>View Calendar</span>
           <CalendarIcon className="w-3.5 h-3.5" />
@@ -94,7 +94,7 @@ export function UpcomingEventsCard({ events: propEvents, onViewCalendar, maxItem
       {/* Events List or Graceful Empty State if no data available */}
       {events.length === 0 ? (
         <div className="flex-1 flex flex-col items-center justify-center p-8 text-center my-auto">
-          <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 mb-3.5 shadow-2xs">
+          <div className="w-14 h-14 rounded-2xl bg-[#00C896]/10 border border-[#00C896]/20 flex items-center justify-center text-[#00A87D] mb-3.5 shadow-2xs">
             <CalendarIcon className="w-7 h-7 stroke-[1.8]" />
           </div>
           <h4 className="text-base font-bold text-[#0f172a]">
@@ -106,7 +106,7 @@ export function UpcomingEventsCard({ events: propEvents, onViewCalendar, maxItem
           <button
             type="button"
             onClick={() => navigate("/organizer/create-event")}
-            className="mt-4 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5"
+            className="mt-4 px-4 py-2 rounded-lg bg-[#00C896] hover:bg-[#00B083] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" />
             <span>Create Your First Event</span>
@@ -123,7 +123,7 @@ export function UpcomingEventsCard({ events: propEvents, onViewCalendar, maxItem
             return (
               <div
                 key={evt.id}
-                className="group rounded-xl border border-[#e2e8f0] bg-[#fbfcfd] hover:border-blue-400 hover:shadow-xs transition-all duration-200 overflow-hidden flex flex-col justify-between"
+                className="group rounded-xl border border-[#e2e8f0] bg-[#fbfcfd] hover:border-[#00C896] hover:shadow-xs transition-all duration-200 overflow-hidden flex flex-col justify-between"
               >
                 {/* PassQo Cover Photo Banner with Badge Overlay & Price */}
                 <div className="relative h-22 sm:h-24 w-full overflow-hidden bg-slate-900">
@@ -161,7 +161,7 @@ export function UpcomingEventsCard({ events: propEvents, onViewCalendar, maxItem
                 {/* PassQo Event Details Body */}
                 <div className="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h4 className="text-sm font-bold text-[#0f172a] group-hover:text-blue-600 transition-colors line-clamp-1">
+                    <h4 className="text-sm font-bold text-[#0f172a] group-hover:text-[#00A87D] transition-colors line-clamp-1">
                       {evt.title || "Untitled Event"}
                     </h4>
                     <div className="flex items-center gap-1.5 text-xs text-[#64748b] mt-1">

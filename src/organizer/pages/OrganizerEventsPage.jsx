@@ -35,8 +35,8 @@ function getInitialOrganizerEvents() {
     if (idx === 1 || idx === 4) {
       status = "active";
       statusLabel = "Selling Fast";
-      badgeClass = "bg-[#0284C7]/90 text-white backdrop-blur-md";
-      progressColor = "bg-[#0284C7]";
+      badgeClass = "bg-[#00C896]/90 text-white backdrop-blur-md";
+      progressColor = "bg-[#00C896]";
     } else if (idx === 3 || idx === 6) {
       status = "draft";
       statusLabel = "Draft";
@@ -161,7 +161,7 @@ export function OrganizerEventsPage() {
   }, [events]);
 
   return (
-    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-blue-600/10 selection:text-blue-600">
+    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-[#00C896]/15 selection:text-[#008A66]">
       <OrganizerSidebar
         activeId="events"
         isMobileOpen={isMobileSidebarOpen}
@@ -185,7 +185,7 @@ export function OrganizerEventsPage() {
               <h1 className="text-xl sm:text-2xl font-bold text-[#0f172a] tracking-tight">
                 My Events
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#00C896]/10 text-[#008A66] border border-[#00C896]/30">
                 {events.length} Events
               </span>
             </div>
@@ -197,7 +197,7 @@ export function OrganizerEventsPage() {
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="h-10 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer whitespace-nowrap self-start md:self-auto"
+            className="h-10 px-4 rounded-lg bg-[#00C896] hover:bg-[#00B083] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer whitespace-nowrap self-start md:self-auto"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
             <span>Create Event</span>
@@ -222,7 +222,7 @@ export function OrganizerEventsPage() {
             <span className="text-xs font-medium text-[#64748b] block">
               Active & Scheduled
             </span>
-            <div className="text-xl sm:text-2xl font-bold text-blue-600 mt-1">
+            <div className="text-xl sm:text-2xl font-bold text-[#00A87D] mt-1">
               {metrics.activeEvents}
             </div>
             <span className="text-[11px] font-semibold text-[#64748b]">
@@ -249,7 +249,7 @@ export function OrganizerEventsPage() {
             <div className="text-xl sm:text-2xl font-bold text-[#0f172a] mt-1">
               {metrics.overallSoldPercent}%
             </div>
-            <span className="text-[11px] font-semibold text-blue-600">
+            <span className="text-[11px] font-semibold text-[#00A87D]">
               Average sales rate
             </span>
           </div>
@@ -297,7 +297,7 @@ export function OrganizerEventsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by title, venue, city..."
-              className="w-full h-9 pl-9 pr-3.5 rounded-full bg-[#F8FAFC] border border-[#e2e8f0] text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
+              className="w-full h-9 pl-9 pr-3.5 rounded-full bg-[#F8FAFC] border border-[#e2e8f0] text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#00C896] focus:bg-white transition-all"
             />
           </div>
         </div>
@@ -335,7 +335,7 @@ export function OrganizerEventsPage() {
               return (
                 <article
                   key={evt.id}
-                  className="group rounded-2xl border border-[#e2e8f0] bg-white overflow-hidden shadow-xs hover:border-blue-400 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+                  className="group rounded-2xl border border-[#e2e8f0] bg-white overflow-hidden shadow-xs hover:border-[#00C896] hover:shadow-md transition-all duration-200 flex flex-col justify-between"
                 >
                   {/* Event Cover Photo with Status Badge and Price Overlay */}
                   <div className="relative h-44 w-full overflow-hidden bg-slate-900">
@@ -373,7 +373,7 @@ export function OrganizerEventsPage() {
                   {/* Event Details Body */}
                   <div className="p-4 sm:p-5 space-y-3.5 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-bold text-base text-[#0f172a] group-hover:text-blue-600 transition-colors line-clamp-1 tracking-tight">
+                      <h3 className="font-bold text-base text-[#0f172a] group-hover:text-[#00A87D] transition-colors line-clamp-1 tracking-tight">
                         {evt.title || "Untitled Event"}
                       </h3>
 
@@ -417,7 +417,7 @@ export function OrganizerEventsPage() {
                   <div className="px-4 sm:px-5 py-3 border-t border-[#f1f5f9] bg-[#fbfcfd] flex items-center justify-between gap-2">
                     <Link
                       to={`/events/${evt.slug || evt.id}`}
-                      className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1.5 py-1 px-2 rounded-lg hover:bg-blue-50 transition-colors"
+                      className="text-xs font-semibold text-[#00A87D] hover:text-[#008A66] inline-flex items-center gap-1.5 py-1 px-2 rounded-lg hover:bg-[#00C896]/10 transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>View Live</span>

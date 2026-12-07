@@ -47,7 +47,7 @@ function AnalyticsTooltip({ active, payload, label }) {
       <div className="bg-[#0f172a] text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-xl border border-white/10 space-y-1">
         <p className="text-[#94a3b8] text-[10px] uppercase font-bold tracking-wider">{label}</p>
         <div className="flex items-center gap-3">
-          <span className="text-blue-400 font-bold">${rev.toLocaleString()}</span>
+          <span className="text-[#00C896] font-bold">${rev.toLocaleString()}</span>
           <span className="text-emerald-400 font-bold">{tix} tickets</span>
         </div>
       </div>
@@ -88,7 +88,7 @@ export function SalesAnalyticsCard({ data: propData }) {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-4 text-xs font-medium mr-2">
             <span className="inline-flex items-center gap-1.5 text-[#0f172a]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#2563eb]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#00C896]" />
               Revenue
             </span>
             <span className="inline-flex items-center gap-1.5 text-[#0f172a]">
@@ -119,7 +119,7 @@ export function SalesAnalyticsCard({ data: propData }) {
                     }}
                     className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                       timeRange === key
-                        ? "bg-blue-50 text-blue-600 font-semibold"
+                        ? "bg-[#00C896]/10 text-[#00A87D] font-semibold"
                         : "text-[#475569] hover:bg-gray-50"
                     }`}
                   >
@@ -147,8 +147,8 @@ export function SalesAnalyticsCard({ data: propData }) {
           <ComposedChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
             <defs>
               <linearGradient id="realRevenueGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#2563eb" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#2563eb" stopOpacity="0.0" />
+                <stop offset="0%" stopColor="#00C896" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#00C896" stopOpacity="0.0" />
               </linearGradient>
             </defs>
             <CartesianGrid
@@ -192,11 +192,11 @@ export function SalesAnalyticsCard({ data: propData }) {
               yAxisId="left"
               type="monotone"
               dataKey="revenue"
-              stroke="#2563eb"
+              stroke="#00C896"
               strokeWidth={2.5}
               fill="url(#realRevenueGradient)"
-              dot={{ r: 3.5, fill: "#2563eb", stroke: "#FFFFFF", strokeWidth: 1.5 }}
-              activeDot={{ r: 5, fill: "#2563eb", stroke: "#FFFFFF", strokeWidth: 2 }}
+              dot={{ r: 3.5, fill: "#00C896", stroke: "#FFFFFF", strokeWidth: 1.5 }}
+              activeDot={{ r: 5, fill: "#00C896", stroke: "#FFFFFF", strokeWidth: 2 }}
             />
             {/* Tickets Line */}
             <Line

@@ -83,7 +83,7 @@ export function OrganizerTicketsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-blue-600/10 selection:text-blue-600">
+    <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-[#00C896]/15 selection:text-[#008A66]">
       <OrganizerSidebar
         activeId="tickets"
         isMobileOpen={isMobileSidebarOpen}
@@ -242,7 +242,7 @@ export function OrganizerTicketsPage() {
                         className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                           t.status === "Active"
                             ? "bg-emerald-50 text-emerald-600 border border-emerald-200"
-                            : "bg-sky-50 text-[#0284C7] border border-sky-200"
+                            : "bg-[#00C896]/10 text-[#00C896] border border-[#00C896]/30"
                         }`}
                       >
                         {t.status}
