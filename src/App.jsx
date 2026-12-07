@@ -67,6 +67,7 @@ export function App() {
           <Route path="/organizer/dashboard" element={<OrganizerDashboardPage />} />
           <Route path="/organizer/overview" element={<OrganizerOverviewPage />} />
           <Route path="/organizer/events" element={<OrganizerEventsPage />} />
+          <Route path="/organizer/events/new" element={<OrganizerCreateEventPage />} />
           <Route path="/organizer/create-event" element={<OrganizerCreateEventPage />} />
           <Route path="/organizer/analytics" element={<OrganizerAnalyticsPage />} />
           <Route path="/organizer/tickets" element={<OrganizerTicketsPage />} />

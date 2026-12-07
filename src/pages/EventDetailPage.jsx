@@ -646,10 +646,20 @@ function EventDetailPageInner() {
     async function load() {
       try {
         let data;
-        try {
-          data = await api.events.get(id);
-        } catch {
-          data = MOCK_EVENTS.find((e) => e.id === id || e.slug === id) || MOCK_EVENTS[0];
+        if (id === "preview" || searchParams.get("preview") === "1") {
+          try {
+            const raw = localStorage.getItem("passqo_event_preview");
+            if (raw) data = JSON.parse(raw);
+          } catch {
+            // ignore malformed preview payload
+          }
+        }
+        if (!data) {
+          try {
+            data = await api.events.get(id);
+          } catch {
+            data = MOCK_EVENTS.find((e) => e.id === id || e.slug === id) || MOCK_EVENTS[0];
+          }
         }
         if (!data || !data.id) {
           data = MOCK_EVENTS.find((e) => e.id === id || e.slug === id) || MOCK_EVENTS[0];
@@ -1055,8 +1065,23 @@ function EventDetailPageInner() {
     navigate("/");
   };
 
+  const isPreviewMode = id === "preview" || searchParams.get("preview") === "1";
+
   return (
     <div className="min-h-screen bg-[#F8F5F0] pt-0 lg:pt-16">
+      {isPreviewMode && (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[120] bg-[#0F172A]/95 backdrop-blur-md text-white px-4 py-2 rounded-full shadow-2xl border border-white/15 flex items-center gap-3 text-xs font-semibold">
+          <span className="w-2 h-2 rounded-full bg-[#00C896] animate-pulse" />
+          <span>Organiser Live Preview</span>
+          <button
+            type="button"
+            onClick={() => window.close()}
+            className="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-bold transition-colors cursor-pointer"
+          >
+            Close Tab
+          </button>
+        </div>
+      )}
       {/* ── MOBILE / TABLET FIXED TOP BAR (< lg): Buttons & Event Name Fixed at Top After Scrolling ── */}
       <div
         className={`lg:hidden fixed top-0 left-0 right-0 z-40 px-3.5 sm:px-5 py-2.5 sm:py-3 transition-all duration-300 flex items-center justify-between gap-2 ${isHeroScrolled

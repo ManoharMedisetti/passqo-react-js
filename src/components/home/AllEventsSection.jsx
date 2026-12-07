@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -70,15 +71,33 @@ export function AllEventsSection({ initialEvents = MOCK_EVENTS }) {
   const [isMobileFilterSheetOpen, setIsMobileFilterSheetOpen] = useState(false);
   const firstRun = useRef(true);
 
-  // Lock body scroll when mobile 70% filter bottom sheet is open
+  // Lock background page scroll completely on mobile/tablet when filter bottom sheet is open
   useEffect(() => {
-    if (isMobileFilterSheetOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isMobileFilterSheetOpen) return;
+
+    const scrollY = window.scrollY;
+    const origHtmlOverflow = document.documentElement.style.overflow;
+    const origBodyOverflow = document.body.style.overflow;
+    const origBodyPosition = document.body.style.position;
+    const origBodyTop = document.body.style.top;
+    const origBodyWidth = document.body.style.width;
+    const origOverscroll = document.body.style.overscrollBehavior;
+
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = "100%";
+    document.body.style.overscrollBehavior = "none";
+
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = origHtmlOverflow;
+      document.body.style.overflow = origBodyOverflow;
+      document.body.style.position = origBodyPosition;
+      document.body.style.top = origBodyTop;
+      document.body.style.width = origBodyWidth;
+      document.body.style.overscrollBehavior = origOverscroll;
+      window.scrollTo({ top: scrollY, behavior: "instant" });
     };
   }, [isMobileFilterSheetOpen]);
 
@@ -1037,13 +1056,14 @@ export function AllEventsSection({ initialEvents = MOCK_EVENTS }) {
       )}
 
       {/* ── 70% HEIGHT BOTTOM SHEET MODAL ON MOBILE & TABLET (< lg) ── */}
-      {isMobileFilterSheetOpen && (
-        <div className="fixed inset-0 z-[200] lg:hidden">
-          {/* Backdrop */}
-          <div
-            onClick={() => setIsMobileFilterSheetOpen(false)}
-            className="absolute inset-0 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
-          />
+      {isMobileFilterSheetOpen &&
+        createPortal(
+          <div className="fixed inset-0 z-[200] lg:hidden">
+            {/* Backdrop */}
+            <div
+              onClick={() => setIsMobileFilterSheetOpen(false)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200 touch-none"
+            />
 
           {/* Sheet Container (85% height, rock-solid fixed at bottom, inside elements scroll) */}
           <motion.div
@@ -1099,7 +1119,7 @@ export function AllEventsSection({ initialEvents = MOCK_EVENTS }) {
             </div>
 
             {/* Scrollable Filter Content */}
-            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-6 scrollbar-hide">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-6 scrollbar-hide">
               {/* 1. Category */}
               <div className="space-y-2.5">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#6B6B80]">Category</span>
@@ -1321,8 +1341,9 @@ export function AllEventsSection({ initialEvents = MOCK_EVENTS }) {
               </button>
             </div>
           </motion.div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }

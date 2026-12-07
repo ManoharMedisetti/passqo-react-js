@@ -73,10 +73,11 @@ export function EventFeatureTabs({ event, details }) {
     }
 
     // 5. Curriculum & Syllabus (Workshops, Tech Bootcamps, Masterclasses)
+    const explicitFeatures = details?.features;
     const hasCurriculum = Boolean(
       details?.curriculum ||
       details?.features?.curriculumSyllabus ||
-      category === "EDUCATION"
+      (!explicitFeatures && category === "EDUCATION")
     );
     if (hasCurriculum) {
       list.push({
@@ -90,7 +91,7 @@ export function EventFeatureTabs({ event, details }) {
     const hasTasting = Boolean(
       details?.tastingMenu ||
       details?.features?.tastingMenu ||
-      category === "FOOD_DRINK"
+      (!explicitFeatures && category === "FOOD_DRINK")
     );
     if (hasTasting) {
       list.push({
@@ -103,8 +104,9 @@ export function EventFeatureTabs({ event, details }) {
     // 7. Timed Entry Slots (Exhibitions, Galleries, Immersive Arts)
     const hasTimedEntry = Boolean(
       details?.timedEntry ||
+      details?.timedEntrySlots ||
       details?.features?.timedEntrySlots ||
-      category === "EXHIBITIONS"
+      (!explicitFeatures && category === "EXHIBITIONS")
     );
     if (hasTimedEntry) {
       list.push({
@@ -118,7 +120,7 @@ export function EventFeatureTabs({ event, details }) {
     const hasNetworking = Boolean(
       details?.networking ||
       details?.features?.b2bNetworking ||
-      category === "BUSINESS_TECH"
+      (!explicitFeatures && category === "BUSINESS_TECH")
     );
     if (hasNetworking) {
       list.push({
@@ -145,7 +147,7 @@ export function EventFeatureTabs({ event, details }) {
     const hasSponsors = Boolean(
       (Array.isArray(details?.sponsors) && details.sponsors.length > 0) ||
       details?.features?.partnerSponsors ||
-      event?.category === "BUSINESS_TECH"
+      (!explicitFeatures && event?.category === "BUSINESS_TECH")
     );
     if (hasSponsors) {
       list.push({
