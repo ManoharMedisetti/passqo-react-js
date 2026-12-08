@@ -42,7 +42,8 @@ export function NetworkingFeature({ event, details }) {
           <h4 className="font-extrabold text-xs sm:text-sm text-[#1B1B23]">Group & Corporate Invoicing</h4>
         </div>
         <p className="text-xs text-[#6E6969] leading-relaxed">
-          Bringing a team of 5 or more? Enjoy 20% group discounts, consolidated VAT tax invoices, and dedicated company table reservations in the executive dining lounge.
+          {details?.networking?.summary ||
+            "Bringing a team of 5 or more? Enjoy 20% group discounts, consolidated VAT tax invoices, and dedicated company table reservations in the executive dining lounge."}
         </p>
       </div>
     </div>

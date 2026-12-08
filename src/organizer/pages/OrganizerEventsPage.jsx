@@ -1,129 +1,168 @@
 import { useState, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import { getUser } from "@/lib/auth/storage";
 import { MOCK_EVENTS } from "@/lib/mockData";
+import { categoryLabel } from "@/lib/eventCategories";
 import {
   Plus,
   Search,
-  Calendar,
-  MapPin,
-  Share2,
-  Check,
-  ExternalLink,
-  Ticket,
-  TrendingUp,
+  Eye,
+  EyeOff,
+  Pencil,
+  Copy,
+  Trash2,
   Layers,
-  Sparkles,
+  CheckCircle2,
 } from "lucide-react";
 import { OrganizerSidebar } from "../components/OrganizerSidebar";
 import { OrganizerHeader } from "../components/OrganizerHeader";
 import { CreateEventModal } from "../components/CreateEventModal";
 
-// ── Transform authentic PassQo MOCK_EVENTS for Organizer view ──
 function getInitialOrganizerEvents() {
   return MOCK_EVENTS.map((m, idx) => {
-    const total =
-      m.ticketTiers?.reduce((sum, t) => sum + (t.quantity || 0), 0) ||
-      (m.totalSold ? m.totalSold + 250 : 600);
+    const isUnlimited = idx === 2 || idx === 6;
+    const total = isUnlimited
+      ? null
+      : m.ticketTiers?.reduce((sum, t) => sum + (t.quantity || 0), 0) ||
+        (m.totalSold ? m.totalSold + 250 : 500);
     const sold = m.totalSold || 0;
+    const revenue = Math.round(sold * (m.minPrice || 0));
 
-    let status = "active";
-    let statusLabel = "On Sale";
-    let badgeClass = "bg-emerald-500/90 text-white backdrop-blur-md";
-    let progressColor = "bg-emerald-500";
-
-    if (idx === 1 || idx === 4) {
-      status = "active";
-      statusLabel = "Selling Fast";
-      badgeClass = "bg-[#00C896]/90 text-white backdrop-blur-md";
-      progressColor = "bg-[#00C896]";
-    } else if (idx === 3 || idx === 6) {
+    let status = "live";
+    let statusLabel = "Live";
+    let isPublished = true;
+    if (idx === 3 || idx === 6) {
       status = "draft";
       statusLabel = "Draft";
-      badgeClass = "bg-amber-500/90 text-white backdrop-blur-md";
-      progressColor = "bg-neutral-300";
+      isPublished = false;
     } else if (idx === 7) {
       status = "ended";
       statusLabel = "Ended";
-      badgeClass = "bg-slate-600/90 text-white backdrop-blur-md";
-      progressColor = "bg-slate-400";
+      isPublished = true;
     }
 
-    const dateObj = new Date(m.date);
-    const formattedDate =
-      dateObj.toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      }) +
-      " • " +
-      dateObj.toLocaleTimeString("en-US", {
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true,
-      });
+    const formattedDate = new Date(m.date).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
 
     return {
       id: m.id,
       slug: m.slug,
       title: m.name,
+      venue: [m.venue, m.city].filter(Boolean).join(", "),
       status,
       statusLabel,
-      badgeClass,
       date: formattedDate,
-      venue: `${m.venue}, ${m.city}`,
+      category: categoryLabel(m.category),
       sold,
       total,
-      price: m.minPrice === 0 ? "Free" : `€${m.minPrice.toFixed(2)}`,
-      image: m.image,
-      progressColor,
-      category: m.category,
+      revenue,
+      currency: m.timezone?.startsWith("Asia/") ? "₹" : "€",
+      image: m.image || null,
+      isPublished,
     };
   });
 }
 
+const CATEGORY_BADGE_MAP = {
+  Community: "bg-emerald-50 text-emerald-700 border-emerald-200/70",
+  Education: "bg-purple-50 text-purple-700 border-purple-200/70",
+  Other: "bg-slate-100 text-slate-600 border-slate-200",
+  "Music and Entertainment": "bg-pink-50 text-[#E11D48] border-pink-200/70",
+  Business: "bg-teal-50 text-[#008A66] border-teal-200/70",
+};
+
+const STATUS_BADGE_MAP = {
+  ended: "bg-slate-100 text-slate-600 border-slate-200",
+  draft: "bg-slate-100 text-slate-700 border-slate-200",
+  live: "bg-[#00C896]/12 text-[#008A66] border-[#00C896]/30",
+};
+
 export function OrganizerEventsPage() {
-  const navigate = useNavigate();
   const [user] = useState(
     () => getUser() || { name: "man events", email: "manohar@passqo.com" }
   );
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [copiedId, setCopiedId] = useState(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-
-  // Real PassQo Event state initialized with our authentic events
   const [events, setEvents] = useState(getInitialOrganizerEvents);
+  const [toast, setToast] = useState("");
 
-  const handleShare = (evt) => {
-    const url = window.location.origin + `/events/${evt.slug || evt.id}`;
-    navigator.clipboard?.writeText?.(url);
-    setCopiedId(evt.id);
-    setTimeout(() => setCopiedId(null), 2000);
+  const flash = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(""), 2400);
   };
 
   const handleEventCreated = (newEvt) => {
+    const formattedDate = newEvt.date
+      ? new Date(newEvt.date).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        })
+      : "TBA";
+    const isDraft = newEvt.status === "DRAFT";
     const createdItem = {
       id: newEvt.id,
-      slug: newEvt.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      slug: newEvt.slug || newEvt.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       title: newEvt.name,
-      status: "active",
-      statusLabel: "On Sale",
-      badgeClass: "bg-emerald-500/90 text-white backdrop-blur-md",
-      date: newEvt.date,
-      venue: newEvt.venue,
+      venue: [newEvt.venue, newEvt.city].filter(Boolean).join(", ") || "TBA",
+      status: isDraft ? "draft" : "live",
+      statusLabel: isDraft ? "Draft" : "Live",
+      date: formattedDate,
+      category: categoryLabel(newEvt.category),
       sold: 0,
-      total: newEvt.totalCapacity || 200,
-      price: newEvt.price === 0 ? "Free" : `€${newEvt.price.toFixed(2)}`,
-      image: "/images/figma-sample/goa/goa-hero.png",
-      progressColor: "bg-emerald-500",
-      category: newEvt.category,
+      total: newEvt.totalCapacity || 50,
+      revenue: 0,
+      currency: "€",
+      image: newEvt.image || null,
+      isPublished: !isDraft,
     };
     setEvents((prev) => [createdItem, ...prev]);
+    flash(`"${createdItem.title}" added to My Events.`);
   };
 
-  // Filtered Events
+  const handleToggleVisibility = (id) => {
+    setEvents((prev) =>
+      prev.map((ev) => {
+        if (ev.id !== id) return ev;
+        const nextPublished = !ev.isPublished;
+        flash(
+          nextPublished
+            ? `"${ev.title}" is now visible.`
+            : `"${ev.title}" moved to Draft.`
+        );
+        return {
+          ...ev,
+          isPublished: nextPublished,
+          status: nextPublished ? (ev.status === "ended" ? "ended" : "live") : "draft",
+          statusLabel: nextPublished ? (ev.status === "ended" ? "Ended" : "Live") : "Draft",
+        };
+      })
+    );
+  };
+
+  const handleDuplicate = (evt) => {
+    const copy = {
+      ...evt,
+      id: `org-evt-${Date.now()}`,
+      slug: `${evt.slug}-copy`,
+      title: `${evt.title} (Copy)`,
+      status: "draft",
+      statusLabel: "Draft",
+      isPublished: false,
+    };
+    setEvents((prev) => [copy, ...prev]);
+    flash(`Duplicated "${evt.title}".`);
+  };
+
+  const handleDelete = (evt) => {
+    setEvents((prev) => prev.filter((e) => e.id !== evt.id));
+    flash(`Removed "${evt.title}".`);
+  };
+
   const filteredEvents = useMemo(() => {
     return events.filter((ev) => {
       const q = searchQuery.toLowerCase().trim();
@@ -131,34 +170,12 @@ export function OrganizerEventsPage() {
         !q ||
         ev.title.toLowerCase().includes(q) ||
         ev.venue.toLowerCase().includes(q) ||
-        (ev.category && ev.category.toLowerCase().includes(q));
-
+        ev.category.toLowerCase().includes(q);
       if (!matchesSearch) return false;
-      if (activeFilter === "active") return ev.status === "active";
-      if (activeFilter === "draft") return ev.status === "draft";
-      if (activeFilter === "ended") return ev.status === "ended";
-      return true;
+      if (activeFilter === "all") return true;
+      return ev.status === activeFilter;
     });
   }, [events, searchQuery, activeFilter]);
-
-  // Aggregate Metrics
-  const metrics = useMemo(() => {
-    const totalEvents = events.length;
-    const activeEvents = events.filter((e) => e.status === "active").length;
-    const totalTicketsSold = events.reduce((sum, e) => sum + e.sold, 0);
-    const totalCapacity = events.reduce((sum, e) => sum + e.total, 0);
-    const overallSoldPercent =
-      totalCapacity > 0
-        ? Math.round((totalTicketsSold / totalCapacity) * 100)
-        : 0;
-
-    return {
-      totalEvents,
-      activeEvents,
-      totalTicketsSold,
-      overallSoldPercent,
-    };
-  }, [events]);
 
   return (
     <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-[#00C896]/15 selection:text-[#008A66]">
@@ -177,97 +194,47 @@ export function OrganizerEventsPage() {
         user={user}
       />
 
-      <main className="xl:ml-64 pt-20 px-4 sm:px-6 md:px-8 pb-14 space-y-6 max-w-7xl mx-auto">
-        {/* ── 1. Page Header with Title & CTA ── */}
-        <section className="bg-white rounded-xl border border-[#e2e8f0] p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <main className="xl:ml-64 pt-20 px-4 sm:px-6 md:px-8 pb-14 space-y-5 max-w-7xl mx-auto">
+        {/* Header matching screenshot schema */}
+        <section className="bg-white rounded-2xl border border-[#e2e8f0] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#0f172a] tracking-tight">
-                My Events
-              </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#00C896]/10 text-[#008A66] border border-[#00C896]/30">
-                {events.length} Events
-              </span>
-            </div>
+            <h1 className="font-display font-extrabold text-xl sm:text-2xl text-[#0f172a] tracking-tight">
+              My Events
+            </h1>
             <p className="text-xs sm:text-sm text-[#64748b] mt-0.5">
-              Manage your active, scheduled, and draft events on PassQo
+              {events.length} {events.length === 1 ? "event" : "events"}
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="h-10 px-4 rounded-lg bg-[#00C896] hover:bg-[#00B083] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer whitespace-nowrap self-start md:self-auto"
+            className="h-10 px-4 rounded-xl bg-[#00C896] hover:bg-[#00B083] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
-            <span>Create Event</span>
+            <span>New Event</span>
           </button>
         </section>
 
-        {/* ── 2. Real Performance KPI Bar ── */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 shadow-xs">
-            <span className="text-xs font-medium text-[#64748b] block">
-              Total Events
-            </span>
-            <div className="text-xl sm:text-2xl font-bold text-[#0f172a] mt-1">
-              {metrics.totalEvents}
-            </div>
-            <span className="text-[11px] font-semibold text-emerald-600">
-              Published on platform
-            </span>
+        {toast && (
+          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+            <span>{toast}</span>
           </div>
+        )}
 
-          <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 shadow-xs">
-            <span className="text-xs font-medium text-[#64748b] block">
-              Active & Scheduled
-            </span>
-            <div className="text-xl sm:text-2xl font-bold text-[#00A87D] mt-1">
-              {metrics.activeEvents}
-            </div>
-            <span className="text-[11px] font-semibold text-[#64748b]">
-              Available for purchase
-            </span>
-          </div>
-
-          <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 shadow-xs">
-            <span className="text-xs font-medium text-[#64748b] block">
-              Tickets Sold
-            </span>
-            <div className="text-xl sm:text-2xl font-bold text-[#0f172a] mt-1">
-              {metrics.totalTicketsSold.toLocaleString()}
-            </div>
-            <span className="text-[11px] font-semibold text-emerald-600">
-              Across all events
-            </span>
-          </div>
-
-          <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 shadow-xs">
-            <span className="text-xs font-medium text-[#64748b] block">
-              Overall Capacity Fill
-            </span>
-            <div className="text-xl sm:text-2xl font-bold text-[#0f172a] mt-1">
-              {metrics.overallSoldPercent}%
-            </div>
-            <span className="text-[11px] font-semibold text-[#00A87D]">
-              Average sales rate
-            </span>
-          </div>
-        </div>
-
-        {/* ── 3. Filter Tabs & Search Field ── */}
-        <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
-          {/* Status Filter Pills */}
+        {/* Filter & Search Bar */}
+        <div className="bg-white rounded-2xl border border-[#e2e8f0] p-3.5 sm:p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide">
             {[
               { id: "all", label: `All (${events.length})` },
               {
-                id: "active",
-                label: `Active (${events.filter((e) => e.status === "active").length})`,
+                id: "live",
+                label: `Live (${events.filter((e) => e.status === "live").length})`,
               },
               {
                 id: "draft",
-                label: `Drafts (${events.filter((e) => e.status === "draft").length})`,
+                label: `Draft (${events.filter((e) => e.status === "draft").length})`,
               },
               {
                 id: "ended",
@@ -278,10 +245,10 @@ export function OrganizerEventsPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveFilter(tab.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   activeFilter === tab.id
-                    ? "bg-[#0F172A] text-white shadow-2xs"
-                    : "text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+                    ? "bg-[#0F172A] text-white"
+                    : "text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100"
                 }`}
               >
                 {tab.label}
@@ -289,166 +256,187 @@ export function OrganizerEventsPage() {
             ))}
           </div>
 
-          {/* Search Field */}
-          <div className="relative w-full md:w-80">
+          <div className="relative w-full md:w-72">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by title, venue, city..."
+              placeholder="Search event, venue, category..."
               className="w-full h-9 pl-9 pr-3.5 rounded-full bg-[#F8FAFC] border border-[#e2e8f0] text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#00C896] focus:bg-white transition-all"
             />
           </div>
         </div>
 
-        {/* ── 4. Authentic PassQo Event Cards Grid ── */}
-        {filteredEvents.length === 0 ? (
-          <div className="bg-white rounded-xl border border-[#e2e8f0] p-12 text-center space-y-3">
-            <Layers className="w-10 h-10 text-[#94a3b8] mx-auto" />
-            <h3 className="text-base font-bold text-[#0f172a]">
-              No events found
-            </h3>
-            <p className="text-xs text-[#64748b] max-w-sm mx-auto">
-              There are no events matching your search or active filter. Try
-              adjusting your search query or reset filters.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery("");
-                setActiveFilter("all");
-              }}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0f172a] transition-colors"
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredEvents.map((evt) => {
-              const totalCap = evt.total ?? 0;
-              const soldCap = evt.sold ?? 0;
-              const percent =
-                totalCap > 0 ? Math.round((soldCap / totalCap) * 100) : 0;
+        {/* Exact Schema Events Table: EVENT | DATE | CATEGORY | TICKETS | REVENUE | ACTIONS */}
+        <div className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-xs">
+          {filteredEvents.length === 0 ? (
+            <div className="p-12 text-center space-y-3">
+              <Layers className="w-10 h-10 text-[#94a3b8] mx-auto" />
+              <h3 className="text-base font-bold text-[#0f172a]">No events found</h3>
+              <p className="text-xs text-[#64748b]">
+                Try clearing your search or switching status filters.
+              </p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#f1f5f9] text-[11px] font-bold uppercase text-[#94a3b8] tracking-wider bg-[#fafafa]">
+                    <th className="py-3.5 px-5">Event</th>
+                    <th className="py-3.5 px-5">Date</th>
+                    <th className="py-3.5 px-5">Category</th>
+                    <th className="py-3.5 px-5">Tickets</th>
+                    <th className="py-3.5 px-5">Revenue</th>
+                    <th className="py-3.5 px-5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#f1f5f9] text-xs">
+                  {filteredEvents.map((evt) => {
+                    const isUnlimited = evt.total === null || evt.total === undefined;
+                    const percent =
+                      !isUnlimited && evt.total > 0
+                        ? Math.min(100, Math.round((evt.sold / evt.total) * 100))
+                        : 0;
+                    const catStyle =
+                      CATEGORY_BADGE_MAP[evt.category] || CATEGORY_BADGE_MAP.Other;
+                    const statusStyle =
+                      STATUS_BADGE_MAP[evt.status] || STATUS_BADGE_MAP.draft;
 
-              return (
-                <article
-                  key={evt.id}
-                  className="group rounded-2xl border border-[#e2e8f0] bg-white overflow-hidden shadow-xs hover:border-[#00C896] hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-                >
-                  {/* Event Cover Photo with Status Badge and Price Overlay */}
-                  <div className="relative h-44 w-full overflow-hidden bg-slate-900">
-                    <img
-                      src={evt.image || "/images/figma-sample/goa/goa-hero.png"}
-                      alt={evt.title || "Event Cover"}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                      onError={(e) => {
-                        e.currentTarget.src =
-                          "/images/figma-sample/goa/goa-hero.png";
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/25 pointer-events-none" />
-
-                    {/* Top Left: Status Badge */}
-                    <div className="absolute top-3 left-3 z-10">
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-xs tracking-wide uppercase ${
-                          evt.badgeClass ||
-                          "bg-emerald-500/90 text-white backdrop-blur-md"
-                        }`}
+                    return (
+                      <tr
+                        key={evt.id}
+                        className="hover:bg-slate-50/70 transition-colors"
                       >
-                        {evt.statusLabel || "Live"}
-                      </span>
-                    </div>
+                        {/* EVENT */}
+                        <td className="py-4 px-5">
+                          <div className="flex items-center gap-3.5">
+                            <div className="w-11 h-11 rounded-xl overflow-hidden flex-shrink-0 border border-black/5 bg-gradient-to-br from-[#F3E8FF] via-[#FCE7F3] to-[#DCFCE7]">
+                              {evt.image && (
+                                <img
+                                  src={evt.image}
+                                  alt={evt.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              )}
+                            </div>
+                            <div className="min-w-0 space-y-1">
+                              <p className="font-bold text-sm text-[#0f172a] truncate">
+                                {evt.title}
+                              </p>
+                              <p className="text-[11px] text-[#64748b] truncate">
+                                {evt.venue}
+                              </p>
+                              <span
+                                className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${statusStyle}`}
+                              >
+                                {evt.statusLabel}
+                              </span>
+                            </div>
+                          </div>
+                        </td>
 
-                    {/* Top Right: Ticket Price */}
-                    <div className="absolute top-3 right-3 z-10">
-                      <span className="px-2.5 py-0.5 rounded-md bg-black/65 backdrop-blur-md text-white text-xs font-bold border border-white/20 shadow-xs">
-                        {evt.price || "Free"}
-                      </span>
-                    </div>
-                  </div>
+                        {/* DATE */}
+                        <td className="py-4 px-5 text-[#475569] font-medium whitespace-nowrap">
+                          {evt.date}
+                        </td>
 
-                  {/* Event Details Body */}
-                  <div className="p-4 sm:p-5 space-y-3.5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-bold text-base text-[#0f172a] group-hover:text-[#00A87D] transition-colors line-clamp-1 tracking-tight">
-                        {evt.title || "Untitled Event"}
-                      </h3>
+                        {/* CATEGORY */}
+                        <td className="py-4 px-5">
+                          <span
+                            className={`inline-flex px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap ${catStyle}`}
+                          >
+                            {evt.category}
+                          </span>
+                        </td>
 
-                      <div className="space-y-1.5 mt-2.5 text-xs text-[#64748b]">
-                        <p className="flex items-center gap-2">
-                          <Calendar className="w-3.5 h-3.5 text-[#94a3b8] flex-shrink-0" />
-                          <span className="truncate">{evt.date || "Date TBA"}</span>
-                        </p>
-                        <p className="flex items-center gap-2">
-                          <MapPin className="w-3.5 h-3.5 text-[#94a3b8] flex-shrink-0" />
-                          <span className="truncate">{evt.venue || "Location TBA"}</span>
-                        </p>
-                      </div>
-                    </div>
+                        {/* TICKETS */}
+                        <td className="py-4 px-5 min-w-[140px]">
+                          <div className="space-y-1.5">
+                            <span className="font-bold text-[#0f172a] block">
+                              {evt.sold} / {isUnlimited ? "∞" : evt.total}
+                            </span>
+                            <div className="w-28 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                              <div
+                                className="h-full rounded-full bg-[#00C896]"
+                                style={{
+                                  width: isUnlimited
+                                    ? evt.sold > 0
+                                      ? "12%"
+                                      : "0%"
+                                    : `${percent}%`,
+                                }}
+                              />
+                            </div>
+                          </div>
+                        </td>
 
-                    {/* Sales Capacity Progress Bar */}
-                    <div className="pt-3 border-t border-[#f1f5f9] space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-[#64748b] font-medium">
-                          {soldCap.toLocaleString()} /{" "}
-                          {totalCap.toLocaleString()} sold
-                        </span>
-                        <span className="font-bold text-[#0f172a]">
-                          {percent}%
-                        </span>
-                      </div>
-                      <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                        <div
-                          className={`h-full rounded-full transition-all duration-300 ${
-                            evt.progressColor || "bg-emerald-500"
-                          }`}
-                          style={{
-                            width: `${Math.min(100, Math.max(0, percent))}%`,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  </div>
+                        {/* REVENUE */}
+                        <td className="py-4 px-5 font-bold text-[#0f172a] whitespace-nowrap">
+                          {evt.currency}
+                          {evt.revenue}
+                        </td>
 
-                  {/* Card Actions Footer */}
-                  <div className="px-4 sm:px-5 py-3 border-t border-[#f1f5f9] bg-[#fbfcfd] flex items-center justify-between gap-2">
-                    <Link
-                      to={`/events/${evt.slug || evt.id}`}
-                      className="text-xs font-semibold text-[#00A87D] hover:text-[#008A66] inline-flex items-center gap-1.5 py-1 px-2 rounded-lg hover:bg-[#00C896]/10 transition-colors"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>View Live</span>
-                    </Link>
+                        {/* ACTIONS */}
+                        <td className="py-4 px-5 text-right">
+                          <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleToggleVisibility(evt.id)}
+                              title={
+                                evt.isPublished ? "Unpublish to Draft" : "Publish Event"
+                              }
+                              className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
+                                evt.isPublished
+                                  ? "bg-[#00C896]/12 border-[#00C896]/30 text-[#008A66] hover:bg-[#00C896]/20"
+                                  : "bg-slate-50 border-[#e2e8f0] text-[#64748b] hover:text-[#0f172a]"
+                              }`}
+                            >
+                              {evt.isPublished ? (
+                                <Eye className="w-4 h-4" />
+                              ) : (
+                                <EyeOff className="w-4 h-4" />
+                              )}
+                            </button>
 
-                    <button
-                      type="button"
-                      onClick={() => handleShare(evt)}
-                      className="h-8 px-3 rounded-lg bg-white border border-[#e2e8f0] hover:border-slate-300 hover:bg-slate-50 text-xs font-semibold text-[#0f172a] flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
-                    >
-                      {copiedId === evt.id ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
-                          <span className="text-emerald-700">Copied!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Share2 className="w-3.5 h-3.5 text-[#64748b]" />
-                          <span>Share</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
+                            <button
+                              type="button"
+                              onClick={() => setIsCreateModalOpen(true)}
+                              title="Edit Event"
+                              className="w-8 h-8 rounded-lg border border-[#00C896]/25 bg-[#00C896]/10 hover:bg-[#00C896]/20 text-[#008A66] flex items-center justify-center transition-colors cursor-pointer"
+                            >
+                              <Pencil className="w-3.5 h-3.5" />
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => handleDuplicate(evt)}
+                              title="Duplicate Event"
+                              className="w-8 h-8 rounded-lg border border-[#e2e8f0] bg-slate-50 hover:bg-slate-100 text-[#475569] flex items-center justify-center transition-colors cursor-pointer"
+                            >
+                              <Copy className="w-3.5 h-3.5" />
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(evt)}
+                              title="Delete Event"
+                              className="w-8 h-8 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition-colors cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
       </main>
 
-      {/* Modal to Create New Event */}
       <CreateEventModal
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}

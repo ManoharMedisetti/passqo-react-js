@@ -105,7 +105,9 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
     image: "",
   });
   const [supporting, setSupporting] = useState([]);
-  const [profiles, setProfiles] = useState([{ name: "", role: "", bio: "" }]);
+  const [profiles, setProfiles] = useState([
+    { name: "", role: "", company: "", bio: "", image: "" },
+  ]);
   const [schedule, setSchedule] = useState([{ time: "", title: "", stage: "" }]);
   const [curriculum, setCurriculum] = useState([
     { module: "Module 1", title: "", duration: "" },
@@ -114,12 +116,21 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
     { course: "Course 1", title: "", pairing: "" },
   ]);
   const [timedEntry, setTimedEntry] = useState([{ slot: "", remaining: "" }]);
-  const [stages, setStages] = useState([{ name: "", capacity: "", type: "" }]);
-  const [merchandise, setMerchandise] = useState([{ name: "", price: "", type: "" }]);
-  const [sponsors, setSponsors] = useState([{ name: "", tier: "" }]);
+  const [stages, setStages] = useState([
+    { name: "", capacity: "", type: "", headliner: "", description: "" },
+  ]);
+  const [merchandise, setMerchandise] = useState([
+    { name: "", price: "", type: "", sizes: "", badge: "", image: "" },
+  ]);
+  const [sponsors, setSponsors] = useState([
+    { name: "", tier: "Gold", category: "", link: "" },
+  ]);
   const [networkingNote, setNetworkingNote] = useState("");
-  const [dietaryNote, setDietaryNote] = useState("");
-  const [donationCause, setDonationCause] = useState("");
+  const [dietaryOptionsText, setDietaryOptionsText] = useState("");
+  const [accessibilityText, setAccessibilityText] = useState("");
+  const [donationTiers, setDonationTiers] = useState([
+    { amount: "", label: "", impact: "" },
+  ]);
   const [thingsToKnow, setThingsToKnow] = useState([""]);
   const [tiers, setTiers] = useState([
     { id: "t1", name: "", price: "", quantity: "", description: "" },
@@ -288,7 +299,8 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
           name: p.name,
           role: p.role,
           bio: p.bio,
-          company: ph.profilesTitle || "Featured Host",
+          company: p.company || ph.profilesTitle || "Featured Host",
+          image: p.image || "/images/figma-sample/goa/headliner.png",
         }));
     }
 
@@ -336,7 +348,8 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
           name: s.name,
           capacity: s.capacity ? `${s.capacity} Capacity` : "Open Zone",
           type: s.type || "Performance Zone",
-          description: "",
+          headliner: s.headliner || "",
+          description: s.description || "",
         }));
     }
 
@@ -347,25 +360,51 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
           name: m.name,
           price: m.price ? `₹${m.price}` : "Included",
           type: m.type || "Merchandise",
-          badge: "Pre-order",
-          image: "/images/figma-sample/goa/headliner.png",
+          sizes: m.sizes || "",
+          badge: m.badge || "Pre-order",
+          image: m.image || "/images/figma-sample/goa/headliner.png",
         }));
     }
 
     if (features.partnerSponsors && sponsors.some((sp) => sp.name?.trim())) {
-      details.sponsors = sponsors.filter((sp) => sp.name?.trim());
+      details.sponsors = sponsors
+        .filter((sp) => sp.name?.trim())
+        .map((sp) => ({
+          name: sp.name,
+          tier: sp.tier || "Gold",
+          category: sp.category || "Official Partner",
+          link: sp.link || "",
+        }));
     }
 
     if (features.b2bNetworking && networkingNote.trim()) {
       details.networking = { summary: networkingNote.trim() };
     }
 
-    if (features.dietaryAndAccessibility && dietaryNote.trim()) {
-      details.dietaryOptions = [dietaryNote.trim()];
+    if (
+      features.dietaryAndAccessibility &&
+      (dietaryOptionsText.trim() || accessibilityText.trim())
+    ) {
+      details.dietaryAndAccessibility = {
+        dietaryOptions: dietaryOptionsText
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        accessibilityAccommodations: accessibilityText.trim() || undefined,
+      };
     }
 
-    if (features.donationBasedTickets && donationCause.trim()) {
-      details.donationTiers = [{ title: donationCause.trim() }];
+    if (
+      features.donationBasedTickets &&
+      donationTiers.some((d) => d.label?.trim() || d.amount?.trim())
+    ) {
+      details.donationTiers = donationTiers
+        .filter((d) => d.label?.trim() || d.amount?.trim())
+        .map((d) => ({
+          amount: d.amount ? `₹${d.amount}` : "Custom",
+          label: d.label || "Community Supporter",
+          impact: d.impact || "Supports community access.",
+        }));
     }
 
     return {
@@ -1093,77 +1132,150 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                 {/* Type-Specific Content Blocks */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   {features.lineup && (
-                    <div className="bg-white p-4 rounded-2xl border border-black/8 space-y-2.5">
-                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#008A66]">
-                        Headliner Lineup
-                      </p>
-                      <input
-                        type="text"
-                        placeholder="e.g. Mira Collective *"
-                        value={headliner.name}
-                        onChange={(e) => {
-                          setHeadliner((p) => ({ ...p, name: e.target.value }));
-                          clearError("headliner");
-                        }}
-                        className={`w-full h-9 px-3 rounded-xl border bg-white text-xs placeholder:text-[#9CA3AF] ${
-                          errors.headliner ? "border-rose-400" : "border-black/12"
-                        }`}
-                      />
+                    <div className="bg-white p-4 rounded-2xl border border-black/8 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#008A66]">
+                          Artist Lineup (Headliner &amp; Supporting)
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSupporting((p) => [
+                              ...p,
+                              { name: "", role: "", slot: "", image: "" },
+                            ])
+                          }
+                          className="text-xs font-bold text-[#008A66] inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" /> Add Supporting Act
+                        </button>
+                      </div>
+
+                      <div className="flex items-start gap-3">
+                        <label className="w-14 h-14 rounded-xl border border-black/12 bg-[#F8F5F0] flex items-center justify-center overflow-hidden flex-shrink-0 cursor-pointer relative group">
+                          {headliner.image ? (
+                            <img
+                              src={headliner.image}
+                              alt="Headliner"
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex flex-col items-center text-[#6B6B80]">
+                              <Plus className="w-4 h-4" />
+                              <span className="text-[9px] font-semibold">Photo</span>
+                            </div>
+                          )}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const f = e.target.files?.[0];
+                              if (!f) return;
+                              const r = new FileReader();
+                              r.onload = () =>
+                                setHeadliner((p) => ({
+                                  ...p,
+                                  image: String(r.result || ""),
+                                }));
+                              r.readAsDataURL(f);
+                            }}
+                          />
+                        </label>
+
+                        <div className="flex-1 space-y-2">
+                          <input
+                            type="text"
+                            placeholder="e.g. Mira Collective (Headliner) *"
+                            value={headliner.name}
+                            onChange={(e) => {
+                              setHeadliner((p) => ({ ...p, name: e.target.value }));
+                              clearError("headliner");
+                            }}
+                            className={`w-full h-9 px-3 rounded-xl border bg-white text-xs placeholder:text-[#9CA3AF] ${
+                              errors.headliner ? "border-rose-400" : "border-black/12"
+                            }`}
+                          />
+                          <div className="grid grid-cols-2 gap-2">
+                            <input
+                              type="text"
+                              placeholder="e.g. Live Electronic"
+                              value={headliner.role}
+                              onChange={(e) =>
+                                setHeadliner((p) => ({ ...p, role: e.target.value }))
+                              }
+                              className="h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                            />
+                            <input
+                              type="text"
+                              placeholder="e.g. 9:30 PM · Main Stage"
+                              value={headliner.slot}
+                              onChange={(e) =>
+                                setHeadliner((p) => ({ ...p, slot: e.target.value }))
+                              }
+                              className="h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
                       {errors.headliner && (
                         <p className="text-[11px] text-rose-600 font-medium">
                           {errors.headliner}
                         </p>
                       )}
-                      <div className="grid grid-cols-2 gap-2">
-                        <input
-                          type="text"
-                          placeholder="e.g. Live Electronic"
-                          value={headliner.role}
-                          onChange={(e) =>
-                            setHeadliner((p) => ({ ...p, role: e.target.value }))
-                          }
-                          className="h-9 px-3 rounded-xl border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
-                        />
-                        <input
-                          type="text"
-                          placeholder="e.g. 9:30 PM · Main Stage"
-                          value={headliner.slot}
-                          onChange={(e) =>
-                            setHeadliner((p) => ({ ...p, slot: e.target.value }))
-                          }
-                          className="h-9 px-3 rounded-xl border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
-                        />
-                      </div>
-                    </div>
-                  )}
 
-                  {features.profiles && (
-                    <div className="bg-white p-4 rounded-2xl border border-black/8 space-y-2.5">
-                      <div className="flex items-center justify-between">
-                        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#008A66]">
-                          {ph.profilesTitle || "Speakers / Hosts"}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setProfiles((p) => [
-                              ...p,
-                              { name: "", role: "", bio: "" },
-                            ])
-                          }
-                          className="text-xs font-bold text-[#008A66] inline-flex items-center gap-1 cursor-pointer"
+                      <input
+                        type="text"
+                        placeholder="Headliner bio or image URL (optional)"
+                        value={headliner.bio}
+                        onChange={(e) =>
+                          setHeadliner((p) => ({ ...p, bio: e.target.value }))
+                        }
+                        className="w-full h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                      />
+
+                      {supporting.map((act, idx) => (
+                        <div
+                          key={idx}
+                          className="pt-2 border-t border-black/6 grid grid-cols-12 gap-2 items-center"
                         >
-                          <Plus className="w-3.5 h-3.5" /> Add
-                        </button>
-                      </div>
-                      {profiles.map((p, idx) => (
-                        <div key={idx} className="grid grid-cols-12 gap-2 items-center">
+                          <label className="col-span-2 h-8 rounded-lg border border-black/12 bg-[#F8F5F0] flex items-center justify-center overflow-hidden cursor-pointer text-[10px] font-semibold text-[#6B6B80]">
+                            {act.image ? (
+                              <img
+                                src={act.image}
+                                alt=""
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <span>+ Img</span>
+                            )}
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => {
+                                const f = e.target.files?.[0];
+                                if (!f) return;
+                                const r = new FileReader();
+                                r.onload = () =>
+                                  setSupporting((prev) =>
+                                    prev.map((x, i) =>
+                                      i === idx
+                                        ? { ...x, image: String(r.result || "") }
+                                        : x
+                                    )
+                                  );
+                                r.readAsDataURL(f);
+                              }}
+                            />
+                          </label>
                           <input
                             type="text"
-                            placeholder="e.g. Speaker Name"
-                            value={p.name}
+                            placeholder="Artist Name"
+                            value={act.name}
                             onChange={(e) =>
-                              setProfiles((prev) =>
+                              setSupporting((prev) =>
                                 prev.map((x, i) =>
                                   i === idx ? { ...x, name: e.target.value } : x
                                 )
@@ -1173,27 +1285,158 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                           />
                           <input
                             type="text"
-                            placeholder="e.g. Role / Title"
-                            value={p.role}
+                            placeholder="Genre / Slot"
+                            value={act.role}
                             onChange={(e) =>
-                              setProfiles((prev) =>
+                              setSupporting((prev) =>
                                 prev.map((x, i) =>
                                   i === idx ? { ...x, role: e.target.value } : x
                                 )
                               )
                             }
-                            className="col-span-6 h-8 px-2.5 rounded-lg border border-black/12 text-xs placeholder:text-[#9CA3AF]"
+                            className="col-span-4 h-8 px-2.5 rounded-lg border border-black/12 text-xs placeholder:text-[#9CA3AF]"
                           />
                           <button
                             type="button"
                             onClick={() =>
-                              profiles.length > 1 &&
-                              setProfiles((prev) => prev.filter((_, i) => i !== idx))
+                              setSupporting((prev) =>
+                                prev.filter((_, i) => i !== idx)
+                              )
                             }
                             className="col-span-1 flex justify-center text-rose-500 cursor-pointer"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {features.profiles && (
+                    <div className="bg-white p-4 rounded-2xl border border-black/8 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#008A66]">
+                          {ph.profilesTitle || "Speakers / Hosts"}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setProfiles((p) => [
+                              ...p,
+                              { name: "", role: "", company: "", bio: "", image: "" },
+                            ])
+                          }
+                          className="text-xs font-bold text-[#008A66] inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" /> Add
+                        </button>
+                      </div>
+                      {profiles.map((p, idx) => (
+                        <div
+                          key={idx}
+                          className="p-2.5 rounded-xl bg-[#F8F5F0]/60 border border-black/6 space-y-2"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <label className="w-11 h-11 rounded-full border border-black/12 bg-white flex items-center justify-center overflow-hidden flex-shrink-0 cursor-pointer text-[10px] font-semibold text-[#6B6B80]">
+                              {p.image ? (
+                                <img
+                                  src={p.image}
+                                  alt=""
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <Plus className="w-4 h-4" />
+                              )}
+                              <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                onChange={(e) => {
+                                  const f = e.target.files?.[0];
+                                  if (!f) return;
+                                  const r = new FileReader();
+                                  r.onload = () =>
+                                    setProfiles((prev) =>
+                                      prev.map((x, i) =>
+                                        i === idx
+                                          ? { ...x, image: String(r.result || "") }
+                                          : x
+                                      )
+                                    );
+                                  r.readAsDataURL(f);
+                                }}
+                              />
+                            </label>
+                            <div className="flex-1 grid grid-cols-2 gap-2">
+                              <input
+                                type="text"
+                                placeholder="e.g. Speaker / Host Name"
+                                value={p.name}
+                                onChange={(e) =>
+                                  setProfiles((prev) =>
+                                    prev.map((x, i) =>
+                                      i === idx ? { ...x, name: e.target.value } : x
+                                    )
+                                  )
+                                }
+                                className="h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                              />
+                              <input
+                                type="text"
+                                placeholder="e.g. Role / Title"
+                                value={p.role}
+                                onChange={(e) =>
+                                  setProfiles((prev) =>
+                                    prev.map((x, i) =>
+                                      i === idx ? { ...x, role: e.target.value } : x
+                                    )
+                                  )
+                                }
+                                className="h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                              />
+                            </div>
+                            {profiles.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setProfiles((prev) =>
+                                    prev.filter((_, i) => i !== idx)
+                                  )
+                                }
+                                className="text-rose-500 cursor-pointer p-1"
+                              >
+                                <Minus className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            <input
+                              type="text"
+                              placeholder="Company / Organization"
+                              value={p.company}
+                              onChange={(e) =>
+                                setProfiles((prev) =>
+                                  prev.map((x, i) =>
+                                    i === idx ? { ...x, company: e.target.value } : x
+                                  )
+                                )
+                              }
+                              className="h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                            />
+                            <input
+                              type="text"
+                              placeholder="Short bio or session topic"
+                              value={p.bio}
+                              onChange={(e) =>
+                                setProfiles((prev) =>
+                                  prev.map((x, i) =>
+                                    i === idx ? { ...x, bio: e.target.value } : x
+                                  )
+                                )
+                              }
+                              className="h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                            />
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -1586,7 +1829,10 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                         <button
                           type="button"
                           onClick={() =>
-                            setMerchandise((p) => [...p, { name: "", price: "", type: "" }])
+                            setMerchandise((p) => [
+                              ...p,
+                              { name: "", price: "", type: "", sizes: "", badge: "", image: "" },
+                            ])
                           }
                           className="text-xs font-bold text-[#008A66] inline-flex items-center gap-1 cursor-pointer"
                         >
@@ -1594,62 +1840,130 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                         </button>
                       </div>
                       {merchandise.map((item, idx) => (
-                        <div key={idx} className="grid grid-cols-12 gap-2 items-center">
-                          <input
-                            type="text"
-                            placeholder="e.g. Tour Hoodie"
-                            value={item.name}
-                            onChange={(e) =>
-                              setMerchandise((prev) =>
-                                prev.map((x, i) =>
-                                  i === idx ? { ...x, name: e.target.value } : x
+                        <div
+                          key={idx}
+                          className="p-2.5 rounded-xl bg-[#F8F5F0]/60 border border-black/6 space-y-2"
+                        >
+                          <div className="flex items-center gap-2">
+                            <label className="w-11 h-11 rounded-lg border border-black/12 bg-white flex items-center justify-center overflow-hidden flex-shrink-0 cursor-pointer text-[#6B6B80]">
+                              {item.image ? (
+                                <img
+                                  src={item.image}
+                                  alt=""
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <Plus className="w-4 h-4" />
+                              )}
+                              <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                onChange={(e) => {
+                                  const f = e.target.files?.[0];
+                                  if (!f) return;
+                                  const r = new FileReader();
+                                  r.onload = () =>
+                                    setMerchandise((prev) =>
+                                      prev.map((x, i) =>
+                                        i === idx
+                                          ? { ...x, image: String(r.result || "") }
+                                          : x
+                                      )
+                                    );
+                                  r.readAsDataURL(f);
+                                }}
+                              />
+                            </label>
+                            <div className="flex-1 grid grid-cols-12 gap-2">
+                              <input
+                                type="text"
+                                placeholder="e.g. Tour Hoodie"
+                                value={item.name}
+                                onChange={(e) =>
+                                  setMerchandise((prev) =>
+                                    prev.map((x, i) =>
+                                      i === idx ? { ...x, name: e.target.value } : x
+                                    )
+                                  )
+                                }
+                                className="col-span-6 h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                              />
+                              <input
+                                type="text"
+                                placeholder="e.g. Apparel"
+                                value={item.type}
+                                onChange={(e) =>
+                                  setMerchandise((prev) =>
+                                    prev.map((x, i) =>
+                                      i === idx ? { ...x, type: e.target.value } : x
+                                    )
+                                  )
+                                }
+                                className="col-span-3 h-8 px-2 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                              />
+                              <input
+                                type="number"
+                                min="0"
+                                placeholder="Price"
+                                value={item.price}
+                                onKeyDown={(e) => {
+                                  if (["-", "+", "e", "E"].includes(e.key)) e.preventDefault();
+                                }}
+                                onChange={(e) => {
+                                  const raw = e.target.value;
+                                  if (raw !== "" && Number(raw) < 0) return;
+                                  setMerchandise((prev) =>
+                                    prev.map((x, i) =>
+                                      i === idx ? { ...x, price: raw } : x
+                                    )
+                                  );
+                                }}
+                                className="col-span-3 h-8 px-2 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                              />
+                            </div>
+                            {merchandise.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setMerchandise((prev) =>
+                                    prev.filter((_, i) => i !== idx)
+                                  )
+                                }
+                                className="text-rose-500 cursor-pointer p-1"
+                              >
+                                <Minus className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            <input
+                              type="text"
+                              placeholder="Sizes (e.g. S · M · L · XL)"
+                              value={item.sizes}
+                              onChange={(e) =>
+                                setMerchandise((prev) =>
+                                  prev.map((x, i) =>
+                                    i === idx ? { ...x, sizes: e.target.value } : x
+                                  )
                                 )
-                              )
-                            }
-                            className="col-span-5 h-8 px-2.5 rounded-lg border border-black/12 text-xs placeholder:text-[#9CA3AF]"
-                          />
-                          <input
-                            type="text"
-                            placeholder="e.g. Apparel"
-                            value={item.type}
-                            onChange={(e) =>
-                              setMerchandise((prev) =>
-                                prev.map((x, i) =>
-                                  i === idx ? { ...x, type: e.target.value } : x
+                              }
+                              className="h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                            />
+                            <input
+                              type="text"
+                              placeholder="Badge (e.g. Limited Run)"
+                              value={item.badge}
+                              onChange={(e) =>
+                                setMerchandise((prev) =>
+                                  prev.map((x, i) =>
+                                    i === idx ? { ...x, badge: e.target.value } : x
+                                  )
                                 )
-                              )
-                            }
-                            className="col-span-3 h-8 px-2.5 rounded-lg border border-black/12 text-xs placeholder:text-[#9CA3AF]"
-                          />
-                          <input
-                            type="number"
-                            min="0"
-                            placeholder="Price"
-                            value={item.price}
-                            onKeyDown={(e) => {
-                              if (["-", "+", "e", "E"].includes(e.key)) e.preventDefault();
-                            }}
-                            onChange={(e) => {
-                              const raw = e.target.value;
-                              if (raw !== "" && Number(raw) < 0) return;
-                              setMerchandise((prev) =>
-                                prev.map((x, i) =>
-                                  i === idx ? { ...x, price: raw } : x
-                                )
-                              );
-                            }}
-                            className="col-span-3 h-8 px-2 rounded-lg border border-black/12 text-xs placeholder:text-[#9CA3AF]"
-                          />
-                          <button
-                            type="button"
-                            onClick={() =>
-                              merchandise.length > 1 &&
-                              setMerchandise((prev) => prev.filter((_, i) => i !== idx))
-                            }
-                            className="col-span-1 flex justify-center text-rose-500 cursor-pointer"
-                          >
-                            <Minus className="w-3.5 h-3.5" />
-                          </button>
+                              }
+                              className="h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                            />
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -1664,7 +1978,10 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                         <button
                           type="button"
                           onClick={() =>
-                            setSponsors((p) => [...p, { name: "", tier: "" }])
+                            setSponsors((p) => [
+                              ...p,
+                              { name: "", tier: "Gold", category: "", link: "" },
+                            ])
                           }
                           className="text-xs font-bold text-[#008A66] inline-flex items-center gap-1 cursor-pointer"
                         >
@@ -1672,43 +1989,76 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                         </button>
                       </div>
                       {sponsors.map((sp, idx) => (
-                        <div key={idx} className="grid grid-cols-12 gap-2 items-center">
-                          <input
-                            type="text"
-                            placeholder="e.g. Sponsor Name"
-                            value={sp.name}
-                            onChange={(e) =>
-                              setSponsors((prev) =>
-                                prev.map((x, i) =>
-                                  i === idx ? { ...x, name: e.target.value } : x
+                        <div key={idx} className="space-y-2 p-2.5 rounded-xl bg-[#F8F5F0]/60 border border-black/6">
+                          <div className="grid grid-cols-12 gap-2 items-center">
+                            <input
+                              type="text"
+                              placeholder="e.g. Sponsor Name"
+                              value={sp.name}
+                              onChange={(e) =>
+                                setSponsors((prev) =>
+                                  prev.map((x, i) =>
+                                    i === idx ? { ...x, name: e.target.value } : x
+                                  )
                                 )
-                              )
-                            }
-                            className="col-span-7 h-8 px-2.5 rounded-lg border border-black/12 text-xs placeholder:text-[#9CA3AF]"
-                          />
-                          <input
-                            type="text"
-                            placeholder="e.g. Title Partner"
-                            value={sp.tier}
-                            onChange={(e) =>
-                              setSponsors((prev) =>
-                                prev.map((x, i) =>
-                                  i === idx ? { ...x, tier: e.target.value } : x
+                              }
+                              className="col-span-6 h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                            />
+                            <select
+                              value={sp.tier}
+                              onChange={(e) =>
+                                setSponsors((prev) =>
+                                  prev.map((x, i) =>
+                                    i === idx ? { ...x, tier: e.target.value } : x
+                                  )
                                 )
-                              )
-                            }
-                            className="col-span-4 h-8 px-2.5 rounded-lg border border-black/12 text-xs placeholder:text-[#9CA3AF]"
-                          />
-                          <button
-                            type="button"
-                            onClick={() =>
-                              sponsors.length > 1 &&
-                              setSponsors((prev) => prev.filter((_, i) => i !== idx))
-                            }
-                            className="col-span-1 flex justify-center text-rose-500 cursor-pointer"
-                          >
-                            <Minus className="w-3.5 h-3.5" />
-                          </button>
+                              }
+                              className="col-span-5 h-8 px-2 rounded-lg border border-black/12 bg-white text-xs"
+                            >
+                              <option value="Headline">Headline Partner</option>
+                              <option value="Gold">Gold Partner</option>
+                              <option value="Silver">Silver Partner</option>
+                              <option value="Bronze">Bronze Partner</option>
+                            </select>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                sponsors.length > 1 &&
+                                setSponsors((prev) => prev.filter((_, i) => i !== idx))
+                              }
+                              className="col-span-1 flex justify-center text-rose-500 cursor-pointer"
+                            >
+                              <Minus className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            <input
+                              type="text"
+                              placeholder="Category (e.g. Beverage Partner)"
+                              value={sp.category}
+                              onChange={(e) =>
+                                setSponsors((prev) =>
+                                  prev.map((x, i) =>
+                                    i === idx ? { ...x, category: e.target.value } : x
+                                  )
+                                )
+                              }
+                              className="h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                            />
+                            <input
+                              type="text"
+                              placeholder="Website URL (optional)"
+                              value={sp.link}
+                              onChange={(e) =>
+                                setSponsors((prev) =>
+                                  prev.map((x, i) =>
+                                    i === idx ? { ...x, link: e.target.value } : x
+                                  )
+                                )
+                              }
+                              className="h-8 px-2.5 rounded-lg border border-black/12 bg-white text-xs placeholder:text-[#9CA3AF]"
+                            />
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -1721,7 +2071,7 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                       </p>
                       <input
                         type="text"
-                        placeholder="e.g. Curated 1:1 roundtables & attendee directory"
+                        placeholder="e.g. Curated 1:1 roundtables & corporate table reservations"
                         value={networkingNote}
                         onChange={(e) => setNetworkingNote(e.target.value)}
                         className="w-full h-9 px-3 rounded-xl border border-black/12 text-xs placeholder:text-[#9CA3AF]"
@@ -1730,32 +2080,107 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                   )}
 
                   {features.dietaryAndAccessibility && (
-                    <div className="bg-white p-4 rounded-2xl border border-black/8 space-y-2">
+                    <div className="bg-white p-4 rounded-2xl border border-black/8 space-y-2.5">
                       <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#008A66]">
                         Dietary &amp; Accessibility
                       </p>
                       <input
                         type="text"
-                        placeholder="e.g. Wheelchair accessible, vegan & gluten-free options"
-                        value={dietaryNote}
-                        onChange={(e) => setDietaryNote(e.target.value)}
+                        placeholder="Dietary options (comma separated, e.g. Vegan, Halal, Gluten-Free)"
+                        value={dietaryOptionsText}
+                        onChange={(e) => setDietaryOptionsText(e.target.value)}
+                        className="w-full h-9 px-3 rounded-xl border border-black/12 text-xs placeholder:text-[#9CA3AF]"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Accessibility details (e.g. Step-free entry, elevators, hearing loops)"
+                        value={accessibilityText}
+                        onChange={(e) => setAccessibilityText(e.target.value)}
                         className="w-full h-9 px-3 rounded-xl border border-black/12 text-xs placeholder:text-[#9CA3AF]"
                       />
                     </div>
                   )}
 
                   {features.donationBasedTickets && (
-                    <div className="bg-white p-4 rounded-2xl border border-black/8 space-y-2">
-                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#008A66]">
-                        Community Donations
-                      </p>
-                      <input
-                        type="text"
-                        placeholder="e.g. 100% supports local youth arts grants"
-                        value={donationCause}
-                        onChange={(e) => setDonationCause(e.target.value)}
-                        className="w-full h-9 px-3 rounded-xl border border-black/12 text-xs placeholder:text-[#9CA3AF]"
-                      />
+                    <div className="bg-white p-4 rounded-2xl border border-black/8 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#008A66]">
+                          Community Donations
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDonationTiers((p) => [
+                              ...p,
+                              { amount: "", label: "", impact: "" },
+                            ])
+                          }
+                          className="text-xs font-bold text-[#008A66] inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" /> Add Tier
+                        </button>
+                      </div>
+                      {donationTiers.map((d, idx) => (
+                        <div key={idx} className="grid grid-cols-12 gap-2 items-center">
+                          <input
+                            type="number"
+                            min="0"
+                            placeholder="₹"
+                            value={d.amount}
+                            onKeyDown={(e) => {
+                              if (["-", "+", "e", "E"].includes(e.key)) e.preventDefault();
+                            }}
+                            onChange={(e) => {
+                              const raw = e.target.value;
+                              if (raw !== "" && Number(raw) < 0) return;
+                              setDonationTiers((prev) =>
+                                prev.map((x, i) =>
+                                  i === idx ? { ...x, amount: raw } : x
+                                )
+                              );
+                            }}
+                            className="col-span-3 h-8 px-2 rounded-lg border border-black/12 text-xs placeholder:text-[#9CA3AF]"
+                          />
+                          <input
+                            type="text"
+                            placeholder="Label (e.g. Supporter)"
+                            value={d.label}
+                            onChange={(e) =>
+                              setDonationTiers((prev) =>
+                                prev.map((x, i) =>
+                                  i === idx ? { ...x, label: e.target.value } : x
+                                )
+                              )
+                            }
+                            className="col-span-4 h-8 px-2 rounded-lg border border-black/12 text-xs placeholder:text-[#9CA3AF]"
+                          />
+                          <input
+                            type="text"
+                            placeholder="Impact description"
+                            value={d.impact}
+                            onChange={(e) =>
+                              setDonationTiers((prev) =>
+                                prev.map((x, i) =>
+                                  i === idx ? { ...x, impact: e.target.value } : x
+                                )
+                              )
+                            }
+                            className="col-span-4 h-8 px-2 rounded-lg border border-black/12 text-xs placeholder:text-[#9CA3AF]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() =>
+                              donationTiers.length > 1 &&
+                              setDonationTiers((prev) =>
+                                prev.filter((_, i) => i !== idx)
+                              )
+                            }
+                            className="col-span-1 flex justify-center text-rose-500 cursor-pointer"
+                          >
+                            <Minus className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ))}
                     </div>
                   )}
 

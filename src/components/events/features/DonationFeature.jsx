@@ -1,11 +1,14 @@
 import { Heart, Sparkles, Users } from "lucide-react";
 
 export function DonationFeature({ event, details }) {
-  const donationTiers = [
-    { amount: "€10", label: "Community Supporter", impact: "Helps cover essential materials & tea/refreshments for attendees." },
-    { amount: "€25", label: "Neighbor Sponsor", impact: "Sponsors free tickets for community members with financial constraints." },
-    { amount: "€50", label: "Patron of the Arts", impact: "Directly funds venue rental, local artist stipends, and future public programs." },
-  ];
+  const donationTiers =
+    Array.isArray(details?.donationTiers) && details.donationTiers.length > 0
+      ? details.donationTiers
+      : [
+          { amount: "€10", label: "Community Supporter", impact: "Helps cover essential materials & tea/refreshments for attendees." },
+          { amount: "€25", label: "Neighbor Sponsor", impact: "Sponsors free tickets for community members with financial constraints." },
+          { amount: "€50", label: "Patron of the Arts", impact: "Directly funds venue rental, local artist stipends, and future public programs." },
+        ];
 
   return (
     <div className="bg-white rounded-2xl p-4 sm:p-5 border border-black/6 shadow-2xs space-y-3.5 animate-in fade-in duration-200">
