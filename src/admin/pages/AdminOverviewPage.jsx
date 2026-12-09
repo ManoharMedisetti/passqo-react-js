@@ -157,11 +157,10 @@ export function AdminOverviewPage() {
                   key={r}
                   type="button"
                   onClick={() => setRange(r)}
-                  className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    range === r
-                      ? "bg-white text-[#0f172a] shadow-2xs"
-                      : "text-[#64748b] hover:text-[#0f172a]"
-                  }`}
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${range === r
+                    ? "bg-white text-[#0f172a] shadow-2xs"
+                    : "text-[#64748b] hover:text-[#0f172a]"
+                    }`}
                 >
                   {r}
                 </button>

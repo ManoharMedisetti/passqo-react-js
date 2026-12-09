@@ -98,30 +98,27 @@ export function AdminSidebar({
                       <button
                         type="button"
                         onClick={() => handleNavClick(item.path)}
-                        className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-150 cursor-pointer text-left ${
-                          isActive
-                            ? "bg-[#FFF0F4] text-[#E11D48] font-semibold"
-                            : "text-[#475569] hover:bg-slate-50 hover:text-[#0f172a]"
-                        }`}
+                        className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-150 cursor-pointer text-left ${isActive
+                          ? "bg-[#FFF0F4] text-[#E11D48] font-semibold"
+                          : "text-[#475569] hover:bg-slate-50 hover:text-[#0f172a]"
+                          }`}
                       >
                         <span className="flex items-center gap-2.5 min-w-0">
                           <Icon
-                            className={`w-4 h-4 flex-shrink-0 ${
-                              isActive
-                                ? "text-[#FF4E7A] stroke-[2.2]"
-                                : "text-[#64748b] stroke-[1.8]"
-                            }`}
+                            className={`w-4 h-4 flex-shrink-0 ${isActive
+                              ? "text-[#FF4E7A] stroke-[2.2]"
+                              : "text-[#64748b] stroke-[1.8]"
+                              }`}
                           />
                           <span className="truncate">{item.label}</span>
                         </span>
 
                         {item.badge && (
                           <span
-                            className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none ${
-                              isActive
-                                ? "bg-[#FF4E7A] text-white"
-                                : "bg-slate-100 text-[#475569]"
-                            }`}
+                            className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none ${isActive
+                              ? "bg-[#FF4E7A] text-white"
+                              : "bg-slate-100 text-[#475569]"
+                              }`}
                           >
                             {item.badge}
                           </span>

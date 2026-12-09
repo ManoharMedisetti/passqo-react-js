@@ -96,19 +96,17 @@ export function OrganizerSidebar({
                     className={`
                       w-full flex items-center gap-2.5 px-3 py-1.5 sm:py-2 rounded-lg text-[13px] font-medium
                       transition-all duration-150 cursor-pointer text-left
-                      ${
-                        isActive
-                          ? "bg-[#00C896]/10 text-[#00A87D] font-semibold"
-                          : "text-[#475569] hover:bg-slate-50 hover:text-[#0f172a]"
+                      ${isActive
+                        ? "bg-blue-50 text-blue-600 font-semibold"
+                        : "text-[#475569] hover:bg-slate-50 hover:text-[#0f172a]"
                       }
                     `}
                   >
                     <Icon
-                      className={`w-4 h-4 flex-shrink-0 ${
-                        isActive
-                          ? "text-[#00A87D] stroke-[2.2]"
-                          : "text-[#64748B] stroke-[1.8]"
-                      }`}
+                      className={`w-4 h-4 flex-shrink-0 ${isActive
+                        ? "text-blue-600 stroke-[2.2]"
+                        : "text-[#64748B] stroke-[1.8]"
+                        }`}
                     />
                     <span className="truncate">{item.label}</span>
                   </button>
