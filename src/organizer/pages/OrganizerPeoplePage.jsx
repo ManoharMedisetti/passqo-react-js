@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { getUser } from "@/lib/auth/storage";
-import { Search, Mail, CheckCircle2 } from "lucide-react";
+import { Search, Mail, CheckCircle2, Download, UserCheck } from "lucide-react";
 import { OrganizerSidebar } from "../components/OrganizerSidebar";
 import { OrganizerHeader } from "../components/OrganizerHeader";
 
@@ -11,7 +11,7 @@ export function OrganizerPeoplePage() {
   const [filter, setFilter] = useState("all");
   const [toastMsg, setToastMsg] = useState("");
 
-  const attendees = [
+  const [attendees, setAttendees] = useState([
     {
       id: "att-1",
       initials: "AJ",
@@ -56,7 +56,39 @@ export function OrganizerPeoplePage() {
       checkedIn: false,
       avatarColor: "bg-gradient-to-tr from-[#8B5CF6] to-[#A78BFA]",
     },
-  ];
+  ]);
+
+  const handleToggleCheckIn = (id, name) => {
+    setAttendees((prev) =>
+      prev.map((a) => (a.id === id ? { ...a, checkedIn: !a.checkedIn } : a))
+    );
+    setToastMsg(`Updated check-in status for ${name}.`);
+    setTimeout(() => setToastMsg(""), 2500);
+  };
+
+  const handleExportPeople = () => {
+    const headers = ["Name", "Email", "Event", "Tier", "Pass ID", "Checked In"];
+    const rows = filteredAttendees.map((a) => [
+      a.name,
+      a.email,
+      a.event,
+      a.tier,
+      a.passId,
+      a.checkedIn ? "Checked In" : "Pending",
+    ]);
+    const csv = [headers, ...rows]
+      .map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "passqo-attendees.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+    setToastMsg(`Exported ${filteredAttendees.length} attendees.`);
+    setTimeout(() => setToastMsg(""), 2500);
+  };
 
   const handleResend = (name) => {
     setToastMsg(`Pass sent to ${name}'s email!`);
@@ -86,20 +118,34 @@ export function OrganizerPeoplePage() {
 
       <OrganizerHeader
         title="People"
+        subtitle="Manage attendee roster, check-in status, and pass delivery"
         onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
         user={user}
       />
 
       <main className="xl:ml-64 pt-20 px-4 sm:px-6 md:px-8 pb-12 space-y-6">
 
         {/* Action Header */}
-        <section className="bg-white rounded-3xl border border-[#EDE8E1] p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-          <h1 className="font-display font-extrabold text-xl sm:text-2xl text-[#0F172A] tracking-tight">
-            People & Attendees
-          </h1>
-          <p className="text-xs sm:text-sm text-[#64748B] mt-0.5">
-            Manage your attendee roster, guest passes, and admission credentials
-          </p>
+        <section className="bg-white rounded-3xl border border-[#EDE8E1] p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="font-display font-extrabold text-xl sm:text-2xl text-[#0F172A] tracking-tight">
+              People & Attendees
+            </h1>
+            <p className="text-xs sm:text-sm text-[#64748B] mt-0.5">
+              Manage your attendee roster, guest passes, and admission credentials
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleExportPeople}
+            className="h-10 px-4 rounded-full bg-white border border-[#EDE8E1] hover:border-[#0F172A] text-xs font-bold text-[#0F172A] flex items-center gap-2 transition-colors cursor-pointer shadow-2xs self-start sm:self-auto"
+          >
+            <Download className="w-4 h-4 text-[#64748B]" />
+            <span>Export CSV</span>
+          </button>
         </section>
 
         {toastMsg && (
@@ -195,13 +241,26 @@ export function OrganizerPeoplePage() {
                       )}
                     </td>
                     <td className="py-3 px-4 text-right">
-                      <button
-                        type="button"
-                        onClick={() => handleResend(att.name)}
-                        className="px-3 py-1.5 rounded-full bg-white border border-[#EDE8E1] hover:border-[#0F172A] text-xs font-bold text-[#0F172A] transition-colors cursor-pointer shadow-2xs"
-                      >
-                        Resend Pass
-                      </button>
+                      <div className="inline-flex items-center gap-1.5">
+                        {!att.checkedIn && (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleCheckIn(att.id, att.name)}
+                            className="px-3 py-1.5 rounded-full bg-[#00C896] hover:bg-[#00B083] text-white text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
+                          >
+                            <UserCheck className="w-3.5 h-3.5" />
+                            <span>Check In</span>
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleResend(att.name)}
+                          className="px-3 py-1.5 rounded-full bg-white border border-[#EDE8E1] hover:border-[#0F172A] text-xs font-bold text-[#0F172A] inline-flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
+                        >
+                          <Mail className="w-3.5 h-3.5 text-[#64748B]" />
+                          <span>Resend Pass</span>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

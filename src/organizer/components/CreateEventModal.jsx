@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { getUser } from "@/lib/auth/storage";
@@ -64,16 +64,20 @@ function buildInitialFeatures(template) {
   return map;
 }
 
-export function CreateEventModal({ isOpen, onClose, onCreated }) {
+const DRAFT_STORAGE_KEY = "passqo_create_event_draft";
+
+export function CreateEventModal({ isOpen, onClose, onCreated, initialCategory = "" }) {
   const user = useMemo(
     () => getUser() || { name: "man events", email: "manohar@passqo.com" },
     []
   );
+  const bodyRef = useRef(null);
   const [step, setStep] = useState(1);
   const [errors, setErrors] = useState({});
+  const [isDraggingCover, setIsDraggingCover] = useState(false);
 
   // Step 1: Event Type (no forced pre-filled details)
-  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory || "");
   const activeTemplate =
     EVENT_TYPE_TEMPLATES[selectedCategory] || EVENT_TYPE_TEMPLATES.OTHER;
   const ph = activeTemplate.defaults; // Used strictly as placeholders & examples
@@ -136,15 +140,102 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
     { id: "t1", name: "", price: "", quantity: "", description: "" },
   ]);
 
-  // Lock background scroll when modal is open
+  // Lock background scroll when modal is open & handle initialCategory / saved draft
   useEffect(() => {
     if (!isOpen) return;
     const orig = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    if (initialCategory) {
+      const tpl = EVENT_TYPE_TEMPLATES[initialCategory] || EVENT_TYPE_TEMPLATES.OTHER;
+      setSelectedCategory(initialCategory);
+      setFormat(tpl.defaults.format || "IN_PERSON");
+      setFeatures(buildInitialFeatures(tpl));
+      setStep(2);
+    } else {
+      try {
+        const saved = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.selectedCategory) setSelectedCategory(parsed.selectedCategory);
+            if (parsed.name) setName(parsed.name);
+            if (parsed.format) setFormat(parsed.format);
+            if (parsed.ageRestriction) setAgeRestriction(parsed.ageRestriction);
+            if (parsed.startDate) setStartDate(parsed.startDate);
+            if (parsed.endDate) setEndDate(parsed.endDate);
+            if (parsed.doors) setDoors(parsed.doors);
+            if (parsed.venue) setVenue(parsed.venue);
+            if (parsed.city) setCity(parsed.city);
+            if (parsed.description) setDescription(parsed.description);
+            if (parsed.coverImage) setCoverImage(parsed.coverImage);
+            if (Array.isArray(parsed.galleryImages)) setGalleryImages(parsed.galleryImages);
+            if (Array.isArray(parsed.tiers) && parsed.tiers.length > 0) setTiers(parsed.tiers);
+            if (parsed.step && parsed.step >= 1 && parsed.step <= 4) setStep(parsed.step);
+          }
+        }
+      } catch {
+        // ignore malformed draft
+      }
+    }
+
     return () => {
       document.body.style.overflow = orig;
     };
-  }, [isOpen]);
+  }, [isOpen, initialCategory]);
+
+  // Auto-save progress to localStorage while editing
+  useEffect(() => {
+    if (!isOpen) return;
+    if (!selectedCategory && !name && !description && !coverImage) return;
+    try {
+      localStorage.setItem(
+        DRAFT_STORAGE_KEY,
+        JSON.stringify({
+          step,
+          selectedCategory,
+          name,
+          format,
+          ageRestriction,
+          startDate,
+          endDate,
+          doors,
+          venue,
+          city,
+          description,
+          coverImage,
+          galleryImages,
+          tiers,
+          updatedAt: Date.now(),
+        })
+      );
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [
+    isOpen,
+    step,
+    selectedCategory,
+    name,
+    format,
+    ageRestriction,
+    startDate,
+    endDate,
+    doors,
+    venue,
+    city,
+    description,
+    coverImage,
+    galleryImages,
+    tiers,
+  ]);
+
+  // Scroll modal body to top when step changes
+  useEffect(() => {
+    if (isOpen && bodyRef.current) {
+      bodyRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [step, isOpen]);
 
   const clearError = (key) => {
     setErrors((prev) => {
@@ -166,9 +257,8 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
     clearError("category");
   };
 
-  const handleFileUpload = (e, target) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const processImageFile = (file, target) => {
+    if (!file || !file.type?.startsWith("image/")) return;
     const reader = new FileReader();
     reader.onload = () => {
       const dataUrl = String(reader.result || "");
@@ -184,7 +274,20 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
       }
     };
     reader.readAsDataURL(file);
+  };
+
+  const handleFileUpload = (e, target) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    processImageFile(file, target);
     e.target.value = "";
+  };
+
+  const handleCoverDrop = (e) => {
+    e.preventDefault();
+    setIsDraggingCover(false);
+    const file = e.dataTransfer?.files?.[0];
+    if (file) processImageFile(file, "cover");
   };
 
   // Validate current step before advancing
@@ -239,6 +342,9 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
         nextErrors.category ||
         "Please add the required information before continuing.";
       setErrors(nextErrors);
+      if (bodyRef.current) {
+        bodyRef.current.scrollTo({ top: 0, behavior: "smooth" });
+      }
       return false;
     }
 
@@ -500,6 +606,7 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
     };
     try {
       localStorage.setItem("passqo_event_preview", JSON.stringify(newEvt));
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
     } catch {
       // ignore
     }
@@ -601,7 +708,7 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
           </div>
 
           {/* Scrollable Body (Fixed outer card height; clean internal scroll) */}
-          <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-5">
+          <div ref={bodyRef} className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-5">
             {errors._banner && (
               <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2.5">
                 <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
@@ -687,6 +794,9 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                       Basic Information
                     </p>
                     <div>
+                      <label className="block text-[11px] font-semibold text-[#6B6B80] mb-1">
+                        Event Title *
+                      </label>
                       <input
                         type="text"
                         value={name}
@@ -709,29 +819,48 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                     </div>
 
                     <div className="grid grid-cols-2 gap-2.5">
-                      <select
-                        value={format}
-                        onChange={(e) => setFormat(e.target.value)}
-                        className="h-9 px-3 rounded-xl border border-black/12 bg-white text-xs font-medium text-[#1B1B23] focus:outline-none focus:border-[#00C896]"
-                      >
-                        <option value="IN_PERSON">In-Person</option>
-                        <option value="ONLINE">Online / Virtual</option>
-                        <option value="HYBRID">Hybrid</option>
-                      </select>
-                      <select
-                        value={ageRestriction}
-                        onChange={(e) => setAgeRestriction(e.target.value)}
-                        className="h-9 px-3 rounded-xl border border-black/12 bg-white text-xs font-medium text-[#1B1B23] focus:outline-none focus:border-[#00C896]"
-                      >
-                        <option value="NONE">All Ages</option>
-                        <option value="EIGHTEEN_PLUS">18+ Only</option>
-                        <option value="TWENTY_ONE_PLUS">21+ Only</option>
-                      </select>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-[#6B6B80] mb-1">
+                          Event Format
+                        </label>
+                        <select
+                          value={format}
+                          onChange={(e) => setFormat(e.target.value)}
+                          className="w-full h-9 px-3 rounded-xl border border-black/12 bg-white text-xs font-medium text-[#1B1B23] focus:outline-none focus:border-[#00C896]"
+                        >
+                          <option value="IN_PERSON">In-Person</option>
+                          <option value="ONLINE">Online / Virtual</option>
+                          <option value="HYBRID">Hybrid</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-[#6B6B80] mb-1">
+                          Age Restriction
+                        </label>
+                        <select
+                          value={ageRestriction}
+                          onChange={(e) => setAgeRestriction(e.target.value)}
+                          className="w-full h-9 px-3 rounded-xl border border-black/12 bg-white text-xs font-medium text-[#1B1B23] focus:outline-none focus:border-[#00C896]"
+                        >
+                          <option value="NONE">All Ages</option>
+                          <option value="EIGHTEEN_PLUS">18+ Only</option>
+                          <option value="TWENTY_ONE_PLUS">21+ Only</option>
+                        </select>
+                      </div>
                     </div>
 
                     <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="block text-[11px] font-semibold text-[#6B6B80]">
+                          About This Event *
+                        </label>
+                        <span className="text-[10px] text-[#9CA3AF]">
+                          {description.length}/500
+                        </span>
+                      </div>
                       <textarea
                         rows={3}
+                        maxLength={500}
                         value={description}
                         onChange={(e) => {
                           setDescription(e.target.value);
@@ -861,7 +990,17 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
 
                     {/* Interactive Card Mirror */}
                     <div className="rounded-2xl overflow-hidden border border-black/10 bg-white shadow-xs">
-                      <div className="relative h-44 bg-[#F8F5F0] flex items-center justify-center overflow-hidden">
+                      <div
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          setIsDraggingCover(true);
+                        }}
+                        onDragLeave={() => setIsDraggingCover(false)}
+                        onDrop={handleCoverDrop}
+                        className={`relative h-44 bg-[#F8F5F0] flex items-center justify-center overflow-hidden transition-colors ${
+                          isDraggingCover ? "ring-2 ring-inset ring-[#00C896] bg-[#00C896]/10" : ""
+                        }`}
+                      >
                         {coverImage ? (
                           <>
                             <img
@@ -880,7 +1019,7 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                             </button>
                             <label className="absolute bottom-2.5 right-2.5 px-2.5 py-1.5 rounded-full bg-black/70 hover:bg-black text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors">
                               <Upload className="w-3 h-3" />
-                              <span>Change</span>
+                              <span>Replace</span>
                               <input
                                 type="file"
                                 accept="image/*"
@@ -898,14 +1037,14 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                             }`}
                           >
                             <div className="w-11 h-11 rounded-full bg-white border border-black/12 flex items-center justify-center text-[#1B1B23] shadow-2xs">
-                              <Plus className="w-5 h-5 stroke-[2.5]" />
+                              <Upload className="w-4 h-4 stroke-[2.5] text-[#008A66]" />
                             </div>
                             <div className="text-center px-4">
                               <p className="text-xs font-bold text-[#1B1B23]">
-                                Add Cover Image
+                                {isDraggingCover ? "Drop image to upload" : "Click or drag & drop cover image"}
                               </p>
                               <p className="text-[11px] text-[#6B6B80]">
-                                Click to upload directly on card
+                                Recommended 16:9 · JPG, PNG or WebP
                               </p>
                             </div>
                             <input
@@ -2446,6 +2585,16 @@ export function CreateEventModal({ isOpen, onClose, onCreated }) {
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Preview Page</span>
+                </button>
+              )}
+
+              {step > 1 && step < 4 && (
+                <button
+                  type="button"
+                  onClick={() => handlePost(true)}
+                  className="h-10 px-3.5 rounded-xl border border-black/10 bg-white hover:bg-neutral-50 text-xs font-bold text-[#1B1B23] cursor-pointer"
+                >
+                  Save Draft
                 </button>
               )}
 

@@ -12,9 +12,20 @@ export function OrganizerSettingsPage() {
   const [privateDefault, setPrivateDefault] = useState(false);
   const [publicGuestlist, setPublicGuestlist] = useState(false);
   const [collectFeedback, setCollectFeedback] = useState(true);
+  const [isDirty, setIsDirty] = useState(false);
 
   const handleSave = () => {
+    setIsDirty(false);
     setToastMsg("Defaults saved successfully!");
+    setTimeout(() => setToastMsg(""), 2500);
+  };
+
+  const handleReset = () => {
+    setPrivateDefault(false);
+    setPublicGuestlist(false);
+    setCollectFeedback(true);
+    setIsDirty(false);
+    setToastMsg("Reset to recommended defaults.");
     setTimeout(() => setToastMsg(""), 2500);
   };
 
@@ -71,7 +82,13 @@ export function OrganizerSettingsPage() {
               </div>
               <button
                 type="button"
-                onClick={() => setPrivateDefault(!privateDefault)}
+                role="switch"
+                aria-checked={privateDefault}
+                aria-label="Private by default"
+                onClick={() => {
+                  setPrivateDefault(!privateDefault);
+                  setIsDirty(true);
+                }}
                 className={`w-12 h-6.5 rounded-full p-1 transition-colors flex-shrink-0 cursor-pointer ${
                   privateDefault ? "bg-[#FF4E7A]" : "bg-neutral-200"
                 }`}
@@ -96,7 +113,13 @@ export function OrganizerSettingsPage() {
               </div>
               <button
                 type="button"
-                onClick={() => setPublicGuestlist(!publicGuestlist)}
+                role="switch"
+                aria-checked={publicGuestlist}
+                aria-label="Public guest list by default"
+                onClick={() => {
+                  setPublicGuestlist(!publicGuestlist);
+                  setIsDirty(true);
+                }}
                 className={`w-12 h-6.5 rounded-full p-1 transition-colors flex-shrink-0 cursor-pointer ${
                   publicGuestlist ? "bg-[#FF4E7A]" : "bg-neutral-200"
                 }`}
@@ -121,7 +144,13 @@ export function OrganizerSettingsPage() {
               </div>
               <button
                 type="button"
-                onClick={() => setCollectFeedback(!collectFeedback)}
+                role="switch"
+                aria-checked={collectFeedback}
+                aria-label="Collect feedback by default"
+                onClick={() => {
+                  setCollectFeedback(!collectFeedback);
+                  setIsDirty(true);
+                }}
                 className={`w-12 h-6.5 rounded-full p-1 transition-colors flex-shrink-0 cursor-pointer ${
                   collectFeedback ? "bg-[#FF4E7A]" : "bg-neutral-200"
                 }`}
@@ -135,14 +164,26 @@ export function OrganizerSettingsPage() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#F1EFEA]">
-            <button
-              type="button"
-              onClick={handleSave}
-              className="h-10 px-6 rounded-lg bg-[#00C896] hover:bg-[#00B083] text-white font-semibold text-xs shadow-xs transition-all cursor-pointer"
-            >
-              Save Defaults
-            </button>
+          <div className="pt-4 border-t border-[#F1EFEA] flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-medium text-[#64748B]">
+              {isDirty ? "You have unsaved changes." : "All settings are up to date."}
+            </span>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleReset}
+                className="h-10 px-4 rounded-lg border border-[#EDE8E1] bg-white hover:bg-slate-50 text-[#475569] font-semibold text-xs transition-all cursor-pointer"
+              >
+                Reset to Defaults
+              </button>
+              <button
+                type="button"
+                onClick={handleSave}
+                className="h-10 px-6 rounded-lg bg-[#00C896] hover:bg-[#00B083] text-white font-semibold text-xs shadow-xs transition-all cursor-pointer"
+              >
+                Save Defaults
+              </button>
+            </div>
           </div>
         </div>
       </main>

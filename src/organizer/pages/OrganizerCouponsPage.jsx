@@ -7,6 +7,8 @@ import { OrganizerHeader } from "../components/OrganizerHeader";
 export function OrganizerCouponsPage() {
   const [user] = useState(() => getUser() || { name: "man events", email: "manohar@passqo.com" });
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [toastMsg, setToastMsg] = useState("");
   const [copiedCode, setCopiedCode] = useState(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -61,13 +63,23 @@ export function OrganizerCouponsPage() {
     }, 2500);
   };
 
-  const handleArchive = (id) => {
+  const handleToggleArchive = (id, currentStatus) => {
+    const nextStatus = currentStatus === "Archived" ? "Active" : "Archived";
     setCoupons((prev) =>
-      prev.map((c) => (c.id === id ? { ...c, status: "Archived" } : c))
+      prev.map((c) => (c.id === id ? { ...c, status: nextStatus } : c))
     );
-    setToastMsg("Coupon archived.");
+    setToastMsg(nextStatus === "Archived" ? "Coupon archived." : "Coupon restored to Active.");
     setTimeout(() => setToastMsg(""), 2000);
   };
+
+  const filteredCoupons = coupons.filter((c) => {
+    const q = searchQuery.toLowerCase().trim();
+    const matchesSearch =
+      !q || c.code.toLowerCase().includes(q) || c.appliesTo.toLowerCase().includes(q);
+    if (!matchesSearch) return false;
+    if (statusFilter === "all") return true;
+    return c.status.toLowerCase() === statusFilter;
+  });
 
   const handleCreateCoupon = (e) => {
     e.preventDefault();
@@ -101,7 +113,10 @@ export function OrganizerCouponsPage() {
 
       <OrganizerHeader
         title="Coupons"
+        subtitle="Create promo codes, track redemptions, and share discount links"
         onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
         user={user}
       />
 
@@ -135,6 +150,29 @@ export function OrganizerCouponsPage() {
           </div>
         )}
 
+        {/* Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { id: "all", label: `All (${coupons.length})` },
+            { id: "active", label: `Active (${coupons.filter((c) => c.status === "Active").length})` },
+            { id: "expired", label: `Expired (${coupons.filter((c) => c.status === "Expired").length})` },
+            { id: "archived", label: `Archived (${coupons.filter((c) => c.status === "Archived").length})` },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setStatusFilter(tab.id)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                statusFilter === tab.id
+                  ? "bg-[#0F172A] text-white"
+                  : "bg-white border border-[#EDE8E1] text-[#64748B] hover:text-[#0F172A]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
         {/* Coupons Table matching coupons.html */}
         <div className="bg-white rounded-3xl border border-[#EDE8E1] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
           <div className="overflow-x-auto">
@@ -150,7 +188,14 @@ export function OrganizerCouponsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F1EFEA] text-xs">
-                {coupons.map((cp) => (
+                {filteredCoupons.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="py-10 text-center text-xs text-[#64748B]">
+                      No coupons match the selected filter.
+                    </td>
+                  </tr>
+                ) : (
+                  filteredCoupons.map((cp) => (
                   <tr key={cp.id} className="hover:bg-[#F8FAFC] transition-colors">
                     <td className="py-3 px-4">
                       <span
@@ -166,8 +211,16 @@ export function OrganizerCouponsPage() {
                     <td className="py-3 px-4 text-[#475569]">
                       {cp.appliesTo}
                     </td>
-                    <td className="py-3 px-4 text-[#64748B]">
-                      <span className="font-semibold text-[#0F172A]">{cp.used}</span> / {cp.limit} used
+                    <td className="py-3 px-4 text-[#64748B] min-w-[130px]">
+                      <div>
+                        <span className="font-semibold text-[#0F172A]">{cp.used}</span> / {cp.limit} used
+                      </div>
+                      <div className="w-24 h-1.5 rounded-full bg-slate-100 mt-1 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-[#00C896]"
+                          style={{ width: `${Math.min(100, Math.round((cp.used / Math.max(1, cp.limit)) * 100))}%` }}
+                        />
+                      </div>
                     </td>
                     <td className="py-3 px-4">
                       <span
@@ -199,19 +252,20 @@ export function OrganizerCouponsPage() {
                             </>
                           )}
                         </button>
-                        {cp.status === "Active" && (
+                        {(cp.status === "Active" || cp.status === "Archived") && (
                           <button
                             type="button"
-                            onClick={() => handleArchive(cp.id)}
-                            className="px-3 py-1.5 rounded-full hover:bg-neutral-100 text-xs font-medium text-[#64748B] transition-colors"
+                            onClick={() => handleToggleArchive(cp.id, cp.status)}
+                            className="px-3 py-1.5 rounded-full hover:bg-neutral-100 text-xs font-medium text-[#64748B] transition-colors cursor-pointer"
                           >
-                            Archive
+                            {cp.status === "Archived" ? "Restore" : "Archive"}
                           </button>
                         )}
                       </div>
                     </td>
                   </tr>
-                ))}
+                ))
+                )}
               </tbody>
             </table>
           </div>

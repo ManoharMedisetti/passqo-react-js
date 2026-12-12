@@ -1,4 +1,4 @@
-import { ArrowUpRight, Ticket } from "lucide-react";
+import { ArrowUpRight, Ticket, Plus, Scan, Calendar } from "lucide-react";
 
 export function GreetingBanner({
   user,
@@ -8,6 +8,9 @@ export function GreetingBanner({
   todaySalesGrowth = "+28%",
   ticketsToday = "48",
   ticketsGrowth = "+16%",
+  onCreateEvent,
+  onScanTickets,
+  onViewEvents,
 }) {
   const displayName = user?.name || "manoharprasadmedisetti";
   const avatarSrc = user?.avatar || "/images/avatar-manohar.png";
@@ -113,6 +116,42 @@ export function GreetingBanner({
             </div>
           </div>
         </div>
+
+        {/* Quick Action Buttons for Clear User Flow */}
+        {(onCreateEvent || onScanTickets || onViewEvents) && (
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            {onCreateEvent && (
+              <button
+                type="button"
+                onClick={onCreateEvent}
+                className="h-9 px-4 rounded-xl bg-[#00C896] hover:bg-[#00B083] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+                <span>Create Event</span>
+              </button>
+            )}
+            {onViewEvents && (
+              <button
+                type="button"
+                onClick={onViewEvents}
+                className="h-9 px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-[#E2E8F0] text-[#0F172A] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <Calendar className="w-3.5 h-3.5 text-[#64748B]" />
+                <span>Manage Events</span>
+              </button>
+            )}
+            {onScanTickets && (
+              <button
+                type="button"
+                onClick={onScanTickets}
+                className="h-9 px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-[#E2E8F0] text-[#0F172A] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <Scan className="w-3.5 h-3.5 text-[#64748B]" />
+                <span>Door Scanner</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* ── RIGHT SECTION: Flamingo on Coral Rock ── */}

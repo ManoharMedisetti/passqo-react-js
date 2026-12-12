@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { getUser } from "@/lib/auth/storage";
 import { MOCK_EVENTS } from "@/lib/mockData";
 import { categoryLabel } from "@/lib/eventCategories";
@@ -12,6 +13,9 @@ import {
   Trash2,
   Layers,
   CheckCircle2,
+  ExternalLink,
+  X,
+  AlertTriangle,
 } from "lucide-react";
 import { OrganizerSidebar } from "../components/OrganizerSidebar";
 import { OrganizerHeader } from "../components/OrganizerHeader";
@@ -80,14 +84,17 @@ const STATUS_BADGE_MAP = {
 };
 
 export function OrganizerEventsPage() {
+  const [searchParams] = useSearchParams();
   const [user] = useState(
     () => getUser() || { name: "man events", email: "manohar@passqo.com" }
   );
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState("all");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get("q") || "");
+  const [sortBy, setSortBy] = useState("default");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [events, setEvents] = useState(getInitialOrganizerEvents);
+  const [confirmDeleteEvent, setConfirmDeleteEvent] = useState(null);
   const [toast, setToast] = useState("");
 
   const flash = (msg) => {
@@ -158,13 +165,15 @@ export function OrganizerEventsPage() {
     flash(`Duplicated "${evt.title}".`);
   };
 
-  const handleDelete = (evt) => {
-    setEvents((prev) => prev.filter((e) => e.id !== evt.id));
-    flash(`Removed "${evt.title}".`);
+  const handleConfirmDelete = () => {
+    if (!confirmDeleteEvent) return;
+    setEvents((prev) => prev.filter((e) => e.id !== confirmDeleteEvent.id));
+    flash(`Removed "${confirmDeleteEvent.title}".`);
+    setConfirmDeleteEvent(null);
   };
 
   const filteredEvents = useMemo(() => {
-    return events.filter((ev) => {
+    const list = events.filter((ev) => {
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
         !q ||
@@ -175,7 +184,18 @@ export function OrganizerEventsPage() {
       if (activeFilter === "all") return true;
       return ev.status === activeFilter;
     });
-  }, [events, searchQuery, activeFilter]);
+
+    if (sortBy === "sold-desc") {
+      return [...list].sort((a, b) => (b.sold || 0) - (a.sold || 0));
+    }
+    if (sortBy === "revenue-desc") {
+      return [...list].sort((a, b) => (b.revenue || 0) - (a.revenue || 0));
+    }
+    if (sortBy === "title-asc") {
+      return [...list].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    return list;
+  }, [events, searchQuery, activeFilter, sortBy]);
 
   return (
     <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-[#00C896]/15 selection:text-[#008A66]">
@@ -188,7 +208,9 @@ export function OrganizerEventsPage() {
 
       <OrganizerHeader
         title="My Events"
+        subtitle="Manage visibility, ticket capacity, and event listings"
         onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
+        onCreateEventClick={() => setIsCreateModalOpen(true)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         user={user}
@@ -256,15 +278,39 @@ export function OrganizerEventsPage() {
             ))}
           </div>
 
-          <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search event, venue, category..."
-              className="w-full h-9 pl-9 pr-3.5 rounded-full bg-[#F8FAFC] border border-[#e2e8f0] text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#00C896] focus:bg-white transition-all"
-            />
+          <div className="flex items-center gap-2.5 w-full md:w-auto">
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              aria-label="Sort events"
+              className="h-9 px-3 rounded-full bg-[#F8FAFC] border border-[#e2e8f0] text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#00C896] cursor-pointer"
+            >
+              <option value="default">Sort: Default</option>
+              <option value="sold-desc">Most Tickets Sold</option>
+              <option value="revenue-desc">Highest Revenue</option>
+              <option value="title-asc">Title (A–Z)</option>
+            </select>
+
+            <div className="relative flex-1 md:w-64">
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search event, venue, category..."
+                className="w-full h-9 pl-9 pr-8 rounded-full bg-[#F8FAFC] border border-[#e2e8f0] text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#00C896] focus:bg-white transition-all"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -273,10 +319,30 @@ export function OrganizerEventsPage() {
           {filteredEvents.length === 0 ? (
             <div className="p-12 text-center space-y-3">
               <Layers className="w-10 h-10 text-[#94a3b8] mx-auto" />
-              <h3 className="text-base font-bold text-[#0f172a]">No events found</h3>
-              <p className="text-xs text-[#64748b]">
-                Try clearing your search or switching status filters.
+              <h3 className="text-base font-bold text-[#0f172a]">No events match your filters</h3>
+              <p className="text-xs text-[#64748b] max-w-sm mx-auto">
+                Clear your search or filter selection, or create a new event listing.
               </p>
+              <div className="flex items-center justify-center gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setActiveFilter("all");
+                  }}
+                  className="h-9 px-4 rounded-xl border border-[#e2e8f0] bg-white hover:bg-slate-50 text-xs font-bold text-[#0f172a] cursor-pointer transition-colors"
+                >
+                  Clear Filters
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsCreateModalOpen(true)}
+                  className="h-9 px-4 rounded-xl bg-[#00C896] hover:bg-[#00B083] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <span>Create Event</span>
+                </button>
+              </div>
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -417,10 +483,20 @@ export function OrganizerEventsPage() {
                               <Copy className="w-3.5 h-3.5" />
                             </button>
 
+                            <Link
+                              to={`/events/${evt.id}`}
+                              title="View Public Listing"
+                              aria-label={`View ${evt.title}`}
+                              className="w-8 h-8 rounded-lg border border-[#e2e8f0] bg-white hover:bg-slate-50 text-[#475569] flex items-center justify-center transition-colors"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </Link>
+
                             <button
                               type="button"
-                              onClick={() => handleDelete(evt)}
+                              onClick={() => setConfirmDeleteEvent(evt)}
                               title="Delete Event"
+                              aria-label={`Delete ${evt.title}`}
                               className="w-8 h-8 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition-colors cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -442,6 +518,45 @@ export function OrganizerEventsPage() {
         onClose={() => setIsCreateModalOpen(false)}
         onCreated={handleEventCreated}
       />
+
+      {/* Safe Delete Confirmation Modal */}
+      {confirmDeleteEvent && (
+        <div className="fixed inset-0 z-[230] flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl border border-[#e2e8f0] shadow-2xl max-w-sm w-full p-5 space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0">
+                <AlertTriangle className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-base text-[#0f172a]">
+                  Delete Event?
+                </h3>
+                <p className="text-xs text-[#64748b] mt-1 leading-relaxed">
+                  Are you sure you want to remove{" "}
+                  <strong className="text-[#0f172a]">"{confirmDeleteEvent.title}"</strong>?
+                  You can unpublish it to Draft instead if you only want to hide it.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmDeleteEvent(null)}
+                className="h-9 px-4 rounded-xl border border-[#e2e8f0] bg-white hover:bg-slate-50 text-xs font-bold text-[#475569] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmDelete}
+                className="h-9 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
+              >
+                Yes, Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

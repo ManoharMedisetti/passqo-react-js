@@ -18,20 +18,41 @@ import {
   X,
 } from "lucide-react";
 
-export const ORGANIZER_NAV_ITEMS = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutGrid, path: "/organizer" },
-  { id: "events", label: "My Events", icon: Calendar, path: "/organizer/events" },
-  { id: "create-event", label: "Create Event", icon: PlusCircle, path: "/organizer/create-event", isAction: true },
-  { id: "analytics", label: "Analytics", icon: BarChart2, path: "/organizer/analytics" },
-  { id: "tickets", label: "Tickets", icon: Ticket, path: "/organizer/tickets" },
-  { id: "people", label: "People", icon: Users, path: "/organizer/people" },
-  { id: "approvals", label: "Approvals", icon: ClipboardCheck, path: "/organizer/approvals" },
-  { id: "refunds", label: "Refunds", icon: RotateCcw, path: "/organizer/refunds" },
-  { id: "coupons", label: "Coupons", icon: Tag, path: "/organizer/coupons" },
-  { id: "scanner", label: "Scanner", icon: Scan, path: "/organizer/scanner" },
-  { id: "profile", label: "Profile", icon: User, path: "/organizer/profile" },
-  { id: "settings", label: "Settings", icon: Settings, path: "/organizer/settings" },
+export const ORGANIZER_NAV_GROUPS = [
+  {
+    label: "Workspace",
+    items: [
+      { id: "dashboard", label: "Dashboard", icon: LayoutGrid, path: "/organizer" },
+      { id: "events", label: "My Events", icon: Calendar, path: "/organizer/events" },
+    ],
+  },
+  {
+    label: "Operations",
+    items: [
+      { id: "tickets", label: "Tickets", icon: Ticket, path: "/organizer/tickets" },
+      { id: "people", label: "People", icon: Users, path: "/organizer/people" },
+      { id: "scanner", label: "Door Scanner", icon: Scan, path: "/organizer/scanner" },
+    ],
+  },
+  {
+    label: "Growth & Finance",
+    items: [
+      { id: "analytics", label: "Analytics", icon: BarChart2, path: "/organizer/analytics" },
+      { id: "coupons", label: "Coupons", icon: Tag, path: "/organizer/coupons" },
+      { id: "approvals", label: "Approvals", icon: ClipboardCheck, path: "/organizer/approvals", badge: "3" },
+      { id: "refunds", label: "Refunds", icon: RotateCcw, path: "/organizer/refunds", badge: "2" },
+    ],
+  },
+  {
+    label: "Account",
+    items: [
+      { id: "profile", label: "Profile", icon: User, path: "/organizer/profile" },
+      { id: "settings", label: "Settings", icon: Settings, path: "/organizer/settings" },
+    ],
+  },
 ];
+
+export const ORGANIZER_NAV_ITEMS = ORGANIZER_NAV_GROUPS.flatMap((g) => g.items);
 
 export function OrganizerSidebar({
   activeId = "dashboard",
@@ -53,11 +74,20 @@ export function OrganizerSidebar({
     if (onCloseMobile) onCloseMobile();
   };
 
+  const handleCreateClick = () => {
+    if (onCreateEventClick) {
+      onCreateEventClick();
+    } else {
+      navigate("/organizer/create-event");
+    }
+    if (onCloseMobile) onCloseMobile();
+  };
+
   const navContent = (
     <div className="flex flex-col h-full bg-white border-r border-[#e2e8f0] select-none justify-between">
       {/* 1. Sidebar Brand Header */}
-      <div>
-        <div className="border-b border-[#e2e8f0] px-5 py-3 flex items-center justify-between bg-white h-14">
+      <div className="flex-1 overflow-y-auto">
+        <div className="border-b border-[#e2e8f0] px-5 py-3 flex items-center justify-between bg-white h-14 sticky top-0 z-10">
           <Link to="/organizer" className="flex items-center group">
             <img
               src="/images/Logos/navbar%20logo.png"
@@ -70,7 +100,7 @@ export function OrganizerSidebar({
             <button
               type="button"
               onClick={onCloseMobile}
-              className="xl:hidden p-1.5 rounded-lg hover:bg-gray-100 text-[#64748b]"
+              className="xl:hidden p-1.5 rounded-lg hover:bg-gray-100 text-[#64748b] cursor-pointer"
               aria-label="Close Sidebar"
             >
               <X className="w-5 h-5" />
@@ -78,42 +108,76 @@ export function OrganizerSidebar({
           )}
         </div>
 
-        {/* 2. Navigation Items List - Compact fit with zero scroll */}
-        <nav className="p-2.5 sm:p-3">
-          <h5 className="text-[#94A3B8] mb-1.5 px-3 text-[10px] font-bold tracking-wider uppercase">
-            Menu
-          </h5>
-          <ul className="space-y-0.5">
-            {ORGANIZER_NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeId === item.id;
+        {/* Primary CTA: Create & Upload Event */}
+        <div className="px-3 pt-3 pb-1">
+          <button
+            type="button"
+            onClick={handleCreateClick}
+            className={`w-full h-10 px-3.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs ${
+              activeId === "create-event"
+                ? "bg-[#008A66] text-white ring-2 ring-[#00C896]/30"
+                : "bg-[#00C896] hover:bg-[#00B083] text-white"
+            }`}
+          >
+            <PlusCircle className="w-4 h-4 stroke-[2.2]" />
+            <span>Create Event</span>
+          </button>
+        </div>
 
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick(item)}
-                    className={`
-                      w-full flex items-center gap-2.5 px-3 py-1.5 sm:py-2 rounded-lg text-[13px] font-medium
-                      transition-all duration-150 cursor-pointer text-left
-                      ${isActive
-                        ? "bg-blue-50 text-blue-600 font-semibold"
-                        : "text-[#475569] hover:bg-slate-50 hover:text-[#0f172a]"
-                      }
-                    `}
-                  >
-                    <Icon
-                      className={`w-4 h-4 flex-shrink-0 ${isActive
-                        ? "text-blue-600 stroke-[2.2]"
-                        : "text-[#64748B] stroke-[1.8]"
-                        }`}
-                    />
-                    <span className="truncate">{item.label}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+        {/* 2. Grouped Navigation Items List */}
+        <nav className="p-2.5 sm:p-3 space-y-3.5" aria-label="Organiser navigation">
+          {ORGANIZER_NAV_GROUPS.map((group) => (
+            <div key={group.label}>
+              <h5 className="text-[#94A3B8] mb-1 px-3 text-[10px] font-bold tracking-wider uppercase">
+                {group.label}
+              </h5>
+              <ul className="space-y-0.5">
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeId === item.id;
+
+                  return (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => handleNavClick(item)}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`
+                          w-full flex items-center justify-between gap-2.5 px-3 py-1.5 sm:py-2 rounded-lg text-[13px] font-medium
+                          transition-all duration-150 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C896]/40
+                          ${isActive
+                            ? "bg-blue-50 text-blue-600 font-semibold"
+                            : "text-[#475569] hover:bg-slate-50 hover:text-[#0f172a]"
+                          }
+                        `}
+                      >
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <Icon
+                            className={`w-4 h-4 flex-shrink-0 ${isActive
+                              ? "text-blue-600 stroke-[2.2]"
+                              : "text-[#64748B] stroke-[1.8]"
+                              }`}
+                          />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        {item.badge && (
+                          <span
+                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none ${
+                              isActive
+                                ? "bg-blue-100 text-blue-700"
+                                : "bg-amber-50 text-amber-700 border border-amber-200/70"
+                            }`}
+                          >
+                            {item.badge}
+                          </span>
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </nav>
       </div>
 

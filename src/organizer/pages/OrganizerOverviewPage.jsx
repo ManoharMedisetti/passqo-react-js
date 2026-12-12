@@ -231,18 +231,23 @@ export function OrganizerOverviewPage() {
               </h2>
               {/* Filter Pills */}
               <div className="flex items-center gap-1">
-                {["all", "active", "draft", "ended"].map((tab) => (
+                {[
+                  { id: "all", label: `All (${recentEvents.length})` },
+                  { id: "active", label: `Active (${recentEvents.filter((e) => e.status === "active").length})` },
+                  { id: "draft", label: `Draft (${recentEvents.filter((e) => e.status === "draft").length})` },
+                  { id: "ended", label: `Ended (${recentEvents.filter((e) => e.status === "ended").length})` },
+                ].map((tab) => (
                   <button
-                    key={tab}
+                    key={tab.id}
                     type="button"
-                    onClick={() => setEventFilter(tab)}
-                    className={`px-3 py-1 rounded-full text-[11px] font-bold capitalize transition-colors cursor-pointer ${
-                      eventFilter === tab
+                    onClick={() => setEventFilter(tab.id)}
+                    className={`px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
+                      eventFilter === tab.id
                         ? "bg-[#0F172A] text-white"
                         : "text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
                     }`}
                   >
-                    {tab}
+                    {tab.label}
                   </button>
                 ))}
               </div>

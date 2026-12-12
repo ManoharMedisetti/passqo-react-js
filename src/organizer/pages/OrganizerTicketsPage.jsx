@@ -11,7 +11,7 @@ export function OrganizerTicketsPage() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [toastMsg, setToastMsg] = useState("");
 
-  const tickets = [
+  const [tickets, setTickets] = useState([
     {
       ref: "PQ-8F8A887ED20D46A3",
       event: "guopi (Copy)",
@@ -64,10 +64,40 @@ export function OrganizerTicketsPage() {
       date: "14 Nov 2026",
       time: "11:20",
     },
-  ];
+  ]);
+
+  const handleCheckIn = (ref) => {
+    setTickets((prev) =>
+      prev.map((t) => (t.ref === ref ? { ...t, status: "Checked In" } : t))
+    );
+    setToastMsg(`Ticket ${ref} checked in.`);
+    setTimeout(() => setToastMsg(""), 2500);
+  };
 
   const handleExport = () => {
-    setToastMsg("CSV exported successfully!");
+    const headers = ["Ref", "Event", "Event Date", "Tier", "Attendee", "Email", "Price", "Status", "Order Date"];
+    const rows = filteredTickets.map((t) => [
+      t.ref,
+      t.event,
+      t.eventDate,
+      t.tier,
+      t.attendeeName,
+      t.attendeeEmail,
+      t.price,
+      t.status,
+      `${t.date} ${t.time}`,
+    ]);
+    const csv = [headers, ...rows]
+      .map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "passqo-tickets.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+    setToastMsg(`Exported ${filteredTickets.length} tickets to CSV.`);
     setTimeout(() => setToastMsg(""), 2500);
   };
 
@@ -92,7 +122,10 @@ export function OrganizerTicketsPage() {
 
       <OrganizerHeader
         title="Tickets"
+        subtitle="Attendee ticketing registry, check-in statuses, and CSV export"
         onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
         user={user}
       />
 
@@ -202,6 +235,22 @@ export function OrganizerTicketsPage() {
           </div>
 
           <div className="overflow-x-auto">
+            {filteredTickets.length === 0 ? (
+              <div className="p-10 text-center space-y-2.5">
+                <p className="text-sm font-bold text-[#0F172A]">No tickets match your search</p>
+                <p className="text-xs text-[#64748B]">Try clearing your search or status filter.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setStatusFilter("all");
+                  }}
+                  className="h-8 px-4 rounded-full border border-[#EDE8E1] bg-white hover:border-[#0F172A] text-xs font-bold text-[#0F172A] cursor-pointer"
+                >
+                  Clear Filters
+                </button>
+              </div>
+            ) : (
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#F1EFEA] text-[11px] font-extrabold uppercase text-[#94A3B8] tracking-wider bg-[#FAFAFA]">
@@ -212,6 +261,7 @@ export function OrganizerTicketsPage() {
                   <th className="py-3 px-4">PRICE</th>
                   <th className="py-3 px-4">STATUS</th>
                   <th className="py-3 px-4">DATE</th>
+                  <th className="py-3 px-4 text-right">ACTION</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F1EFEA] text-xs">
@@ -242,7 +292,7 @@ export function OrganizerTicketsPage() {
                         className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                           t.status === "Active"
                             ? "bg-emerald-50 text-emerald-600 border border-emerald-200"
-                            : "bg-[#00C896]/10 text-[#00C896] border border-[#00C896]/30"
+                            : "bg-[#00C896]/10 text-[#008A66] border border-[#00C896]/30"
                         }`}
                       >
                         {t.status}
@@ -252,10 +302,24 @@ export function OrganizerTicketsPage() {
                       <div className="font-semibold text-[#0F172A]">{t.date}</div>
                       <div className="text-[11px] text-[#94A3B8]">{t.time}</div>
                     </td>
+                    <td className="py-3 px-4 text-right">
+                      {t.status === "Active" ? (
+                        <button
+                          type="button"
+                          onClick={() => handleCheckIn(t.ref)}
+                          className="px-3 py-1 rounded-full bg-[#00C896] hover:bg-[#00B083] text-white text-[11px] font-bold cursor-pointer transition-colors"
+                        >
+                          Check In
+                        </button>
+                      ) : (
+                        <span className="text-[11px] font-semibold text-[#94A3B8]">Admitted</span>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            )}
           </div>
         </div>
       </main>

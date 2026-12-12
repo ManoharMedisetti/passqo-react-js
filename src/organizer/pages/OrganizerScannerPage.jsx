@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { getUser } from "@/lib/auth/storage";
-import { QrCode, Scan, Camera, CheckCircle2, Volume2 } from "lucide-react";
+import { QrCode, Scan, Camera, CheckCircle2, Volume2, VolumeX, Search } from "lucide-react";
 import { OrganizerSidebar } from "../components/OrganizerSidebar";
 import { OrganizerHeader } from "../components/OrganizerHeader";
 
@@ -8,6 +8,8 @@ export function OrganizerScannerPage() {
   const [user] = useState(() => getUser() || { name: "man events", email: "manohar@passqo.com" });
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [selectedGate, setSelectedGate] = useState("Gate 1 - Main Entrance");
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [manualCode, setManualCode] = useState("");
   const [toastMsg, setToastMsg] = useState("");
 
   const [stream, setStream] = useState([
@@ -38,6 +40,7 @@ export function OrganizerScannerPage() {
   ]);
 
   const playChime = () => {
+    if (!soundEnabled) return;
     try {
       const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = audioCtx.createOscillator();
@@ -73,6 +76,26 @@ export function OrganizerScannerPage() {
     setTimeout(() => setToastMsg(""), 2500);
   };
 
+  const handleManualVerify = (e) => {
+    e.preventDefault();
+    const cleaned = manualCode.trim().toUpperCase();
+    if (!cleaned) return;
+    const normalized = cleaned.startsWith("#") ? cleaned : `#${cleaned}`;
+    playChime();
+    const newScan = {
+      id: "scan-" + Date.now(),
+      time: "Just now",
+      attendee: "Manual Check-In",
+      tier: selectedGate.split(" - ")[0],
+      code: normalized,
+      valid: true,
+    };
+    setStream((prev) => [newScan, ...prev]);
+    setManualCode("");
+    setToastMsg(`✓ Pass ${normalized} verified & admitted at ${selectedGate}!`);
+    setTimeout(() => setToastMsg(""), 2500);
+  };
+
   return (
     <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-[#00C896]/15 selection:text-[#008A66]">
       <OrganizerSidebar
@@ -100,17 +123,50 @@ export function OrganizerScannerPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSoundEnabled((v) => !v)}
+              title={soundEnabled ? "Mute scan chime" : "Enable scan chime"}
+              className={`h-9 px-3 rounded-full border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                soundEnabled
+                  ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                  : "bg-[#F8FAFC] border-[#EDE8E1] text-[#64748B]"
+              }`}
+            >
+              {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+              <span>{soundEnabled ? "Sound On" : "Muted"}</span>
+            </button>
+
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
             <select
               value={selectedGate}
               onChange={(e) => setSelectedGate(e.target.value)}
-              className="h-9 px-3 rounded-full bg-[#F8FAFC] border border-[#EDE8E1] text-xs font-bold text-[#0F172A] focus:outline-none"
+              aria-label="Select entry gate"
+              className="h-9 px-3 rounded-full bg-[#F8FAFC] border border-[#EDE8E1] text-xs font-bold text-[#0F172A] focus:outline-none cursor-pointer"
             >
               <option value="Gate 1 - Main Entrance">Gate 1 - Main Entrance</option>
               <option value="Gate 2 - VIP Access">Gate 2 - VIP Fast-track</option>
               <option value="Gate 3 - Backstage">Gate 3 - Backstage</option>
             </select>
+          </div>
+        </section>
+
+        {/* Session Summary Strip */}
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div className="bg-white rounded-2xl border border-[#EDE8E1] p-4 flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#64748B]">Admitted This Session</span>
+            <span className="font-display font-extrabold text-xl text-[#0F172A]">{stream.length}</span>
+          </div>
+          <div className="bg-white rounded-2xl border border-[#EDE8E1] p-4 flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#64748B]">Active Gate</span>
+            <span className="text-xs font-bold text-[#008A66] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+              {selectedGate.split(" - ")[0]}
+            </span>
+          </div>
+          <div className="bg-white rounded-2xl border border-[#EDE8E1] p-4 flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#64748B]">Last Scan</span>
+            <span className="text-xs font-bold text-[#0F172A]">{stream[0]?.attendee || "—"}</span>
           </div>
         </section>
 
@@ -135,14 +191,37 @@ export function OrganizerScannerPage() {
             <span className="text-[11px] text-[#94A3B8] mt-1">Instant validation sound chime</span>
           </div>
 
-          <button
-            type="button"
-            onClick={handleSimulateScan}
-            className="h-11 px-6 rounded-full bg-[#FF4E7A] hover:bg-[#E03A64] text-white font-bold text-xs sm:text-sm shadow-xs transition-all cursor-pointer inline-flex items-center gap-2"
-          >
-            <Scan className="w-4 h-4" />
-            <span>Simulate Scan Ticket</span>
-          </button>
+          <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-md justify-center">
+            <button
+              type="button"
+              onClick={handleSimulateScan}
+              className="h-11 px-6 rounded-full bg-[#FF4E7A] hover:bg-[#E03A64] text-white font-bold text-xs sm:text-sm shadow-xs transition-all cursor-pointer inline-flex items-center gap-2 whitespace-nowrap"
+            >
+              <Scan className="w-4 h-4" />
+              <span>Simulate Scan Ticket</span>
+            </button>
+          </div>
+
+          {/* Manual Pass Code Fallback */}
+          <form onSubmit={handleManualVerify} className="w-full max-w-md pt-2 border-t border-[#F1EFEA] flex items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+              <input
+                type="text"
+                value={manualCode}
+                onChange={(e) => setManualCode(e.target.value)}
+                placeholder="Or enter Pass Code (e.g. #PQ-88941)"
+                className="w-full h-9 pl-8 pr-3 rounded-full bg-[#F8FAFC] border border-[#EDE8E1] text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#00C896]"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={!manualCode.trim()}
+              className="h-9 px-4 rounded-full bg-[#0F172A] hover:bg-black disabled:opacity-40 text-white text-xs font-bold cursor-pointer transition-colors whitespace-nowrap"
+            >
+              Verify Code
+            </button>
+          </form>
         </div>
 
         {/* Live Gate Activity Stream Table matching scanner.html */}
