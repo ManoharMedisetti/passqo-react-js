@@ -49,9 +49,7 @@ export function OrganizerDashboardPage() {
       {/* ── TOP HEADER (Fixed matching Venue X) ── */}
       <OrganizerHeader
         title="Dashboard"
-        subtitle="Live sales, active events, and quick actions"
         onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
-        onCreateEventClick={() => setIsCreateModalOpen(true)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         user={user}
@@ -68,9 +66,6 @@ export function OrganizerDashboardPage() {
               upcomingEventsCount={12}
               todaySales="$2,340"
               ticketsToday="48"
-              onCreateEvent={() => setIsCreateModalOpen(true)}
-              onViewEvents={() => navigate("/organizer/events")}
-              onScanTickets={() => navigate("/organizer/scanner")}
             />
           </div>
           <div className="lg:col-span-1 h-full flex flex-col">
