@@ -117,7 +117,7 @@ export function OrganizerOverviewPage() {
   return (
     <div className="min-h-screen bg-[#fdfdfe] text-[#0f172a] antialiased selection:bg-[#00C896]/15 selection:text-[#008A66]">
       <OrganizerSidebar
-        activeId="dashboard"
+        activeId="overview"
         isMobileOpen={isMobileSidebarOpen}
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
       />
@@ -153,7 +153,7 @@ export function OrganizerOverviewPage() {
 
           <Link
             to="/organizer/profile"
-            className="h-9 px-4 rounded-full bg-white border border-[#EDE8E1] hover:border-[#0F172A] text-xs font-bold text-[#0F172A] flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs self-start sm:self-auto"
+            className="h-9 px-4 rounded-xl bg-white border border-[#e2e8f0] hover:border-[#0f172a] text-xs font-bold text-[#0f172a] flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs self-start sm:self-auto"
           >
             <Edit className="w-3.5 h-3.5" />
             <span>Edit Profile</span>
@@ -163,10 +163,10 @@ export function OrganizerOverviewPage() {
         {/* 2. OVERVIEW ACTION CONTROLS matching overview.html */}
         <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="font-display font-extrabold text-2xl text-[#0F172A] tracking-tight">
+            <h1 className="font-display font-extrabold text-2xl text-[#0f172a] tracking-tight">
               Overview
             </h1>
-            <p className="text-xs sm:text-sm text-[#64748B] mt-0.5">
+            <p className="text-xs sm:text-sm text-[#64748b] mt-0.5">
               Your event dashboard and live performance metrics
             </p>
           </div>
@@ -174,7 +174,7 @@ export function OrganizerOverviewPage() {
           <div className="flex items-center gap-2.5">
             <Link
               to="/organizer/scanner"
-              className="h-10 px-4 rounded-full bg-[#0F172A] hover:bg-black text-white text-xs font-bold flex items-center gap-2 shadow-xs transition-colors"
+              className="h-10 px-4 rounded-xl bg-[#0f172a] hover:bg-black text-white text-xs font-bold flex items-center gap-2 shadow-xs transition-colors"
             >
               <Scan className="w-4 h-4" />
               <span>Scanner</span>
@@ -182,9 +182,9 @@ export function OrganizerOverviewPage() {
 
             <Link
               to="/organizer/create-event"
-              className="h-10 px-5 rounded-full bg-[#FF4E7A] hover:bg-[#E03A64] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors"
+              className="h-10 px-5 rounded-xl bg-[#00C896] hover:bg-[#00B083] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors"
             >
-              <Plus className="w-4 h-4 stroke-[3]" />
+              <Plus className="w-4 h-4 stroke-[2.5]" />
               <span>New Event</span>
             </Link>
           </div>
@@ -197,7 +197,7 @@ export function OrganizerOverviewPage() {
             return (
               <div
                 key={m.id}
-                className="bg-white rounded-3xl border border-[#EDE8E1] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex items-center gap-4"
+                className="bg-white rounded-2xl border border-[#e2e8f0] p-5 shadow-xs flex items-center gap-4 hover:border-[#cbd5e1] transition-colors"
               >
                 <div
                   className={`w-12 h-12 rounded-2xl ${m.iconBg} text-white flex items-center justify-center flex-shrink-0 shadow-2xs`}
@@ -223,10 +223,10 @@ export function OrganizerOverviewPage() {
         </section>
 
         {/* 4. RECENT EVENTS SECTION matching overview.html */}
-        <div className="bg-white rounded-3xl border border-[#EDE8E1] p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)] space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#F1EFEA]">
-            <div className="flex items-center gap-3">
-              <h2 className="font-display font-extrabold text-base text-[#0F172A]">
+        <div className="bg-white rounded-2xl border border-[#e2e8f0] p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#f1f5f9]">
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="font-display font-extrabold text-base text-[#0f172a]">
                 Recent Events
               </h2>
               {/* Filter Pills */}
@@ -238,8 +238,8 @@ export function OrganizerOverviewPage() {
                     onClick={() => setEventFilter(tab)}
                     className={`px-3 py-1 rounded-full text-[11px] font-bold capitalize transition-colors cursor-pointer ${
                       eventFilter === tab
-                        ? "bg-[#0F172A] text-white"
-                        : "text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+                        ? "bg-[#0f172a] text-white"
+                        : "text-[#64748b] hover:text-[#0f172a] hover:bg-[#f8fafc]"
                     }`}
                   >
                     {tab}
@@ -250,7 +250,7 @@ export function OrganizerOverviewPage() {
 
             <Link
               to="/organizer/events"
-              className="text-xs font-bold text-[#FF4E7A] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-bold text-[#008A66] hover:underline inline-flex items-center gap-1"
             >
               <span>View all</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -258,13 +258,13 @@ export function OrganizerOverviewPage() {
           </div>
 
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 pt-1">
             {filteredEvents.map((evt) => {
               const percent = Math.round((evt.sold / evt.total) * 100);
               return (
                 <article
                   key={evt.id}
-                  className="rounded-2xl border border-[#EDE8E1] overflow-hidden bg-white shadow-2xs flex flex-col justify-between hover:border-[#00C896]/40 transition-all"
+                  className="rounded-xl border border-[#e2e8f0] overflow-hidden bg-white shadow-2xs flex flex-col justify-between hover:border-[#00C896]/40 transition-all"
                 >
                   <div className={`h-28 w-full bg-gradient-to-r ${evt.gradient} p-3 flex items-start justify-end`}>
                     <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${evt.badgeColor}`}>
@@ -296,22 +296,29 @@ export function OrganizerOverviewPage() {
                       </div>
                       <div className="w-full h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#FF4E7A]"
+                          className="h-full rounded-full bg-[#00C896]"
                           style={{ width: `${percent}%` }}
                         />
                       </div>
                     </div>
                   </div>
 
-                  <div className="px-4 py-2.5 border-t border-[#F1EFEA] bg-[#FAFAFA] flex items-center justify-between">
-                    <span className="font-display font-black text-xs text-[#0F172A]">
+                  <div className="px-4 py-2.5 border-t border-[#f1f5f9] bg-[#f8fafc] flex items-center justify-between">
+                    <span className="font-display font-black text-xs text-[#0f172a]">
                       {evt.price}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => handleShare(evt.id)}
-                      className="px-2.5 py-1 rounded-full bg-white border border-[#EDE8E1] text-[11px] font-bold text-[#0F172A] flex items-center gap-1 transition-colors"
-                    >
+                    <div className="flex items-center gap-1.5">
+                      <Link
+                        to="/organizer/analytics"
+                        className="px-2.5 py-1 rounded-lg bg-white border border-[#e2e8f0] hover:border-[#0f172a] text-[11px] font-bold text-[#0f172a] transition-colors"
+                      >
+                        Analytics
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => handleShare(evt.id)}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-[#e2e8f0] hover:border-[#0f172a] text-[11px] font-bold text-[#0f172a] flex items-center gap-1 transition-colors cursor-pointer"
+                      >
                       {copiedId === evt.id ? (
                         <>
                           <Check className="w-3 h-3 text-emerald-600" />
@@ -323,7 +330,8 @@ export function OrganizerOverviewPage() {
                           <span>Share</span>
                         </>
                       )}
-                    </button>
+                      </button>
+                    </div>
                   </div>
                 </article>
               );

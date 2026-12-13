@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import { getUser } from "@/lib/auth/storage";
 import { MOCK_EVENTS } from "@/lib/mockData";
 import { categoryLabel } from "@/lib/eventCategories";
@@ -18,12 +19,17 @@ import { OrganizerHeader } from "../components/OrganizerHeader";
 import { CreateEventModal } from "../components/CreateEventModal";
 
 function getInitialOrganizerEvents() {
-  return MOCK_EVENTS.map((m, idx) => {
+  let custom = [];
+  try {
+    const raw = localStorage.getItem("passqo_organizer_custom_events");
+    if (raw) custom = JSON.parse(raw);
+  } catch {}
+  const base = MOCK_EVENTS.map((m, idx) => {
     const isUnlimited = idx === 2 || idx === 6;
     const total = isUnlimited
       ? null
       : m.ticketTiers?.reduce((sum, t) => sum + (t.quantity || 0), 0) ||
-        (m.totalSold ? m.totalSold + 250 : 500);
+      (m.totalSold ? m.totalSold + 250 : 500);
     const sold = m.totalSold || 0;
     const revenue = Math.round(sold * (m.minPrice || 0));
 
@@ -63,6 +69,7 @@ function getInitialOrganizerEvents() {
       isPublished,
     };
   });
+  return [...custom, ...base];
 }
 
 const CATEGORY_BADGE_MAP = {
@@ -80,6 +87,7 @@ const STATUS_BADGE_MAP = {
 };
 
 export function OrganizerEventsPage() {
+  const navigate = useNavigate();
   const [user] = useState(
     () => getUser() || { name: "man events", email: "manohar@passqo.com" }
   );
@@ -98,10 +106,10 @@ export function OrganizerEventsPage() {
   const handleEventCreated = (newEvt) => {
     const formattedDate = newEvt.date
       ? new Date(newEvt.date).toLocaleDateString("en-GB", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        })
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      })
       : "TBA";
     const isDraft = newEvt.status === "DRAFT";
     const createdItem = {
@@ -194,7 +202,7 @@ export function OrganizerEventsPage() {
         user={user}
       />
 
-      <main className="xl:ml-64 pt-20 px-4 sm:px-6 md:px-8 pb-14 space-y-5 max-w-7xl mx-auto">
+      <main className="xl:ml-64 pt-20 px-4 sm:px-6 md:px-8 pb-14 space-y-5">
         {/* Header matching screenshot schema */}
         <section className="bg-white rounded-2xl border border-[#e2e8f0] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -208,7 +216,7 @@ export function OrganizerEventsPage() {
 
           <button
             type="button"
-            onClick={() => setIsCreateModalOpen(true)}
+            onClick={() => navigate("/organizer/create-event")}
             className="h-10 px-4 rounded-xl bg-[#00C896] hover:bg-[#00B083] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
@@ -245,11 +253,10 @@ export function OrganizerEventsPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveFilter(tab.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                  activeFilter === tab.id
-                    ? "bg-[#0F172A] text-white"
-                    : "text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100"
-                }`}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${activeFilter === tab.id
+                  ? "bg-[#0F172A] text-white"
+                  : "text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100"
+                  }`}
               >
                 {tab.label}
               </button>
@@ -386,11 +393,10 @@ export function OrganizerEventsPage() {
                               title={
                                 evt.isPublished ? "Unpublish to Draft" : "Publish Event"
                               }
-                              className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
-                                evt.isPublished
-                                  ? "bg-[#00C896]/12 border-[#00C896]/30 text-[#008A66] hover:bg-[#00C896]/20"
-                                  : "bg-slate-50 border-[#e2e8f0] text-[#64748b] hover:text-[#0f172a]"
-                              }`}
+                              className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${evt.isPublished
+                                ? "bg-[#00C896]/12 border-[#00C896]/30 text-[#008A66] hover:bg-[#00C896]/20"
+                                : "bg-slate-50 border-[#e2e8f0] text-[#64748b] hover:text-[#0f172a]"
+                                }`}
                             >
                               {evt.isPublished ? (
                                 <Eye className="w-4 h-4" />

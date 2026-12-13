@@ -479,7 +479,7 @@ export function OrganizerAnalyticsPage() {
         user={user}
       />
 
-      <main className="xl:ml-64 pt-20 px-4 sm:px-6 md:px-8 pb-14 space-y-6 max-w-7xl mx-auto">
+      <main className="xl:ml-64 pt-20 px-4 sm:px-6 md:px-8 pb-14 space-y-6">
         {/* ── SECTION 1: Page Header with Export & Date Range ── */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
           <div>

@@ -20,6 +20,7 @@ import {
 
 export const ORGANIZER_NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutGrid, path: "/organizer" },
+  { id: "overview", label: "Overview", icon: LayoutGrid, path: "/organizer/overview" },
   { id: "events", label: "My Events", icon: Calendar, path: "/organizer/events" },
   { id: "create-event", label: "Create Event", icon: PlusCircle, path: "/organizer/create-event", isAction: true },
   { id: "analytics", label: "Analytics", icon: BarChart2, path: "/organizer/analytics" },
@@ -43,12 +44,6 @@ export function OrganizerSidebar({
   const location = useLocation();
 
   const handleNavClick = (item) => {
-    if (item.id === "create-event" && onCreateEventClick) {
-      onCreateEventClick();
-      if (onCloseMobile) onCloseMobile();
-      return;
-    }
-
     navigate(item.path);
     if (onCloseMobile) onCloseMobile();
   };
